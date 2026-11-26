@@ -91,6 +91,19 @@
     counters.forEach(countUp);
   }
 
+  /* ── 서비스 목록: 항목에 마우스·포커스가 가면 오른쪽 사진 자리 설명이 바뀜 ── */
+  var svcPhoto = document.getElementById('svcPhoto');
+  document.querySelectorAll('.svc').forEach(function (a, i, all) {
+    if (i === 0) a.classList.add('is-active');
+    function show() {
+      all.forEach(function (o) { o.classList.toggle('is-active', o === a); });
+      if (svcPhoto) svcPhoto.textContent = a.getAttribute('data-photo');
+      // 실제 사진으로 바꾸면: 미리보기 <img>의 src를 data-photo 경로로 교체
+    }
+    a.addEventListener('mouseenter', show);
+    a.addEventListener('focus', show);
+  });
+
   /* ── 5. 경로선: 히어로 아래에서 CTA까지 선이 스크롤에 맞춰 그려지고, 섹션마다 점(거점)이 켜짐 ──
      점 위치는 [data-node]가 붙은 요소(섹션 라벨)의 높이를 따름 */
   var route = document.querySelector('.route');

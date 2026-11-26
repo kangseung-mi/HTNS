@@ -197,6 +197,33 @@ main { position: relative; }
   .stat__value { margin-top: var(--sp-3); }
 }
 
+/* ───────── 03 서비스 ───────── */
+/* .sheet: 남색 위로 둥근 흰 판이 올라오며 배경이 자연스럽게 바뀜 */
+.sheet { margin-top: calc(var(--radius) * -2); border-radius: calc(var(--radius) * 2) calc(var(--radius) * 2) 0 0; }
+.services { z-index: 1; background: var(--c-white); }
+.services__body { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--sp-6); align-items: start; }
+.svc-list { border-top: 1px solid var(--c-ink); }
+.svc { display: grid; grid-template-columns: 120px 120px 1fr 24px; align-items: center; gap: var(--sp-3); min-height: 72px; padding: 14px 0; border-bottom: 1px solid var(--c-line); text-decoration: none; color: var(--c-ink); transition: color .2s, padding .25s var(--ease); }
+.svc__en { font-size: var(--fs-label); font-weight: 700; letter-spacing: .1em; color: var(--c-muted); }
+.svc__name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.svc__desc { color: var(--c-text); }
+.svc__arr { color: var(--c-blue-text); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s var(--ease); }
+.svc:hover, .svc:focus-visible, .svc.is-active { color: var(--c-blue-text); padding-left: 8px; }
+.svc:hover .svc__arr, .svc:focus-visible .svc__arr, .svc.is-active .svc__arr { opacity: 1; transform: none; }
+.svc-preview { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+.svc-preview span { transition: opacity .2s; }
+@media (max-width: 1024px) {
+  .services__body { grid-template-columns: 1fr; }
+  .svc-preview { display: none; }
+}
+@media (max-width: 600px) {
+  .svc { grid-template-columns: 1fr 24px; gap: 4px 12px; padding: 18px 0; }
+  .svc__en { grid-column: 1; }
+  .svc__name { grid-column: 1; }
+  .svc__desc { grid-column: 1; font-size: 15px; }
+  .svc__arr { grid-column: 2; grid-row: 1 / 4; opacity: 1; transform: none; }
+}
+
 /* @@CSS-SECTIONS@@ */
 
 /* ───────── 움직임 줄이기 설정 ───────── */
