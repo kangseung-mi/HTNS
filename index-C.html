@@ -135,6 +135,33 @@
     </div>
   </section>
 
+  <!-- ───────── 04 글로벌 네트워크 ───────── -->
+  <section class="sec network" id="network">
+    <div class="wrap network__grid">
+      <div class="network__text" data-reveal>
+        <span class="sec__label" data-node>GLOBAL NETWORK</span>
+        <h2 class="sec__title">글로벌 네트워크</h2>
+        <ul class="regions">
+          <li class="region"><span class="region__en">AMERICAS</span><span class="region__name">미주</span><span class="region__num"><b>—</b> 곳</span></li>
+          <li class="region"><span class="region__en">EUROPE</span><span class="region__name">유럽</span><span class="region__num"><b>—</b> 곳</span></li>
+          <li class="region"><span class="region__en">ASIA</span><span class="region__name">아시아</span><span class="region__num"><b>—</b> 곳</span></li>
+        </ul>
+        <p class="sec__note">* 권역별 거점 수 · 집계 확인 예정</p>
+        <a class="btn btn--line" href="#network">거점 찾기</a>
+      </div>
+      <!-- 지도: 일러스트 자리 + 항로 점선 (화면에 들어오면 점선이 그려짐) -->
+      <div class="map ph" data-reveal>
+        <span>이미지: 세계지도 일러스트</span>
+        <svg class="map__routes" viewBox="0 0 600 400" aria-hidden="true">
+          <path d="M120 170 Q 230 80 330 150" />
+          <path d="M330 150 Q 410 110 470 175" />
+          <path d="M470 175 Q 300 300 120 170" />
+          <circle cx="120" cy="170" r="6" /><circle cx="330" cy="150" r="6" /><circle cx="470" cy="175" r="6" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
   <!-- @@SECTIONS@@ -->
 
 </main>
