@@ -261,8 +261,27 @@ main { position: relative; }
 .card__title { margin-top: var(--sp-1); font-size: var(--fs-h3); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
 .card:hover .card__title { color: var(--c-blue-text); }
 .card__desc { margin-top: var(--sp-1); color: var(--c-text); }
-@media (max-width: 1024px) { .news__list { grid-template-columns: 1fr 1fr; } .news__list li:last-child { display: none; } }
-@media (max-width: 600px)  { .news__list { grid-template-columns: 1fr; } .news__list li:last-child { display: block; } }
+/* 태블릿: 사진 왼쪽 + 글 오른쪽 가로 카드 3개 / 모바일: 세로 카드 3개 */
+@media (max-width: 1024px) {
+  .news__list { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .card { display: grid; grid-template-columns: 240px 1fr; column-gap: var(--sp-3); align-items: start; }
+  .card__img { grid-row: 1 / 5; }
+  .card__meta { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .card { display: block; }
+  .card__meta { margin-top: var(--sp-2); }
+}
+
+/* ───────── 06 문의 CTA ───────── */
+/* 흰 소식 섹션 위로 남색 판이 올라오고, 푸터의 더 짙은 남색으로 이어짐 */
+.cta { z-index: 1; background: linear-gradient(to bottom, var(--c-navy) 0, var(--c-navy) 60%, var(--c-footer) 100%); }
+.cta__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.cta__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .cta__actions { width: 100%; flex-direction: column; }
+  .cta__actions .btn { width: 100%; }
+}
 
 /* @@CSS-SECTIONS@@ */
 
