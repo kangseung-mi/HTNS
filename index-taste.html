@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하나로TNS: 세계의 물류를 잇는 하나로TNS</title>
+<meta name="description" content="고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+  /* POSCO FLOW 인터랙션 참고 시안 (인터랙션 넣기 전 파일: index-taste.before-flow.html) */
+  :root {
+    --ink: #0a1424;        /* 짙은 남색 */
+    --ink-2: #142238;
+    --ink-line: rgb(255 255 255 / .14);
+    --on-ink: #aebbd0;
+    --blue: #1f5fd6;       /* HTNS 블루 */
+    --bg: #ffffff;
+    --soft: #f4f6f9;
+    --line: #e3e7ee;
+    --text: #111821;
+    --muted: #677385;
+    --gut: clamp(20px, 5vw, 80px);
+    --max: 1440px;
+    --hd: 84px;
+    --r: 16px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a[aria-disabled="true"] { cursor: default; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .wrap { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; }
+  .ph { display: grid; place-items: center; background: var(--soft); color: var(--muted); font-size: 13px; letter-spacing: .04em; border: 1px dashed #cfd6e0; border-radius: 10px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* 공통 */
+  .sec { padding: clamp(96px, 12vw, 180px) 0; }
+  .label { display: block; font-size: 14px; font-weight: 700; letter-spacing: .14em; color: var(--blue); margin-bottom: 16px; }
+  .title { font-size: clamp(32px, 4.2vw, 60px); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em; }
+  .sec__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .link { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid currentColor; }
+  .link svg { transition: transform .3s var(--ease); }
+  a[href].link:hover svg { transform: translateX(4px); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; font-weight: 600; background: var(--blue); color: #fff; transition: background .3s; }
+  .btn:hover { background: #174eb4; }
+  /* 제목 줄 단위 등장용 */
+  .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+  .ln > span { display: block; }
+
+  /* 헤더: 3가지 상태 (기본 = 흰 배경 위 / on-dark = 사진 위 / is-solid = 스크롤 후) */
+  .hd { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hd); color: var(--text); transition: background .35s, color .35s, box-shadow .35s, transform .4s var(--ease); }
+  .hd.on-dark { color: #fff; }
+  .hd.is-solid { background: #fff; color: var(--text); box-shadow: 0 1px 0 var(--line); }
+  .hd.is-hidden { transform: translateY(-100%); }
+  .hd__in { height: 100%; display: flex; align-items: center; gap: 48px; }
+  .logo { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .hd__menu { display: flex; gap: 44px; margin-right: auto; font-size: 17px; font-weight: 600; }
+  .hd__menu a { position: relative; padding: 8px 0; }
+  .hd__menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .3s var(--ease); }
+  .hd__menu a:hover::after { transform: scaleX(1); }
+  .hd__util { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+  .hd__util .btn { height: 44px; padding: 0 20px; font-size: 15px; }
+  .lang { display: inline-flex; gap: 8px; font-size: 14px; }
+  .lang [aria-current] { font-weight: 700; }
+  .lang .off { opacity: .55; }
+  .hd__burger { display: none; width: 44px; height: 44px; margin-left: auto; }
+  .hd__burger span { display: block; width: 22px; height: 2px; margin: 5px auto; background: currentColor; }
+  .mnav { position: fixed; inset: 0; z-index: 60; background: var(--ink); color: #fff; padding: 100px var(--gut) 40px; display: flex; flex-direction: column; gap: 28px; transform: translateX(100%); transition: transform .4s var(--ease); }
+  .mnav.is-open { transform: none; }
+  .mnav a { font-size: 24px; font-weight: 700; }
+  .mnav__close { position: absolute; top: 20px; right: var(--gut); width: 44px; height: 44px; font-size: 28px; color: #fff; }
+  @media (max-width: 1100px) { .hd__menu, .hd__util { display: none; } .hd__burger { display: block; } }
+
+  /* 01 인트로 → 히어로
+     기본(움직임 없음) 상태 = 사진이 화면 가득. 움직임이 켜지면 JS가 '콜라주' 상태에서 시작해 스크롤로 펼친다. */
+  .intro { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #fff; }
+  .intro__title { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--hd) + 7vh); text-align: center; color: var(--ink); font-size: clamp(36px, 4.2vw, 68px); font-weight: 700; line-height: 1.2; letter-spacing: -0.04em; visibility: hidden; }
+  .intro__title em { font-style: normal; color: var(--blue); }
+  .intro__main { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: var(--ink); --ct: 0%; --cx: 0%; --cb: 0%; --cr: 0px; clip-path: inset(var(--ct) var(--cx) var(--cb) var(--cx) round var(--cr)); }
+  #heroBg { position: absolute; inset: 0; }
+  .intro__main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+  .intro__main img.is-on { opacity: 1; }
+  .intro__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 20 36 / .55) 0%, rgb(10 20 36 / 0) 60%), linear-gradient(180deg, rgb(10 20 36 / .45) 0%, rgb(10 20 36 / .1) 40%, rgb(10 20 36 / .85) 100%); }
+  .tile { position: absolute; z-index: 1; width: 16vw; border-radius: var(--r); overflow: hidden; visibility: hidden; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .tile--1 { left: 14vw; top: 48%; height: 23vh; }
+  .tile--2 { left: 14vw; top: calc(48% + 23vh + 16px); height: 23vh; }
+  .tile--3 { right: 14vw; top: 40%; height: 21vh; }
+  .tile--4 { right: 14vw; top: calc(40% + 21vh + 16px); height: 21vh; }
+  .hero__copy { position: absolute; z-index: 4; left: 0; right: 0; bottom: clamp(96px, 13vh, 150px); color: #fff; }
+  .hero__h { font-size: clamp(40px, 6vw, 100px); font-weight: 700; line-height: 1.12; letter-spacing: -0.04em; }
+  .hero__copy p { margin: 24px 0 40px; font-size: clamp(17px, 1.4vw, 22px); color: rgb(255 255 255 / .85); }
+  .hero__bar { position: absolute; z-index: 4; left: 0; right: 0; bottom: 40px; }
+  .hero__bar ol { display: flex; gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .hero__bar li { flex: 0 0 72px; height: 2px; background: rgb(255 255 255 / .3); overflow: hidden; }
+  .hero__bar li i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .hero__bar li.is-on i { animation: bar 6s linear forwards; }
+  @keyframes bar { to { transform: scaleX(1); } }
+  .scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 28px; translate: -50% 0; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--muted); visibility: hidden; }
+  .scroll-cue::after { content: ""; display: block; width: 1px; height: 36px; margin: 10px auto 0; background: currentColor; animation: cue 1.8s var(--ease) infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* 한눈에 보는 HTNS */
+  .glance__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--text); }
+  .stat { padding: 40px 32px 48px 0; border-bottom: 1px solid var(--line); }
+  .stat + .stat { padding-left: 32px; border-left: 1px solid var(--line); }
+  .stat dt { font-size: 18px; font-weight: 600; color: var(--muted); }
+  .stat dd { margin-top: 40px; font-size: clamp(48px, 5.6vw, 88px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+  .stat dd small { margin-left: 8px; font-size: 22px; font-weight: 600; letter-spacing: 0; }
+  .note { margin-top: 20px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) { .glance__grid { grid-template-columns: 1fr; } .stat + .stat { padding-left: 0; border-left: 0; } .stat dd { margin-top: 20px; } }
+
+  /* 인증·고객사 띠 */
+  .band { background: var(--soft); padding: 48px 0; }
+  .band__in { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .band h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+  .band ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .band .ph { height: 72px; background: #fff; }
+  .band p { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 760px) { .band__in { grid-template-columns: 1fr; } }
+
+  /* 02 서비스: 가운데 카드가 커지는 가로 슬라이드 */
+  .svc { overflow: hidden; }
+  .svc__head { text-align: center; margin-bottom: clamp(40px, 5vw, 72px); }
+  .svc .swiper { overflow: visible; }
+  .svc { position: relative; background: #fff; }
+  .svc .swiper-slide { width: clamp(320px, 46vw, 760px); aspect-ratio: 16 / 9; height: auto; transition: transform .7s var(--ease), opacity .7s; transform: scale(.84); opacity: .9; }
+  .svc .swiper-slide-active { transform: scale(1); opacity: 1; }
+  .card { position: relative; height: 100%; border-radius: 0; overflow: hidden; color: #fff; background: var(--ink-2); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.2s var(--ease); }
+  .swiper-slide-active .card img { transform: scale(1); }
+  .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(10 20 36 / .88)); }
+  .card__txt { position: absolute; z-index: 1; left: 32px; right: 32px; bottom: 32px; }
+  .card__en { font-size: 13px; font-weight: 700; letter-spacing: .12em; opacity: .75; }
+  .card h3 { margin-top: 6px; font-size: clamp(24px, 2vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+  .card p { margin-top: 10px; font-size: 16px; color: rgb(255 255 255 / .85); opacity: 0; transform: translateY(12px); transition: opacity .6s .15s, transform .6s .15s var(--ease); }
+  .swiper-slide-active .card p { opacity: 1; transform: none; }
+  .svc__ctrl { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: clamp(40px, 4vw, 56px); }
+  .svc__arrow { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s, color .3s, border-color .3s; }
+  .svc__arrow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .svc__num { min-width: 84px; text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .svc__num b { color: var(--text); }
+  .svc__all { text-align: center; margin-top: 28px; }
+  @media (max-width: 560px) { .svc .swiper-slide { width: 84vw; } .card__txt { left: 20px; right: 20px; bottom: 18px; } .card p { font-size: 14px; } }
+  /* 데스크톱: 히어로 사진이 줄어들어 가운데 카드가 되는 연출 */
+  .svc__cover { display: none; }
+  .svc--motion { height: 100svh; padding: var(--hd) 0 0; display: flex; flex-direction: column; justify-content: center; z-index: 10; }
+  .svc--motion > .swiper { width: 100%; min-width: 0; }
+  .svc--motion .svc__head { margin-bottom: clamp(28px, 4vh, 56px); }
+  .svc--motion .svc__ctrl { margin-top: clamp(24px, 3.5vh, 44px); }
+  .svc--motion .svc__all { margin-top: 12px; }
+  .svc--motion .svc__cover { display: block; position: absolute; z-index: 5; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+  .svc__cover img { width: 100%; height: 100%; object-fit: cover; }
+  .svc__cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 20 36 / .55) 0%, rgb(10 20 36 / 0) 60%), linear-gradient(180deg, rgb(10 20 36 / .45) 0%, rgb(10 20 36 / .1) 40%, rgb(10 20 36 / .85) 100%); }
+  .svc__head, .svc__ctrl, .svc__all { transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .svc.is-intro .svc__head, .svc.is-intro .svc__ctrl, .svc.is-intro .svc__all { opacity: 0; transform: translateY(30px); }
+  .svc.is-intro .swiper-slide:not(.swiper-slide-active) { opacity: 0; transform: scale(.7); }
+  .svc.is-intro .card__txt { opacity: 0; }
+  .card__txt { transition: opacity .6s .1s; }
+
+  /* 03 글로벌 네트워크: 배경이 남색으로 바뀌고 카드가 밀려 들어옴 */
+  .net { position: relative; background: var(--ink); color: #fff; overflow: hidden; }
+  .net__pin { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--hd) + 40px) 0 64px; }
+  .net__map { position: absolute; z-index: 0; right: var(--gut); top: calc(var(--hd) + 40px); width: 56%; height: 40%; background: rgb(255 255 255 / .04); border-color: var(--ink-line); color: var(--on-ink); }
+  .net__in { position: relative; z-index: 1; }
+  .net .label { color: #8fb2f2; }
+  .net__title { font-size: clamp(36px, 4.6vw, 68px); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+  .net__title .ch { display: inline-block; }
+  .net__side { margin-top: 32px; }
+  .net .note { color: var(--on-ink); }
+  .net .link { margin-top: 24px; color: #fff; }
+  .net__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(48px, 7vh, 96px); }
+  .gcard { padding: 28px 28px 32px; border-radius: var(--r); background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .gcard span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--on-ink); }
+  .gcard b { display: block; margin-top: 4px; font-size: 20px; font-weight: 600; }
+  .gcard em { display: block; margin-top: 40px; font-style: normal; font-size: clamp(40px, 3.6vw, 56px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .gcard em small { margin-left: 6px; font-size: 18px; font-weight: 600; }
+  @media (max-width: 900px) { .net__map { position: relative; right: auto; top: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 32px; } .net__pin { display: block; } .net__cards { grid-template-columns: 1fr; } }
+
+  /* 04 소식 */
+  .news__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .news__img { aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: var(--soft); }
+  .news__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .news li:hover .news__img img { transform: scale(1.05); }
+  .news__meta { margin-top: 24px; font-size: 14px; color: var(--muted); }
+  .news__meta b { color: var(--blue); font-weight: 700; margin-right: 10px; }
+  .news h3 { margin-top: 10px; font-size: 21px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .news h3 + p { margin-top: 10px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 900px) { .news__grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  /* 푸터 */
+  .ft { background: #f0f2f5; padding: 64px 0 48px; font-size: 14px; color: var(--muted); }
+  .ft__top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .ft__links { display: flex; gap: 28px; color: var(--text); font-weight: 600; }
+  .ft__info { margin-top: 32px; display: grid; gap: 6px; }
+  .ft__info strong { color: var(--text); font-size: 18px; margin-bottom: 8px; }
+  .ft__copy { margin-top: 24px; font-size: 13px; }
+
+  /* 떠 있는 TOP 버튼 */
+  .totop { position: fixed; z-index: 40; right: 28px; bottom: 28px; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgb(10 20 36 / .2); opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .3s, transform .3s var(--ease); }
+  .totop.is-on { opacity: 1; pointer-events: auto; transform: none; }
+
+  /* 스크롤 등장 */
+  .js .rv { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .rv.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .js .rv { opacity: 1; transform: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="hd on-dark" id="hd">
+  <div class="wrap hd__in">
+    <a class="logo" href="#top" aria-label="HTNS 홈">HTNS</a>
+    <nav class="hd__menu" aria-label="주 메뉴">
+      <a href="#services">물류서비스</a>
+      <a href="#network">글로벌 네트워크</a>
+      <a href="#glance">HTNS 소개</a>
+      <a href="#news">소식·자료</a>
+    </nav>
+    <div class="hd__util">
+      <a aria-disabled="true">채용</a>
+      <a class="btn" href="#contact">견적·상담</a>
+      <span class="lang"><a href="#top" aria-current="true">KR</a><span aria-hidden="true">|</span><a class="off" aria-disabled="true" lang="en">EN</a></span>
+    </div>
+    <button class="hd__burger" id="burger" aria-label="메뉴 열기" aria-controls="mnav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+  <button class="mnav__close" id="mclose" aria-label="메뉴 닫기">×</button>
+  <a href="#services">물류서비스</a>
+  <a href="#network">글로벌 네트워크</a>
+  <a href="#glance">HTNS 소개</a>
+  <a href="#news">소식·자료</a>
+  <a aria-disabled="true">채용</a>
+  <a class="btn" href="#contact" style="align-self:flex-start;font-size:17px">견적·상담</a>
+</nav>
+
+<main id="top">
+  <!-- 01 메인: 처음엔 사진 콜라주 → 스크롤하면 가운데 사진이 화면 가득 펼쳐짐
+       [항만·공항·물류센터 현장 풀스크린 영상] 자리 — 영상 전까지 임시 사진 3장이 교차 -->
+  <section class="intro" id="intro" aria-label="메인">
+    <h1 class="intro__title sr" id="introTitle"><span class="ln"><span>세계의 물류를 잇는</span></span><span class="ln"><span><em>하나로TNS</em></span></span></h1>
+
+    <div class="tile tile--1" aria-hidden="true"><img src="img/temp-service-sea.jpg" alt=""></div>
+    <div class="tile tile--2" aria-hidden="true"><img src="img/temp-service-warehouse.jpg" alt=""></div>
+    <div class="tile tile--3" aria-hidden="true"><img src="img/temp-service-air.jpg" alt=""></div>
+    <div class="tile tile--4" aria-hidden="true"><img src="img/temp-service-rail.jpg" alt=""></div>
+
+    <div class="intro__main" id="introMain">
+      <div id="heroBg">
+        <img class="is-on" src="img/temp-hero-port-1920.jpg" srcset="img/temp-hero-port-960.jpg 960w, img/temp-hero-port-1920.jpg 1920w" sizes="100vw" alt="">
+        <img src="img/temp-hero-airport-1920.jpg" alt="">
+        <img src="img/temp-hero-warehouse-1920.jpg" alt="">
+      </div>
+      <div class="intro__shade" id="introShade"></div>
+    </div>
+
+    <div class="wrap hero__copy" id="heroCopy">
+      <div class="hero__h" aria-hidden="true">세계의 물류를 잇는<br>하나로TNS</div>
+      <p>고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.</p>
+      <a class="btn" href="#contact">견적·상담하기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="wrap hero__bar" id="heroBarWrap" aria-hidden="true"><ol id="heroBar"><li class="is-on"><i></i></li><li><i></i></li><li><i></i></li></ol></div>
+    <span class="scroll-cue" id="cue" aria-hidden="true">SCROLL</span>
+  </section>
+
+  <!-- 02 서비스: 가운데 카드가 커지는 슬라이드 -->
+  <section class="sec svc" id="services">
+    <div class="svc__cover" id="svcCover" aria-hidden="true"><img src="img/temp-hero-port-1920.jpg" alt=""><div class="svc__cover-shade" id="svcCoverShade"></div></div>
+    <div class="wrap svc__head">
+      <span class="label rv">SERVICES</span>
+      <h2 class="title split">필요한 서비스를 찾아보세요</h2>
+    </div>
+    <div class="swiper" id="svcSwiper">
+      <ul class="swiper-wrapper">
+        <li class="swiper-slide"><div class="card"><img src="img/temp-service-air.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">AIR</span><h3>항공운송</h3><p>긴급 화물을 항공편으로 운송합니다.</p></div></div></li>
+        <li class="swiper-slide"><div class="card"><img src="img/temp-hero-port-1920.jpg" srcset="img/temp-hero-port-960.jpg 960w, img/temp-hero-port-1920.jpg 1920w" sizes="(min-width:1024px) 46vw, 80vw" alt=""><div class="card__txt"><span class="card__en">SEA</span><h3>해상운송</h3><p>컨테이너 화물을 선박으로 운송합니다.</p></div></div></li>
+        <li class="swiper-slide"><div class="card"><img src="img/temp-service-inland.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">INLAND</span><h3>내륙운송</h3><p>항만과 물류센터를 차량으로 잇습니다.</p></div></div></li>
+        <li class="swiper-slide"><div class="card"><img src="img/temp-service-rail.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">RAIL</span><h3>철도운송</h3><p>장거리 화물을 철도로 운송합니다.</p></div></div></li>
+        <li class="swiper-slide"><div class="card"><img src="img/temp-service-warehouse.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">WAREHOUSE</span><h3>창고보관</h3><p>입고부터 보관·출고까지 관리합니다.</p></div></div></li>
+        <li class="swiper-slide"><div class="card"><img src="img/temp-service-ecommerce.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">E-COMMERCE</span><h3>이커머스</h3><p>온라인 주문의 포장과 배송을 지원합니다.</p></div></div></li>
+        <li class="swiper-slide"><div class="card"><img src="img/temp-service-it.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">IT SYSTEM</span><h3>IT시스템</h3><p>물류 진행 상황과 데이터를 확인합니다.</p></div></div></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <div class="svc__ctrl">
+        <button class="svc__arrow" id="svcPrev" aria-label="이전 서비스"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="svc__num" id="svcNum" aria-live="polite"><b>02</b> / 07</span>
+        <button class="svc__arrow" id="svcNext" aria-label="다음 서비스"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="svc__all"><a class="link" aria-disabled="true"><span class="sr">ALL SERVICES </span>전체 서비스 보기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- 한눈에 보는 HTNS -->
+  <section class="sec" id="glance" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="wrap">
+      <div class="sec__head"><div><span class="label rv">AT A GLANCE</span><h2 class="title split">한눈에 보는 HTNS</h2></div></div>
+      <dl class="glance__grid">
+        <div class="stat rv"><dt>글로벌 거점</dt><dd>—<small>곳</small></dd></div>
+        <div class="stat rv"><dt>진출 국가</dt><dd>—<small>개국</small></dd></div>
+        <div class="stat rv"><dt>연간 물동량</dt><dd>—</dd></div>
+      </dl>
+      <p class="note rv">* 집계 기준일 · 수치 및 물동량 단위 확인 예정</p>
+    </div>
+  </section>
+
+  <!-- 인증·고객사 로고 띠 -->
+  <section class="band" aria-label="인증 및 주요 고객사">
+    <div class="wrap band__in">
+      <div class="rv">
+        <h3>인증 마크</h3>
+        <ul><li class="ph">[CERT 01]</li><li class="ph">[CERT 02]</li><li class="ph">[CERT 03]</li></ul>
+        <p>IATA 자료 확인 후 게재</p>
+      </div>
+      <div class="rv">
+        <h3>주요 고객사</h3>
+        <ul><li class="ph">[CLIENT 01]</li><li class="ph">[CLIENT 02]</li><li class="ph">[CLIENT 03]</li></ul>
+        <p>로고 사용 승인 후 게재</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 글로벌 네트워크 -->
+  <section class="net" id="network">
+    <div class="net__pin" id="netPin">
+      <div class="ph net__map" id="netMap">[세계지도 일러스트 + 항로 점선]</div>
+      <div class="wrap net__in">
+        <span class="label" id="netLabel">GLOBAL NETWORK</span>
+        <h2 class="net__title" id="netTitle">글로벌 네트워크</h2>
+        <div class="net__side" id="netSide">
+          <p class="note">* 권역별 거점 수 · 집계 확인 예정</p>
+          <a class="link" aria-disabled="true">거점 찾기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <ul class="net__cards" id="netCards">
+          <li class="gcard"><span>AMERICAS</span><b>미주</b><em>—<small>곳</small></em></li>
+          <li class="gcard"><span>EUROPE</span><b>유럽</b><em>—<small>곳</small></em></li>
+          <li class="gcard"><span>ASIA</span><b>아시아</b><em>—<small>곳</small></em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 HTNS 소식 -->
+  <section class="sec news" id="news">
+    <div class="wrap">
+      <div class="sec__head">
+        <div><span class="label rv">NEWSROOM</span><h2 class="title split">HTNS 소식</h2></div>
+        <a class="link rv" aria-disabled="true">전체 소식 보기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ul class="news__grid">
+        <li class="rv"><div class="news__img"><img src="img/temp-news-01.jpg" alt="" loading="lazy"></div><p class="news__meta"><b>보도자료</b>2024.07.10</p><h3>하나로TNS, 하동군과 K-농특산물 유럽에 선보인다</h3><p>하동 농특산물 수출협약을 바탕으로 동유럽 시장 개척에 협력합니다.</p></li>
+        <li class="rv"><div class="news__img"><img src="img/temp-news-02.jpg" alt="" loading="lazy"></div><p class="news__meta"><b>보도자료</b>2024.06.30</p><h3>하나로TNS, 인도 ECU Worldwide와 전략적 파트너십 체결</h3><p>복합운송과 창고 개발·운영 분야의 글로벌 협력을 확대합니다.</p></li>
+        <li class="rv"><div class="news__img"><img src="img/temp-news-03.jpg" alt="" loading="lazy"></div><p class="news__meta"><b>보도자료</b>2024.06.15</p><h3>HTNS, IATA 리튬배터리 항공운송인증 자격취득</h3><p>리튬배터리 항공운송의 전문성과 관리 체계를 국제 인증으로 인정받았습니다.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="ft" id="contact">
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__links"><a aria-disabled="true">개인정보처리방침</a><a aria-disabled="true">채용</a></div>
+    </div>
+    <div class="ft__info">
+      <strong>하나로TNS</strong>
+      <span>대표이사 정의옥 · 사업자등록번호 124-81-59766</span>
+      <span>경기도 수원시 광교로 105 (이의동) 415호</span>
+      <span>TEL <a href="tel:031-888-5500">031-888-5500</a> · FAX 031-888-5501</span>
+    </div>
+    <p class="ft__copy">© Hanaro TNS. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="맨 위로">TOP</button>
+
+<!-- 인터랙션 도구 (포스코플로우와 같은 종류): GSAP + ScrollTrigger, Lenis, Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = window.gsap && window.ScrollTrigger;
+  const hd = $('#hd');
+
+  /* ── 1. 부드러운 스크롤 (Lenis) ── */
+  let lenis = null;
+  if (!reduce && window.Lenis && hasGsap) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  const goTo = target => lenis ? lenis.scrollTo(target, { offset: 0 }) : (typeof target === 'number' ? scrollTo({ top: target, behavior: 'smooth' }) : target.scrollIntoView({ behavior: 'smooth' }));
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const el = id === '#top' ? 0 : $(id);
+    if (el === null) return; e.preventDefault(); goTo(el); setMenu(false);
+  }));
+
+  /* ── 모바일 메뉴 ── */
+  const mnav = $('#mnav'), burger = $('#burger');
+  function setMenu(open) { mnav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); }
+  burger.onclick = () => setMenu(true);
+  $('#mclose').onclick = () => setMenu(false);
+
+  /* ── 헤더 상태 + TOP 버튼 ── */
+  let introDark = true, lastY = 0, introST = null;
+  const introEl = $('#intro'), toTop = $('#toTop');
+  const onScroll = () => {
+    const y = scrollY, introEnd = (introST ? introST.end : introEl.offsetTop + introEl.offsetHeight) - 120;
+    const past = y > introEnd;
+    hd.classList.toggle('is-solid', past);
+    hd.classList.toggle('on-dark', !past && introDark);
+    hd.classList.toggle('is-hidden', past && y > lastY + 4 && y > introEnd + 200);
+    if (y < lastY - 4) hd.classList.remove('is-hidden');
+    toTop.classList.toggle('is-on', y > innerHeight * 1.5);
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  toTop.onclick = () => goTo(0);
+
+  /* ── 히어로 사진 교차 (6초마다) ── */
+  const imgs = $$('#heroBg img'), bars = $$('#heroBar li');
+  let cur = 0, heroLocked = false;
+  const showHero = n => { imgs[cur].classList.remove('is-on'); bars[cur].classList.remove('is-on'); cur = n; imgs[cur].classList.add('is-on'); bars[cur].classList.add('is-on'); };
+  if (!reduce) setInterval(() => { if (!heroLocked) showHero((cur + 1) % imgs.length); }, 6000);
+  // 서비스로 넘어갈 때는 항만 사진으로 고정 (가운데 카드 사진과 같은 사진)
+  const lockHero = on => { if (on === heroLocked) return; heroLocked = on; if (on && cur !== 0) showHero(0); };
+
+  /* ── 2. 서비스 슬라이드 (Swiper) ── */
+  if (window.Swiper) {
+    const total = $$('#svcSwiper .swiper-slide').length;
+    const pad = n => String(n).padStart(2, '0');
+    window.svcSwiper = new Swiper('#svcSwiper', {
+      slidesPerView: 'auto', centeredSlides: true, spaceBetween: 0, loop: true, initialSlide: 1, speed: 800, grabCursor: true,
+      keyboard: { enabled: true }, a11y: { prevSlideMessage: '이전 서비스', nextSlideMessage: '다음 서비스' },
+      navigation: { prevEl: '#svcPrev', nextEl: '#svcNext' },
+      on: { slideChange(s) { $('#svcNum').innerHTML = `<b>${pad(s.realIndex + 1)}</b> / ${pad(total)}`; } }
+    });
+  }
+
+  /* ── 스크롤 등장 (기본) ── */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  if (!hasGsap || reduce) { onScroll(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── 3. 제목 줄 단위 등장 (SplitText 느낌) ── */
+  $$('.split').forEach(h => {
+    h.innerHTML = `<span class="ln"><span>${h.innerHTML}</span></span>`;
+    gsap.from(h.querySelector('.ln > span'), { yPercent: 110, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+
+  const mm = gsap.matchMedia();
+
+  /* ── 4. 인트로: 콜라주 → 사진이 화면 가득 (데스크톱만) ── */
+  mm.add('(min-width: 1024px)', () => {
+    const title = $('#introTitle'), main = $('#introMain'), tiles = $$('.tile'), copy = $('#heroCopy').children, bar = $('#heroBarWrap'), cue = $('#cue');
+    title.classList.remove('sr');
+    gsap.set([title, tiles, cue], { visibility: 'visible' });
+    gsap.set(main, { '--ct': '40%', '--cx': '32%', '--cb': '13%', '--cr': '20px' });
+    gsap.set('#heroBg', { scale: 1.18 });
+    gsap.set('#introShade', { opacity: 0 });
+    gsap.set([...copy, bar], { autoAlpha: 0, y: 40 });
+    introDark = false;
+
+    // 처음 들어왔을 때: 제목이 아래에서 올라오고 사진들이 차례로 나타남
+    gsap.from(title.querySelectorAll('.ln > span'), { yPercent: 110, duration: 1.2, ease: 'power4.out', stagger: .12, delay: .1 });
+    gsap.from([main, ...tiles], { y: 80, autoAlpha: 0, duration: 1.2, ease: 'power3.out', stagger: .08, delay: .3 });
+
+    // 스크롤: 화면을 고정한 채로 가운데 사진이 펼쳐짐
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#intro', start: 'top top', end: '+=260%', scrub: 1, pin: true, anticipatePin: 1,
+        onUpdate: s => { introDark = s.progress > .28; lockHero(s.progress > .5); onScroll(); }
+      }
+    });
+    introST = tl.scrollTrigger;
+    tl.to(cue, { autoAlpha: 0, duration: .1 }, 0)
+      .to(title, { yPercent: -60, autoAlpha: 0, duration: .35, ease: 'none' }, 0)
+      .to(main, { '--ct': '0%', '--cx': '0%', '--cb': '0%', '--cr': '0px', duration: .7, ease: 'power2.inOut' }, 0)
+      .to('#heroBg', { scale: 1, duration: .7, ease: 'power2.inOut' }, 0)
+      .to(tiles.slice(0, 2), { xPercent: -140, autoAlpha: 0, duration: .55, ease: 'power2.in' }, 0)
+      .to(tiles.slice(2), { xPercent: 140, autoAlpha: 0, duration: .55, ease: 'power2.in' }, 0)
+      .to('#introShade', { opacity: 1, duration: .3 }, .4)
+      .to([...copy, bar], { autoAlpha: 1, y: 0, duration: .25, stagger: .05, ease: 'power2.out' }, .68)
+      .to([...copy, bar], { autoAlpha: 0, y: -30, duration: .15, ease: 'power1.in' }, 1)
+      .to({}, { duration: .625 }, 1);  // 멈춤 구간: 이 동안 서비스 섹션이 위로 덮으며 올라옴
+
+    return () => { title.classList.add('sr'); introDark = true; introST = null; };
+  });
+
+  /* ── 4-2. 히어로 사진 → 서비스 가운데 카드로 줄어듦 (데스크톱만) ── */
+  mm.add('(min-width: 1024px)', () => {
+    const svc = $('#services'), cover = $('#svcCover');
+    svc.classList.add('svc--motion', 'is-intro');
+    gsap.set(svc, { marginTop: '-100svh' });   // 히어로가 멈춰 있는 동안 그 위로 덮으며 올라옴
+    const target = () => {
+      const c = svc.querySelector('.swiper-slide-active .card').getBoundingClientRect(), b = svc.getBoundingClientRect();
+      return { top: c.top - b.top, left: c.left - b.left, width: c.width, height: c.height };
+    };
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: svc, start: 'top top', end: '+=130%', scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: s => svc.classList.toggle('is-intro', s.progress < .62)
+      }
+    });
+    tl.to('#svcCoverShade', { opacity: 0, duration: .45, ease: 'none' }, 0)
+      .to(cover, { top: () => target().top, left: () => target().left, width: () => target().width, height: () => target().height, duration: .6, ease: 'power2.inOut' }, 0)
+      .to(cover, { autoAlpha: 0, duration: .08 }, .62)
+      .to({}, { duration: .3 }, .7);
+    return () => { svc.classList.remove('svc--motion', 'is-intro'); };
+  });
+
+  /* ── 5. 글로벌 네트워크: 배경이 남색으로 → 제목이 차오름 → 카드가 밀려 들어옴 (데스크톱만) ── */
+  mm.add('(min-width: 901px)', () => {
+    const t = $('#netTitle');
+    const original = t.textContent;
+    t.setAttribute('aria-label', original);
+    t.innerHTML = [...original].map(c => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join('');
+    const chars = t.querySelectorAll('.ch'), cards = $$('#netCards .gcard');
+
+    gsap.set('#network', { backgroundColor: '#eef3fa' });
+    gsap.set(t, { color: '#0a1424' });
+    gsap.set('#netLabel', { color: '#1f5fd6' });
+    gsap.set(['#netMap', '#netSide'], { autoAlpha: 0 });
+    gsap.set(cards, { xPercent: 120, autoAlpha: 0 });
+
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#network', start: 'top top', end: '+=180%', scrub: 1, pin: '#netPin', anticipatePin: 1 } });
+    tl.to('#network', { backgroundColor: '#0a1424', duration: .3, ease: 'none' }, 0)
+      .to('#netLabel', { color: '#8fb2f2', duration: .3 }, 0)
+      .to(t, { color: 'rgba(255,255,255,.22)', duration: .3 }, 0)
+      .to(chars, { color: '#fff', duration: .05, stagger: .025 }, .3)
+      .to('#netMap', { autoAlpha: 1, duration: .25 }, .45)
+      .to('#netSide', { autoAlpha: 1, duration: .2 }, .55)
+      .to(cards, { xPercent: 0, autoAlpha: 1, duration: .35, stagger: .08, ease: 'power3.out' }, .55);
+
+    return () => { t.textContent = original; t.removeAttribute('aria-label'); };
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  onScroll();
+})();
+</script>
+</body>
+</html>
