@@ -283,7 +283,19 @@ main { position: relative; }
   .cta__actions .btn { width: 100%; }
 }
 
-/* @@CSS-SECTIONS@@ */
+/* ───────── 07 푸터 ───────── */
+.ft { position: relative; padding: var(--sp-6) 0 var(--sp-6); background: var(--c-footer); color: var(--c-on-navy); font-size: var(--fs-small); }
+.ft__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-navy-line); }
+.ft__logo { height: clamp(28px, 3vw, 40px); width: auto; }
+.ft__links { display: flex; gap: var(--sp-3); }
+.ft__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-white); font-weight: 600; text-decoration: none; }
+.ft__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ft__info { display: grid; gap: 4px; margin-top: var(--sp-4); font-style: normal; line-height: 1.7; }
+.ft__info strong { margin-bottom: 4px; font-size: 16px; color: var(--c-white); }
+.ft__copy { margin-top: var(--sp-3); color: var(--c-on-navy); }
+.to-top { position: fixed; z-index: 90; right: 20px; bottom: 20px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--c-white); color: var(--c-navy); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-decoration: none; box-shadow: 0 10px 24px -12px rgb(0 0 0 / .4), 0 0 0 1px rgb(0 0 0 / .06); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s, transform .2s var(--ease); }
+.to-top.is-show { opacity: 1; visibility: visible; }
+.to-top:hover { transform: translateY(-2px); }
 
 /* ───────── 움직임 줄이기 설정 ───────── */
 @media (prefers-reduced-motion: reduce) {

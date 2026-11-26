@@ -9,6 +9,7 @@
   var hd = document.getElementById('hd');
   var hero = document.querySelector('.hero');
   var media = document.getElementById('heroMedia');
+  var toTop = document.querySelector('.to-top');
 
   /* ── 1. 헤더: 히어로를 지나면 흰 배경, 아래로 스크롤하면 숨김 ── */
   var lastY = window.scrollY;
@@ -16,6 +17,7 @@
     var y = window.scrollY;
     var pastHero = hero ? y > hero.offsetHeight - hd.offsetHeight : y > 10;
     hd.classList.toggle('is-solid', pastHero);
+    if (toTop) toTop.classList.toggle('is-show', y > window.innerHeight);
     if (!hd.classList.contains('is-open')) {
       hd.classList.toggle('is-hidden', y > lastY && y > 300);
     }
