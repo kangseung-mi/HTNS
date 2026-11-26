@@ -171,7 +171,7 @@ main { position: relative; }
 .hero__desc { margin-top: var(--sp-3); max-width: 34em; font-size: var(--fs-lead); color: var(--c-on-navy); }
 .hero__text .btn { margin-top: var(--sp-5); }
 /* 카드 → 풀블리드: JS가 --p(0~1)를 스크롤에 맞춰 바꿈 */
-.hero__media { --p: 0; position: relative; margin-top: clamp(48px, 8vh, 88px); height: 92vh; min-height: 520px;
+.hero__media { --p: 0; position: relative; overflow: hidden; margin-top: clamp(48px, 8vh, 88px); height: 92vh; min-height: 520px;
   clip-path: inset(0 calc((1 - var(--p)) * max((100% - var(--wrap)) / 2, var(--gutter))) round calc((1 - var(--p)) * var(--radius))); }
 .hero__ph { position: absolute; inset: 0; transform: scale(calc(1.06 - var(--p) * .06)); }
 @media (max-width: 600px) {
