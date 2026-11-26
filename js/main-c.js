@@ -1,6 +1,6 @@
 /* =========================================================
    HTNS 메인 시안 C — main-c.js (라이브러리 없음, 순수 JS)
-   1. 헤더  2. 히어로 확대  3. 등장 애니메이션  4. 숫자 카운트업  5. 경로선
+   1. 헤더  2. 히어로 확대  3. 등장 애니메이션  4. 숫자 카운트업
    ========================================================= */
 (function () {
   'use strict';
@@ -106,49 +106,6 @@
     a.addEventListener('focus', show);
   });
 
-  /* ── 5. 경로선: 히어로 아래에서 CTA까지 선이 스크롤에 맞춰 그려지고, 섹션마다 점(거점)이 켜짐 ──
-     점 위치는 [data-node]가 붙은 요소(섹션 라벨)의 높이를 따름 */
-  var route = document.querySelector('.route');
-  var routeFill = route && route.querySelector('.route__fill');
-  var nodes = [];
-  var routeTop = 0, routeH = 0;
-
-  function mainTop() {
-    return document.getElementById('main').getBoundingClientRect().top + window.scrollY;
-  }
-
-  function layoutRoute() {
-    if (!route) return;
-    var mt = mainTop();
-    var end = document.querySelector('[data-route-end]');
-    routeTop = hero ? hero.offsetTop + hero.offsetHeight - mt : 0;
-    var endY = end ? end.getBoundingClientRect().top + window.scrollY - mt : document.getElementById('main').offsetHeight;
-    routeH = Math.max(endY - routeTop, 0);
-    route.style.top = routeTop + 'px';
-    route.style.height = routeH + 'px';
-
-    nodes.forEach(function (n) { n.dot.remove(); });
-    nodes = [];
-    document.querySelectorAll('[data-node]').forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      var y = r.top + window.scrollY - mt + r.height / 2 - routeTop;
-      if (y < 0 || y > routeH) return;
-      var dot = document.createElement('i');
-      dot.className = 'route__node';
-      dot.style.top = y + 'px';
-      route.appendChild(dot);
-      nodes.push({ dot: dot, y: y });
-    });
-  }
-
-  function updateRoute() {
-    if (!route || !routeH) return;
-    // 화면 60% 지점까지 선이 그려짐
-    var drawn = window.scrollY + window.innerHeight * 0.6 - (mainTop() + routeTop);
-    var k = reduce ? 1 : Math.min(Math.max(drawn / routeH, 0), 1);
-    routeFill.style.setProperty('--route', k.toFixed(4));
-    nodes.forEach(function (n) { n.dot.classList.toggle('is-on', reduce || drawn >= n.y); });
-  }
 
   /* ── 스크롤·크기 변경 ── */
   var ticking = false;
@@ -156,11 +113,11 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
-      updateHeader(); updateHero(); updateRoute();
+      updateHeader(); updateHero();
       ticking = false;
     });
   }
-  function onResize() { layoutRoute(); onScroll(); }
+  function onResize() { onScroll(); }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize);

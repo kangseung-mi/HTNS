@@ -153,16 +153,6 @@ ul, ol { padding: 0; list-style: none; }
   .hd.is-open .hd__menu { visibility: visible; opacity: 1; }
 }
 
-/* ───────── 경로선 모티프 ───────── */
-/* 히어로 아래에서 시작해 CTA까지 섹션 왼쪽 여백을 따라 내려가는 선 하나 */
-main { position: relative; }
-.route { position: absolute; z-index: 5; left: calc(max((100% - var(--wrap)) / 2, var(--gutter)) - var(--gutter) / 2); top: 0; height: 0; width: 2px; pointer-events: none; }
-.route__track, .route__fill { position: absolute; inset: 0; display: block; }
-.route__track { background: repeating-linear-gradient(to bottom, rgb(127 140 160 / .45) 0 6px, transparent 6px 14px); }
-.route__fill { background: var(--c-blue); transform-origin: top; transform: scaleY(var(--route, 0)); }
-.route__node { position: absolute; left: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--c-soft); border: 2px solid rgb(127 140 160 / .8); transition: background .2s, border-color .2s, transform .2s var(--ease); }
-.route__node.is-on { background: var(--c-blue); border-color: var(--c-blue); transform: scale(1.25); }
-@media (max-width: 600px) { .route { left: 8px; } }
 
 /* ───────── 01 히어로 ───────── */
 .hero { position: relative; padding-top: calc(var(--hd) + clamp(48px, 9vh, 104px)); background: var(--c-navy); color: var(--c-white); }
@@ -303,6 +293,5 @@ main { position: relative; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-reveal], .js [data-enter] { opacity: 1 !important; transform: none !important; }
   .hero__media { --p: 1 !important; }
-  .route__fill { transform: none !important; }
   .js .map__routes path { clip-path: none !important; }
 }
