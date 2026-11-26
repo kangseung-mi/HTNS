@@ -33,7 +33,7 @@
     --line: #e2e2e2;
     --text: #1a1a1a;
     --muted: #6f6f6f;
-    --blue: #1f5fd6;          /* HTNS 블루: 포인트는 이것 하나 */
+    --blue: #0F7AF2;          /* HTNS 블루: 포인트는 이것 하나 */
     --gut: clamp(20px, 5vw, 80px);
     --max: 1360px;
     --hd: 72px;
@@ -78,6 +78,7 @@
   .hd.is-scrolled, .hd.is-open { background: rgb(11 26 46 / .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .hd__bar { height: 100%; display: flex; align-items: center; gap: 48px; }
   .hd__logo { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+  .hd__logo img { display: block; height: 24px; width: auto; } /* 어두운 배경용 흰 로고 */
   .hd__menu { display: flex; gap: 40px; margin-right: auto; }
   .hd__menu a { position: relative; font-size: 15px; font-weight: 500; text-decoration: none; padding: 8px 0; opacity: .9; }
   .hd__menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -242,6 +243,7 @@
   .ft { background: var(--navy); color: var(--on-navy); padding: 80px 0 120px; font-size: 14px; }
   .ft__top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid var(--navy-line); }
   .ft__logo { font-size: clamp(48px, 7vw, 96px); font-weight: 800; letter-spacing: -0.04em; color: #fff; line-height: 1; }
+  .ft__logo img { display: block; height: clamp(32px, 4vw, 56px); width: auto; }
   .ft__links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
   .ft__links a { color: #fff; font-weight: 500; text-decoration: none; }
   .ft__info { margin-top: 36px; font-style: normal; display: grid; gap: 6px; line-height: 1.6; font-weight: 300; }
@@ -254,6 +256,7 @@
     transform: translate(-50%, 140%); transition: transform .5s var(--ease); }
   .dock.is-show { transform: translate(-50%, 0); }
   .dock__logo { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+  .dock__logo img { display: block; height: 18px; width: auto; } /* 흰 배경이라 원래 파란색 그대로 */
   .dock .btn { height: 40px; padding: 0 18px; font-size: 14px; border-radius: 10px; }
   .to-top { position: fixed; z-index: 90; right: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--navy); text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .06em;
     box-shadow: 0 10px 24px -12px rgb(0 0 0 / .4), 0 0 0 1px rgb(0 0 0 / .08); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); }
@@ -270,7 +273,7 @@
 
 <header class="hd" id="hd">
   <div class="wrap hd__bar">
-    <a class="hd__logo" href="#top">HTNS</a>
+    <a class="hd__logo" href="#top"><img src="img/logo-htns-white.svg" alt="HTNS"></a>
     <nav class="hd__menu" aria-label="주 메뉴">
       <a href="#services">물류서비스</a>
       <a href="#network">글로벌 네트워크</a>
@@ -440,7 +443,7 @@
 <footer class="ft" id="contact">
   <div class="wrap">
     <div class="ft__top">
-      <span class="ft__logo">HTNS</span>
+      <span class="ft__logo"><img src="img/logo-htns-white.svg" alt="HTNS"></span>
       <div class="ft__links">
         <!-- 개인정보처리방침·채용 페이지 주소 확정 후 href 추가. TOP은 오른쪽 아래 떠 있는 버튼 하나로 통일 -->
         <a aria-disabled="true">개인정보처리방침</a>
@@ -459,7 +462,7 @@
 
 <!-- 공통: 스크롤하면 나타나는 떠 있는 바 + TOP -->
 <div class="dock" id="dock">
-  <a class="dock__logo" href="#top">HTNS</a>
+  <a class="dock__logo" href="#top"><img src="img/logo-htns.svg" alt="HTNS"></a>
   <a class="btn btn--blue" href="#contact">견적·상담</a>
 </div>
 <a class="to-top" id="to-top" href="#top">TOP</a>

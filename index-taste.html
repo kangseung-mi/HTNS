@@ -14,7 +14,7 @@
     --ink-2: #142238;
     --ink-line: rgb(255 255 255 / .14);
     --on-ink: #aebbd0;
-    --blue: #1f5fd6;       /* HTNS 블루 */
+    --blue: #0F7AF2;       /* HTNS 블루 */
     --bg: #ffffff;
     --soft: #f4f6f9;
     --line: #e3e7ee;
@@ -63,6 +63,8 @@
   .hd.is-hidden { transform: translateY(-100%); }
   .hd__in { height: 100%; display: flex; align-items: center; gap: 48px; }
   .logo { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .logo img { display: block; height: 26px; width: auto; } .logo__w { display: none !important; } /* 흰 배경에선 원래 색 로고 */
+  .hd.on-dark:not(.is-solid) .logo__w { display: block !important; } .hd.on-dark:not(.is-solid) .logo__c { display: none; } /* 사진 위에선 흰 로고 */
   .hd__menu { display: flex; gap: 44px; margin-right: auto; font-size: 17px; font-weight: 600; }
   .hd__menu a { position: relative; padding: 8px 0; }
   .hd__menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform: scaleX(0); transition: transform .3s var(--ease); }
@@ -220,7 +222,7 @@
 
 <header class="hd on-dark" id="hd">
   <div class="wrap hd__in">
-    <a class="logo" href="#top" aria-label="HTNS 홈">HTNS</a>
+    <a class="logo" href="#top" aria-label="HTNS 홈"><img class="logo__w" src="img/logo-htns-white.svg" alt="HTNS"><img class="logo__c" src="img/logo-htns.svg" alt=""></a>
     <nav class="hd__menu" aria-label="주 메뉴">
       <a href="#services">물류서비스</a>
       <a href="#network">글로벌 네트워크</a>
@@ -537,7 +539,7 @@
 
     gsap.set('#network', { backgroundColor: '#eef3fa' });
     gsap.set(t, { color: '#0a1424' });
-    gsap.set('#netLabel', { color: '#1f5fd6' });
+    gsap.set('#netLabel', { color: '#0F7AF2' });
     gsap.set(['#netMap', '#netSide'], { autoAlpha: 0 });
     gsap.set(cards, { xPercent: 120, autoAlpha: 0 });
 
