@@ -248,6 +248,22 @@ main { position: relative; }
 @media (max-width: 1024px) { .network__grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .network__text .btn { width: 100%; } }
 
+/* ───────── 05 HTNS 소식 ───────── */
+/* 연회색 → 흰색으로 그라데이션 연결 */
+.news { background: linear-gradient(to bottom, var(--c-soft) 0, var(--c-white) 240px, var(--c-white) 100%); }
+.news__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+.card { display: block; text-decoration: none; color: var(--c-ink); transition: transform .25s var(--ease); }
+.card:hover { transform: translateY(-2px); }
+.card__img { aspect-ratio: 16 / 10; border-radius: var(--radius); }
+.card__img span { transition: transform .4s var(--ease); }
+.card:hover .card__img span { transform: scale(1.03); }
+.card__meta { margin-top: var(--sp-3); font-size: var(--fs-small); color: var(--c-muted); }
+.card__title { margin-top: var(--sp-1); font-size: var(--fs-h3); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+.card:hover .card__title { color: var(--c-blue-text); }
+.card__desc { margin-top: var(--sp-1); color: var(--c-text); }
+@media (max-width: 1024px) { .news__list { grid-template-columns: 1fr 1fr; } .news__list li:last-child { display: none; } }
+@media (max-width: 600px)  { .news__list { grid-template-columns: 1fr; } .news__list li:last-child { display: block; } }
+
 /* @@CSS-SECTIONS@@ */
 
 /* ───────── 움직임 줄이기 설정 ───────── */
