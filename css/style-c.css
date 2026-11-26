@@ -179,6 +179,24 @@ main { position: relative; }
   .hero__text .btn { width: 100%; }
 }
 
+/* ───────── 02 한눈에 보는 HTNS ───────── */
+/* 히어로 사진에서 같은 남색으로 끊김 없이 이어짐 */
+.glance { background: var(--c-navy); color: var(--c-on-navy); }
+.glance__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.stat { padding: var(--sp-4); border-radius: var(--radius); background: var(--c-navy-2); border: 1px solid var(--c-navy-line); }
+.stat__label { display: block; font-size: 16px; font-weight: 600; color: var(--c-on-navy); }
+.stat__value { display: flex; align-items: baseline; gap: 8px; margin-top: var(--sp-5); color: var(--c-white); }
+.stat__value b { font-size: var(--fs-num); font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.stat__unit { font-size: 20px; font-weight: 600; color: var(--c-on-navy); }
+.logos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--c-navy-line); }
+.logos__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.logos__item { display: grid; place-items: center; height: 72px; border-radius: var(--radius-sm); border: 1px dashed var(--c-navy-line); font-size: var(--fs-small); color: var(--c-on-navy); }
+.logos__note { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-on-navy); }
+@media (max-width: 860px) {
+  .glance__cards, .logos { grid-template-columns: 1fr; }
+  .stat__value { margin-top: var(--sp-3); }
+}
+
 /* @@CSS-SECTIONS@@ */
 
 /* ───────── 움직임 줄이기 설정 ───────── */
