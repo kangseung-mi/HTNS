@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <style>
-  /* POSCO FLOW 인터랙션 참고 시안 (인터랙션 넣기 전 파일: index-taste.before-flow.html) */
+  /* 시안 E: index-A 복사 → 꽉 찬 현장 사진, 큰 숫자 카드(카운트업), 섹션 사이 톤 연결 강화. POSCO FLOW 인터랙션 참고 시안 (인터랙션 넣기 전 파일: index-taste.before-flow.html) */
   :root {
     --ink: #0a1424;        /* 짙은 남색 */
     --ink-2: #142238;
@@ -215,6 +215,67 @@
   .js .rv { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
   .js .rv.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .js .rv { opacity: 1; transform: none; } }
+
+  /* =========================================================
+     시안 E 추가 스타일 (A의 스타일 위에 덮어씀)
+     배경 흐름: 히어로 사진 → 서비스 남색 → 수치(사진+남색) → 인증 띠 남색 → 네트워크(사진+남색) → 소식(남색→흰색) → 사진 띠 → 푸터 남색
+     ========================================================= */
+  :root { --ink-deep: #07101d; }
+
+  /* 서비스: 흰색 → 남색. 히어로 사진이 줄어들어도 뒤가 어두운 톤으로 이어짐 */
+  .svc { background: var(--ink); color: #fff; }
+  .svc .label { color: #8fb2f2; }
+  .svc__arrow { border-color: rgb(255 255 255 / .28); color: #fff; }
+  .svc__arrow:hover { background: #fff; border-color: #fff; color: var(--ink); }
+  .svc__num { color: var(--on-ink); }
+  .svc__num b { color: #fff; }
+  .svc .link { color: #fff; }
+
+  /* 한눈에 보는 HTNS: 꽉 찬 현장 사진 + 큰 숫자 카드 */
+  .glance { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding-bottom: clamp(64px, 8vw, 120px); }
+  .glance__bg { position: absolute; inset: 0; }
+  .glance__bg img { width: 100%; height: 100%; object-fit: cover; }
+  .glance__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0%, rgb(10 20 36 / .55) 22%, rgb(10 20 36 / .6) 70%, var(--ink) 100%); }
+  .glance__in { position: relative; z-index: 1; }
+  .glance .label { color: #8fb2f2; }
+  .glance__grid { gap: 20px; border-top: 0; }
+  .glance .stat, .glance .stat + .stat { padding: 32px 32px 40px; border: 1px solid rgb(255 255 255 / .18); border-radius: var(--r); background: rgb(10 20 36 / .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .glance .stat dt { color: var(--on-ink); }
+  .glance .stat dd { display: flex; align-items: baseline; margin-top: clamp(48px, 7vh, 88px); font-size: clamp(64px, 7.4vw, 120px); }
+  .glance .stat dd b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .glance .stat dd small { color: var(--on-ink); }
+  .glance .note { color: var(--on-ink); }
+
+  /* 인증·고객사 띠: 회색 박스 → 남색 위 테두리 칸 */
+  .band { background: var(--ink); color: #fff; padding: 0 0 clamp(64px, 8vw, 104px); }
+  .band__in { padding-top: 48px; border-top: 1px solid var(--ink-line); }
+  .band .ph { background: transparent; border-color: rgb(255 255 255 / .24); color: var(--on-ink); }
+  .band p { color: var(--on-ink); }
+
+  /* 글로벌 네트워크: 회색 지도 박스 → 꽉 찬 현장 사진 + 항로 점선 */
+  .net__photo { position: absolute; inset: 0; z-index: 0; opacity: .5; }
+  .net__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .net__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0%, rgb(10 20 36 / .35) 30%, rgb(10 20 36 / .55) 75%, var(--ink) 100%); }
+  .net__map { position: absolute; z-index: 0; right: var(--gut); top: calc(var(--hd) + 40px); width: 56%; height: 44%; }
+  .net__map svg { width: 100%; height: 100%; }
+  .net__map path { fill: none; stroke: #8fb2f2; stroke-width: 2; stroke-dasharray: 6 9; }
+  .net__map circle { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+  .gcard em b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { .net__map { position: relative; right: auto; top: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 32px; } }
+
+  /* 소식: 남색에서 흰색으로 이어지는 그라데이션 */
+  .news { background: linear-gradient(180deg, var(--ink) 0, #26354b 60px, #f4f6f9 170px, #fff 280px); }
+
+  /* 사진 띠: 글자 없는 꽉 찬 현장 사진. 위는 흰색, 아래는 푸터 남색으로 녹아듦 */
+  .photo-band { position: relative; height: 72vh; min-height: 420px; overflow: hidden; }
+  .photo-band img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(255 255 255 / .0) 0%, rgb(7 16 29 / 0) 55%, var(--ink-deep) 100%); }
+
+  /* 푸터: 밝은 회색 → 짙은 남색 (사진 띠에서 이어짐) */
+  .ft { background: var(--ink-deep); color: var(--on-ink); }
+  .ft__top { border-bottom-color: var(--ink-line); }
+  .ft__links { color: #fff; }
+  .ft__info strong { color: #fff; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -306,13 +367,16 @@
   </section>
 
   <!-- 한눈에 보는 HTNS -->
-  <section class="sec" id="glance" style="padding-bottom:clamp(64px,8vw,120px)">
-    <div class="wrap">
+  <section class="sec glance" id="glance">
+    <!-- 꽉 찬 현장 사진 배경 (임시 사진) -->
+    <div class="glance__bg" aria-hidden="true"><img src="img/temp-hero-airport-1920.jpg" alt="" loading="lazy"></div>
+    <div class="wrap glance__in">
       <div class="sec__head"><div><span class="label rv">AT A GLANCE</span><h2 class="title split">한눈에 보는 HTNS</h2></div></div>
       <dl class="glance__grid">
-        <div class="stat rv"><dt>글로벌 거점</dt><dd>—<small>곳</small></dd></div>
-        <div class="stat rv"><dt>진출 국가</dt><dd>—<small>개국</small></dd></div>
-        <div class="stat rv"><dt>연간 물동량</dt><dd>—</dd></div>
+        <!-- 수치가 확인되면 data-count에 숫자만 넣으면 카운트업됨 (예: data-count="42") -->
+        <div class="stat rv"><dt>글로벌 거점</dt><dd><b data-count="">—</b><small>곳</small></dd></div>
+        <div class="stat rv"><dt>진출 국가</dt><dd><b data-count="">—</b><small>개국</small></dd></div>
+        <div class="stat rv"><dt>연간 물동량</dt><dd><b data-count="">—</b></dd></div>
       </dl>
       <p class="note rv">* 집계 기준일 · 수치 및 물동량 단위 확인 예정</p>
     </div>
@@ -337,7 +401,15 @@
   <!-- 03 글로벌 네트워크 -->
   <section class="net" id="network">
     <div class="net__pin" id="netPin">
-      <div class="ph net__map" id="netMap">[세계지도 일러스트 + 항로 점선]</div>
+      <!-- 꽉 찬 현장 사진 배경 (임시 사진) -->
+      <div class="net__photo" id="netPhoto" aria-hidden="true"><img src="img/temp-services-bg-1920.jpg" alt="" loading="lazy"></div>
+      <!-- [세계지도 일러스트 + 항로 점선] 자리: 지도 일러스트가 오면 이 SVG 뒤에 넣기 -->
+      <div class="net__map" id="netMap" aria-hidden="true">
+        <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+          <path d="M150 190 Q 330 60 520 170" /><path d="M520 170 Q 610 120 690 200" /><path d="M690 200 Q 420 340 150 190" />
+          <circle cx="150" cy="190" r="7" /><circle cx="520" cy="170" r="7" /><circle cx="690" cy="200" r="7" />
+        </svg>
+      </div>
       <div class="wrap net__in">
         <span class="label" id="netLabel">GLOBAL NETWORK</span>
         <h2 class="net__title" id="netTitle">글로벌 네트워크</h2>
@@ -346,9 +418,9 @@
           <a class="link" aria-disabled="true">거점 찾기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <ul class="net__cards" id="netCards">
-          <li class="gcard"><span>AMERICAS</span><b>미주</b><em>—<small>곳</small></em></li>
-          <li class="gcard"><span>EUROPE</span><b>유럽</b><em>—<small>곳</small></em></li>
-          <li class="gcard"><span>ASIA</span><b>아시아</b><em>—<small>곳</small></em></li>
+          <li class="gcard"><span>AMERICAS</span><b>미주</b><em><b data-count="">—</b><small>곳</small></em></li>
+          <li class="gcard"><span>EUROPE</span><b>유럽</b><em><b data-count="">—</b><small>곳</small></em></li>
+          <li class="gcard"><span>ASIA</span><b>아시아</b><em><b data-count="">—</b><small>곳</small></em></li>
         </ul>
       </div>
     </div>
@@ -368,6 +440,8 @@
       </ul>
     </div>
   </section>
+  <!-- 꽉 찬 현장 사진 띠 (글자 없음, 아래는 푸터 남색으로 녹아듦) -->
+  <div class="photo-band" aria-hidden="true"><img src="img/temp-hero-warehouse-1920.jpg" alt="" loading="lazy"></div>
 </main>
 
 <footer class="ft" id="contact">
@@ -459,8 +533,21 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15 });
   $$('.rv').forEach(el => io.observe(el));
 
+  /* ── 시안 E: 큰 숫자 카운트업 ──
+     data-count에 숫자가 있으면 화면에 들어올 때 0부터 올라감. 비어 있으면 "—" 그대로 (수치 확인 전) */
+  const counts = $$('[data-count]').filter(el => el.dataset.count !== '' && !isNaN(+el.dataset.count));
+  const fmt = n => Math.round(n).toLocaleString('ko-KR');
+  if (!hasGsap || reduce) counts.forEach(el => { el.textContent = fmt(+el.dataset.count); });
+
   if (!hasGsap || reduce) { onScroll(); return; }
   gsap.registerPlugin(ScrollTrigger);
+
+  counts.forEach(el => {
+    const o = { v: 0 };
+    el.textContent = '0';
+    gsap.to(o, { v: +el.dataset.count, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); },
+      scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+  });
 
   /* ── 3. 제목 줄 단위 등장 (SplitText 느낌) ── */
   $$('.split').forEach(h => {
@@ -537,16 +624,14 @@
     t.innerHTML = [...original].map(c => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join('');
     const chars = t.querySelectorAll('.ch'), cards = $$('#netCards .gcard');
 
-    gsap.set('#network', { backgroundColor: '#eef3fa' });
-    gsap.set(t, { color: '#0a1424' });
-    gsap.set('#netLabel', { color: '#0F7AF2' });
+    // 시안 E: 앞 섹션(인증 띠)과 같은 남색에서 시작하고, 배경색 전환 대신 현장 사진이 드러남
+    gsap.set(t, { color: 'rgba(255,255,255,.22)' });
+    gsap.set('#netPhoto', { autoAlpha: 0 });
     gsap.set(['#netMap', '#netSide'], { autoAlpha: 0 });
     gsap.set(cards, { xPercent: 120, autoAlpha: 0 });
 
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#network', start: 'top top', end: '+=180%', scrub: 1, pin: '#netPin', anticipatePin: 1 } });
-    tl.to('#network', { backgroundColor: '#0a1424', duration: .3, ease: 'none' }, 0)
-      .to('#netLabel', { color: '#8fb2f2', duration: .3 }, 0)
-      .to(t, { color: 'rgba(255,255,255,.22)', duration: .3 }, 0)
+    tl.to('#netPhoto', { autoAlpha: .5, duration: .3, ease: 'none' }, 0)
       .to(chars, { color: '#fff', duration: .05, stagger: .025 }, .3)
       .to('#netMap', { autoAlpha: 1, duration: .25 }, .45)
       .to('#netSide', { autoAlpha: 1, duration: .2 }, .55)
