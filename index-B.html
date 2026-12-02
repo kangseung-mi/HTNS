@@ -6,7 +6,6 @@
 <title>하나로TNS: 세계의 물류를 잇는 하나로TNS</title>
 <meta name="description" content="고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <style>
   /* 시안 B: index-A 복사 → 꽉 찬 현장 사진, 큰 숫자 카드(카운트업), 섹션 사이 톤 연결 강화. POSCO FLOW 인터랙션 참고 시안 (인터랙션 넣기 전 파일: index-taste.before-flow.html) */
   :root {
@@ -112,81 +111,68 @@
   @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
   /* 한눈에 보는 HTNS */
-  .glance__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--text); }
-  .stat { padding: 40px 32px 48px 0; border-bottom: 1px solid var(--line); }
-  .stat + .stat { padding-left: 32px; border-left: 1px solid var(--line); }
-  .stat dt { font-size: 18px; font-weight: 600; color: var(--muted); }
-  .stat dd { margin-top: 40px; font-size: clamp(48px, 5.6vw, 88px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
-  .stat dd small { margin-left: 8px; font-size: 22px; font-weight: 600; letter-spacing: 0; }
   .note { margin-top: 20px; font-size: 14px; color: var(--muted); }
-  @media (max-width: 760px) { .glance__grid { grid-template-columns: 1fr; } .stat + .stat { padding-left: 0; border-left: 0; } .stat dd { margin-top: 20px; } }
 
   /* 인증·고객사 띠 */
-  .band { background: var(--soft); padding: 48px 0; }
-  .band__in { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .band h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
-  .band ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .band .ph { height: 72px; background: #fff; }
-  .band p { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  @media (max-width: 760px) { .band__in { grid-template-columns: 1fr; } }
 
-  /* 02 서비스: 가운데 카드가 커지는 가로 슬라이드 */
-  .svc { overflow: hidden; }
-  .svc__head { text-align: center; margin-bottom: clamp(40px, 5vw, 72px); }
-  .svc .swiper { overflow: visible; }
-  .svc { position: relative; background: #fff; }
-  .svc .swiper-slide { width: clamp(320px, 46vw, 760px); aspect-ratio: 16 / 9; height: auto; transition: transform .7s var(--ease), opacity .7s; transform: scale(.84); opacity: .9; }
-  .svc .swiper-slide-active { transform: scale(1); opacity: 1; }
-  .card { position: relative; height: 100%; border-radius: 0; overflow: hidden; color: #fff; background: var(--ink-2); }
-  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.2s var(--ease); }
-  .swiper-slide-active .card img { transform: scale(1); }
-  .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(10 20 36 / .88)); }
-  .card__txt { position: absolute; z-index: 1; left: 32px; right: 32px; bottom: 32px; }
-  .card__en { font-size: 13px; font-weight: 700; letter-spacing: .12em; opacity: .75; }
-  .card h3 { margin-top: 6px; font-size: clamp(24px, 2vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
-  .card p { margin-top: 10px; font-size: 16px; color: rgb(255 255 255 / .85); opacity: 0; transform: translateY(12px); transition: opacity .6s .15s, transform .6s .15s var(--ease); }
-  .swiper-slide-active .card p { opacity: 1; transform: none; }
-  .svc__ctrl { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: clamp(40px, 4vw, 56px); }
-  .svc__arrow { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s, color .3s, border-color .3s; }
-  .svc__arrow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .svc__num { min-width: 84px; text-align: center; font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .svc__num b { color: var(--text); }
-  .svc__all { text-align: center; margin-top: 28px; }
-  @media (max-width: 560px) { .svc .swiper-slide { width: 84vw; } .card__txt { left: 20px; right: 20px; bottom: 18px; } .card p { font-size: 14px; } }
-  /* 데스크톱: 히어로 사진이 줄어들어 가운데 카드가 되는 연출 */
-  .svc__cover { display: none; }
-  .svc--motion { height: 100svh; padding: var(--hd) 0 0; display: flex; flex-direction: column; justify-content: center; z-index: 10; }
-  .svc--motion > .swiper { width: 100%; min-width: 0; }
-  .svc--motion .svc__head { margin-bottom: clamp(28px, 4vh, 56px); }
-  .svc--motion .svc__ctrl { margin-top: clamp(24px, 3.5vh, 44px); }
-  .svc--motion .svc__all { margin-top: 12px; }
-  .svc--motion .svc__cover { display: block; position: absolute; z-index: 5; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
-  .svc__cover img { width: 100%; height: 100%; object-fit: cover; }
-  .svc__cover-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 20 36 / .55) 0%, rgb(10 20 36 / 0) 60%), linear-gradient(180deg, rgb(10 20 36 / .45) 0%, rgb(10 20 36 / .1) 40%, rgb(10 20 36 / .85) 100%); }
-  .svc__head, .svc__ctrl, .svc__all { transition: opacity .7s var(--ease), transform .7s var(--ease); }
-  .svc.is-intro .svc__head, .svc.is-intro .svc__ctrl, .svc.is-intro .svc__all { opacity: 0; transform: translateY(30px); }
-  .svc.is-intro .swiper-slide:not(.swiper-slide-active) { opacity: 0; transform: scale(.7); }
-  .svc.is-intro .card__txt { opacity: 0; }
-  .card__txt { transition: opacity .6s .1s; }
+  /* 02 서비스: 왼쪽(제목·버튼)은 고정, 오른쪽 카드 2열만 스크롤됨. 오른쪽 열은 200px 내려서 엇갈리게 (Figma 89:64) */
+  .svc { position: relative; background: var(--ink); color: #fff; }
+  .svc__grid { display: grid; grid-template-columns: minmax(0, 460fr) minmax(0, 1100fr); gap: 40px; align-items: start; }
+  .svc__side { position: sticky; top: calc(var(--hd) + 40px); }
+  .svc .label { color: #8fb2f2; font-weight: 500; letter-spacing: .02em; }
+  .svc__side .title { font-size: clamp(32px, 2.6vw, 48px); font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }
+  .svc__btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; margin-top: 40px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 17px; font-weight: 600; transition: background .3s var(--ease); }
+  .svc__btn:hover { background: #0a63c9; }
+  .svc__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 56px; padding-bottom: 200px; }
+  .svc__item:nth-child(even) { translate: 0 200px; }
+  .svc__img { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--ink-2); }
+  .svc__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .svc__item:hover .svc__img img { transform: scale(1.05); }
+  .svc__item h3 { margin-top: 32px; font-size: clamp(24px, 1.7vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
+  .svc__item p { margin-top: 20px; font-size: 16px; line-height: 1.5; color: rgb(255 255 255 / .8); }
+  .svc__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font-size: 15px; color: #fff; }
+  @media (max-width: 900px) {
+    .svc__grid { grid-template-columns: 1fr; gap: 40px; }
+    .svc__side { position: static; }
+    .svc__btn { margin-top: 24px; }
+    .svc__list { grid-template-columns: 1fr; padding-bottom: 0; }
+    .svc__item:nth-child(even) { translate: none; }
+  }
 
-  /* 03 글로벌 네트워크: 배경이 남색으로 바뀌고 카드가 밀려 들어옴 */
-  .net { position: relative; background: var(--ink); color: #fff; overflow: hidden; }
-  .net__pin { position: relative; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--hd) + 40px) 0 64px; }
-  .net__map { position: absolute; z-index: 0; right: var(--gut); top: calc(var(--hd) + 40px); width: 56%; height: 40%; background: rgb(255 255 255 / .04); border-color: var(--ink-line); color: var(--on-ink); }
-  .net__in { position: relative; z-index: 1; }
-  .net .label { color: #8fb2f2; }
-  .net__title { font-size: clamp(36px, 4.6vw, 68px); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
-  .net__title .ch { display: inline-block; }
-  .net__side { margin-top: 32px; }
-  .net .note { color: var(--on-ink); }
-  .net .link { margin-top: 24px; color: #fff; }
-  .net__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(48px, 7vh, 96px); }
-  .gcard { padding: 28px 28px 32px; border-radius: var(--r); background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .gcard span { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--on-ink); }
-  .gcard b { display: block; margin-top: 4px; font-size: 20px; font-weight: 600; }
-  .gcard em { display: block; margin-top: 40px; font-style: normal; font-size: clamp(40px, 3.6vw, 56px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .gcard em small { margin-left: 6px; font-size: 18px; font-weight: 600; }
-  @media (max-width: 900px) { .net__map { position: relative; right: auto; top: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 32px; } .net__pin { display: block; } .net__cards { grid-template-columns: 1fr; } }
+  /* 03 글로벌 네트워크: 회색 배경 + 점 세계지도. 지역 태그를 누르면 그 지역 정보 카드가 바뀜 (기존 HTNS 사이트 참고) */
+  .net { position: relative; background: #f3f4f6; color: var(--text); overflow: hidden; }
+  .net__head { text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
+  .net .label { color: var(--muted); font-weight: 600; letter-spacing: .08em; }
+  .net .note { margin-top: 12px; color: var(--muted); }
+  .net .link { margin-top: 16px; color: var(--text); }
+  .net__stage { position: relative; aspect-ratio: 2.69; }
+  .net__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* 지역 핀: 한눈에 보는 HTNS 캔버스 핀과 같은 모양 (이름 → 동그라미 → 세로선 → 거점). 선택 = 파랑, 나머지 = 회색 */
+  .rpin { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; translate: -50% -100%; padding: 0; color: #9aa3b0; font-size: 13px; font-weight: 600; transition: color .3s var(--ease); }
+  .rpin.is-down { flex-direction: column-reverse; translate: -50% 0; }
+  .rpin__name { padding: 2px 6px; white-space: nowrap; }
+  .rpin__dot { width: 10px; height: 10px; margin: 8px 0 0; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 25%, transparent); }
+  .rpin.is-down .rpin__dot { margin: 0 0 8px; }
+  .rpin__stem { width: 1px; height: var(--stem, 44px); background: currentColor; opacity: .7; }
+  .rpin:hover { color: var(--muted); }
+  .rpin[aria-pressed="true"] { color: var(--blue); }
+  /* 정보 카드: 특징 카드와 같은 글자 스타일 (파란 제목, 회색 설명) */
+  .rcard { position: absolute; z-index: 2; left: 0; top: 60%; width: 320px; padding: 24px 28px; border-radius: var(--r); background: #fff; box-shadow: 0 8px 24px rgb(10 20 36 / .06); transition: left .6s var(--ease), top .6s var(--ease); }
+  .rcard.is-pop { animation: rpop .5s var(--ease); }
+  @keyframes rpop { from { opacity: 0; transform: translateY(10px); } }
+  .rcard__top { display: flex; justify-content: space-between; align-items: baseline; }
+  .rcard h3 { font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -0.02em; color: var(--blue); }
+  .rcard .link { margin: 0; font-size: 13px; color: var(--muted); }
+  .rcard dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px; text-align: center; }
+  .rcard svg { display: block; margin: 0 auto 8px; color: #9aa3b0; }
+  .rcard dt { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+  .rcard dd { margin-top: 4px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) {
+    .rpin { font-size: 10px; } .rpin__dot { width: 7px; height: 7px; } .rpin__stem { height: calc(var(--stem, 44px) * .5); }
+    .net__stage { aspect-ratio: auto; }
+    .net__stage canvas { position: relative; display: block; height: auto; aspect-ratio: 2.69; }
+    .rcard { position: relative; left: auto !important; top: auto !important; width: auto; margin-top: 16px; }
+  }
 
   /* 04 소식 */
   .news__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -223,48 +209,25 @@
   :root { --ink-deep: #07101d; }
 
   /* 서비스: 흰색 → 남색. 히어로 사진이 줄어들어도 뒤가 어두운 톤으로 이어짐 */
-  .svc { background: var(--ink); color: #fff; }
-  .svc .label { color: #8fb2f2; }
-  .svc__arrow { border-color: rgb(255 255 255 / .28); color: #fff; }
-  .svc__arrow:hover { background: #fff; border-color: #fff; color: var(--ink); }
-  .svc__num { color: var(--on-ink); }
-  .svc__num b { color: #fff; }
-  .svc .link { color: #fff; }
 
-  /* 한눈에 보는 HTNS: 꽉 찬 현장 사진 + 큰 숫자 카드 */
-  .glance { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding-bottom: clamp(64px, 8vw, 120px); }
-  .glance__bg { position: absolute; inset: 0; }
-  .glance__bg img { width: 100%; height: 100%; object-fit: cover; }
-  .glance__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0%, rgb(10 20 36 / .55) 22%, rgb(10 20 36 / .6) 70%, var(--ink) 100%); }
-  .glance__in { position: relative; z-index: 1; }
-  .glance .label { color: #8fb2f2; }
-  .glance__grid { gap: 20px; border-top: 0; }
-  .glance .stat, .glance .stat + .stat { padding: 32px 32px 40px; border: 1px solid rgb(255 255 255 / .18); border-radius: var(--r); background: rgb(10 20 36 / .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .glance .stat dt { color: var(--on-ink); }
-  .glance .stat dd { display: flex; align-items: baseline; margin-top: clamp(48px, 7vh, 88px); font-size: clamp(64px, 7.4vw, 120px); }
-  .glance .stat dd b { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .glance .stat dd small { color: var(--on-ink); }
-  .glance .note { color: var(--on-ink); }
+  /* 한눈에 보는 HTNS: 밝은 회색 + 점 물결(토스 Ads 참고) + 특징 3개 */
+  .glance { position: relative; overflow: hidden; background: #f3f4f6; color: var(--text); text-align: center; padding-bottom: 0; }
+  .glance__head { margin-bottom: clamp(40px, 5vw, 64px); }
+  .glance .label { color: var(--muted); font-weight: 600; letter-spacing: .08em; }
+  .glance__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); max-width: 1200px; margin-inline: auto; }
+  .feat b { display: block; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -0.02em; color: #9aa3b0; transition: color .4s var(--ease); }
+  .feat.is-on b { color: var(--blue); }
+  .feat p { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #9aa3b0; transition: color .4s var(--ease); }
+  .feat.is-on p { color: var(--muted); }
+  .glance__wave { position: relative; height: clamp(320px, 40vw, 580px); margin-top: clamp(24px, 4vw, 56px); }
+  .glance__wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (max-width: 760px) { .glance__list { grid-template-columns: 1fr; } .feat p br { display: none; } }
 
-  /* 인증·고객사 띠: 회색 박스 → 남색 위 테두리 칸 */
-  .band { background: var(--ink); color: #fff; padding: 0 0 clamp(64px, 8vw, 104px); }
-  .band__in { padding-top: 48px; border-top: 1px solid var(--ink-line); }
-  .band .ph { background: transparent; border-color: rgb(255 255 255 / .24); color: var(--on-ink); }
-  .band p { color: var(--on-ink); }
 
   /* 글로벌 네트워크: 회색 지도 박스 → 꽉 찬 현장 사진 + 항로 점선 */
-  .net__photo { position: absolute; inset: 0; z-index: 0; opacity: .5; }
-  .net__photo img { width: 100%; height: 100%; object-fit: cover; }
-  .net__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--ink) 0%, rgb(10 20 36 / .35) 30%, rgb(10 20 36 / .55) 75%, var(--ink) 100%); }
-  .net__map { position: absolute; z-index: 0; right: var(--gut); top: calc(var(--hd) + 40px); width: 56%; height: 44%; }
-  .net__map svg { width: 100%; height: 100%; }
-  .net__map path { fill: none; stroke: #8fb2f2; stroke-width: 2; stroke-dasharray: 6 9; }
-  .net__map circle { fill: var(--blue); stroke: #fff; stroke-width: 2; }
-  .gcard em b { font-weight: 700; font-variant-numeric: tabular-nums; }
-  @media (max-width: 900px) { .net__map { position: relative; right: auto; top: auto; width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 32px; } }
-
-  /* 소식: 남색에서 흰색으로 이어지는 그라데이션 */
-  .news { background: linear-gradient(180deg, var(--ink) 0, #26354b 60px, #f4f6f9 170px, #fff 280px); }
+  /* 글로벌 네트워크: 어두운 배경 → 흰 배경 (한눈에 보는 HTNS 회색 섹션과 어울리게) */
+  /* 소식: 글로벌 네트워크 회색에서 흰색으로 이어지는 그라데이션 */
+  .news { background: linear-gradient(180deg, #f3f4f6 0, #fff 200px); }
 
   /* 사진 띠: 글자 없는 꽉 찬 현장 사진. 위는 흰색, 아래는 푸터 남색으로 녹아듦 */
   .photo-band { position: relative; height: 72vh; min-height: 420px; overflow: hidden; }
@@ -340,88 +303,60 @@
 
   <!-- 02 서비스: 가운데 카드가 커지는 슬라이드 -->
   <section class="sec svc" id="services">
-    <div class="svc__cover" id="svcCover" aria-hidden="true"><img src="img/temp-hero-port-1920.jpg" alt=""><div class="svc__cover-shade" id="svcCoverShade"></div></div>
-    <div class="wrap svc__head">
-      <span class="label rv">SERVICES</span>
-      <h2 class="title split">필요한 서비스를 찾아보세요</h2>
-    </div>
-    <div class="swiper" id="svcSwiper">
-      <ul class="swiper-wrapper">
-        <li class="swiper-slide"><div class="card"><img src="img/temp-service-air.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">AIR</span><h3>항공운송</h3><p>긴급 화물을 항공편으로 운송합니다.</p></div></div></li>
-        <li class="swiper-slide"><div class="card"><img src="img/temp-hero-port-1920.jpg" srcset="img/temp-hero-port-960.jpg 960w, img/temp-hero-port-1920.jpg 1920w" sizes="(min-width:1024px) 46vw, 80vw" alt=""><div class="card__txt"><span class="card__en">SEA</span><h3>해상운송</h3><p>컨테이너 화물을 선박으로 운송합니다.</p></div></div></li>
-        <li class="swiper-slide"><div class="card"><img src="img/temp-service-inland.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">INLAND</span><h3>내륙운송</h3><p>항만과 물류센터를 차량으로 잇습니다.</p></div></div></li>
-        <li class="swiper-slide"><div class="card"><img src="img/temp-service-rail.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">RAIL</span><h3>철도운송</h3><p>장거리 화물을 철도로 운송합니다.</p></div></div></li>
-        <li class="swiper-slide"><div class="card"><img src="img/temp-service-warehouse.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">WAREHOUSE</span><h3>창고보관</h3><p>입고부터 보관·출고까지 관리합니다.</p></div></div></li>
-        <li class="swiper-slide"><div class="card"><img src="img/temp-service-ecommerce.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">E-COMMERCE</span><h3>이커머스</h3><p>온라인 주문의 포장과 배송을 지원합니다.</p></div></div></li>
-        <li class="swiper-slide"><div class="card"><img src="img/temp-service-it.jpg" alt="" loading="lazy"><div class="card__txt"><span class="card__en">IT SYSTEM</span><h3>IT시스템</h3><p>물류 진행 상황과 데이터를 확인합니다.</p></div></div></li>
-      </ul>
-    </div>
-    <div class="wrap">
-      <div class="svc__ctrl">
-        <button class="svc__arrow" id="svcPrev" aria-label="이전 서비스"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <span class="svc__num" id="svcNum" aria-live="polite"><b>02</b> / 07</span>
-        <button class="svc__arrow" id="svcNext" aria-label="다음 서비스"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="wrap svc__grid">
+      <!-- 왼쪽: 스크롤해도 고정 -->
+      <div class="svc__side">
+        <span class="label rv">SERVICES</span>
+        <h2 class="title split">필요한 서비스를<br>찾아보세요</h2>
+        <a class="svc__btn rv" aria-disabled="true"><span class="sr">ALL SERVICES </span>전체 서비스 보기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="svc__all"><a class="link" aria-disabled="true"><span class="sr">ALL SERVICES </span>전체 서비스 보기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <!-- 오른쪽: 카드 2열 (오른쪽 열은 엇갈려 내려감). 문구는 Figma 시안(89:64) 기준 -->
+      <ul class="svc__list">
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-air.jpg" alt="" loading="lazy"></div><h3>항공운송</h3><p>하나로TNS는 전 세계 국가별, 지역별 내륙운송거점과 물류센터를 연결하는 네트워크를 구축하고, 자가 차량을 이용하여 신속하고, 정확하고, 안전하게 고객기업에 최적화된 운송 서비스를 제공하고 있습니다.</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-sea.jpg" alt="" loading="lazy"></div><h3>해상운송</h3><p>50개 자체 네트워크와 글로벌 국가별 계약 파트너를 통해서 고객의 화물을 신속, 정확, 안전하게 고객맞춤형 운송 서비스를 제공하고 있습니다.</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-inland.jpg" alt="" loading="lazy"></div><h3>내륙운송</h3><p>전 세계 국가별, 지역별 내륙운송거점과 물류센터 연결 네트워크를 구축하고, 자가 차량을 이용하여 고객기업에 최적화된 운송 서비스를 제공하고 있습니다</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-rail.jpg" alt="" loading="lazy"></div><h3>철도운송</h3><p>두정역과 소정리역에 각각 천안, 세종철도 CY를 운영하며 연간 약 20,000TEU 컨테이너 운송 능력을 통해 신속, 안정적인 운송을 제공합니다</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-warehouse.jpg" alt="" loading="lazy"></div><h3>창고보관</h3><p>하나로TNS는 전세계 주요거점의 물류센터를 기반으로 물류 네트워크를 구축하였으며, 숙련된 인원과 현대화된 장비, RFID 서비스로 고객의 화물을 안전하게 관리, 보관하고 있습니다.</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-ecommerce.jpg" alt="" loading="lazy"></div><h3>이커머스</h3><p>하나로TNS는 국내. 해외 직구 및 역직구 B2B, B2C 등 다양한 형태의 글로벌 이커머스 서비스를 보다 신속하고 정확하게 종합적으로 제공하여 업무효율을 증대시켜 드립니다.</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="svc__item rv"><div class="svc__img"><img src="img/svc-it.jpg" alt="" loading="lazy"></div><h3>IT시스템</h3><p>LVone 시스템은 글로벌 물류 네트워크 환경에서 항공 해상 포워딩, 운송, 창고, 통관, 특송 등 모든 물류 비즈니스를 지원하는 통합 물류 시스템이며, 대화형 인공지능 플랫폼이 내장되어, 스마트 디바이스를 이용한 업무 자동화 부문을 지원할 수 있습니다.</p><a class="svc__more" aria-disabled="true">자세히 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      </ul>
     </div>
   </section>
 
   <!-- 한눈에 보는 HTNS -->
   <section class="sec glance" id="glance">
-    <!-- 꽉 찬 현장 사진 배경 (임시 사진) -->
-    <div class="glance__bg" aria-hidden="true"><img src="img/temp-hero-airport-1920.jpg" alt="" loading="lazy"></div>
-    <div class="wrap glance__in">
-      <div class="sec__head"><div><span class="label rv">AT A GLANCE</span><h2 class="title split">한눈에 보는 HTNS</h2></div></div>
-      <dl class="glance__grid">
-        <!-- 수치가 확인되면 data-count에 숫자만 넣으면 카운트업됨 (예: data-count="42") -->
-        <div class="stat rv"><dt>글로벌 거점</dt><dd><b data-count="">—</b><small>곳</small></dd></div>
-        <div class="stat rv"><dt>진출 국가</dt><dd><b data-count="">—</b><small>개국</small></dd></div>
-        <div class="stat rv"><dt>연간 물동량</dt><dd><b data-count="">—</b></dd></div>
-      </dl>
-      <p class="note rv">* 집계 기준일 · 수치 및 물동량 단위 확인 예정</p>
+    <div class="wrap">
+      <div class="glance__head"><span class="label rv">AT A GLANCE</span><h2 class="title split">한눈에 보는 HTNS</h2></div>
+      <ul class="glance__list" id="featList">
+        <li class="feat rv is-on"><b>One Stop Service</b><p>보유한 물류 License를 통해 물류 전반을 아우르는<br>One-Stop 물류 서비스를 제공하여 고객님의 물류비 절감과 효율성 향상에 기여합니다.</p></li>
+        <li class="feat rv"><b>Global Networks</b><p>급변하는 글로벌 환경 속에서 국경을 초월하는<br>물류네트워크를 구축하여 고객의 물류 경쟁력 향상에 기여합니다.</p></li>
+        <li class="feat rv"><b>One Platform System</b><p>자체 개발한 차세대 글로벌 물류 시스템 (LV1 Platform)을 통하여<br>실시간종합 물류 정보공유로 안정적인 물류서비스를 제공합니다.</p></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- 인증·고객사 로고 띠 -->
-  <section class="band" aria-label="인증 및 주요 고객사">
-    <div class="wrap band__in">
-      <div class="rv">
-        <h3>인증 마크</h3>
-        <ul><li class="ph">[CERT 01]</li><li class="ph">[CERT 02]</li><li class="ph">[CERT 03]</li></ul>
-        <p>IATA 자료 확인 후 게재</p>
-      </div>
-      <div class="rv">
-        <h3>주요 고객사</h3>
-        <ul><li class="ph">[CLIENT 01]</li><li class="ph">[CLIENT 02]</li><li class="ph">[CLIENT 03]</li></ul>
-        <p>로고 사용 승인 후 게재</p>
-      </div>
-    </div>
+    <!-- 점 캔버스: 네트워크 → 지구본 → 점선 길로 모양이 바뀜 -->
+    <div class="glance__wave" aria-hidden="true"><canvas id="waveCanvas"></canvas></div>
   </section>
 
   <!-- 03 글로벌 네트워크 -->
-  <section class="net" id="network">
-    <div class="net__pin" id="netPin">
-      <!-- 꽉 찬 현장 사진 배경 (임시 사진) -->
-      <div class="net__photo" id="netPhoto" aria-hidden="true"><img src="img/temp-services-bg-1920.jpg" alt="" loading="lazy"></div>
-      <!-- [세계지도 일러스트 + 항로 점선] 자리: 지도 일러스트가 오면 이 SVG 뒤에 넣기 -->
-      <div class="net__map" id="netMap" aria-hidden="true">
-        <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
-          <path d="M150 190 Q 330 60 520 170" /><path d="M520 170 Q 610 120 690 200" /><path d="M690 200 Q 420 340 150 190" />
-          <circle cx="150" cy="190" r="7" /><circle cx="520" cy="170" r="7" /><circle cx="690" cy="200" r="7" />
-        </svg>
+  <section class="sec net" id="network">
+    <div class="wrap">
+      <div class="net__head">
+        <span class="label rv">GLOBAL NETWORK</span>
+        <h2 class="title split">글로벌 네트워크</h2>
+        <p class="note rv">* 권역별 거점 수 · 집계 확인 예정</p>
+        <a class="link rv" aria-disabled="true">거점 찾기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="wrap net__in">
-        <span class="label" id="netLabel">GLOBAL NETWORK</span>
-        <h2 class="net__title" id="netTitle">글로벌 네트워크</h2>
-        <div class="net__side" id="netSide">
-          <p class="note">* 권역별 거점 수 · 집계 확인 예정</p>
-          <a class="link" aria-disabled="true">거점 찾기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <!-- 점 세계지도 + 지역 태그(JS가 만듦). 태그를 누르면 아래 카드 내용이 바뀜 -->
+      <div class="net__stage rv" id="netStage">
+        <canvas id="netCanvas" aria-hidden="true"></canvas>
+        <div class="rcard" id="netCard" aria-live="polite">
+          <div class="rcard__top"><h3 id="rcName">Korea HQ</h3><a class="link" aria-disabled="true">Detail Info <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <dl>
+            <div><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="11" r="5"/><path d="M8 30c0-6 4.5-10 10-10s10 4 10 10"/></svg><dt>CORPORATE</dt><dd id="rcCorp">—</dd></div>
+            <div><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 31V7h12v24M21 14h7v17M6 31h25M13 12h4M13 17h4M13 22h4M24 19h1M24 24h1"/></svg><dt>OFFICE</dt><dd id="rcOffice">—</dd></div>
+            <div><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 31V13l13-7 13 7v18M10 31V18h16v13M10 23h16M10 27h16"/></svg><dt>W/H</dt><dd id="rcWh">—</dd></div>
+          </dl>
         </div>
-        <ul class="net__cards" id="netCards">
-          <li class="gcard"><span>AMERICAS</span><b>미주</b><em><b data-count="">—</b><small>곳</small></em></li>
-          <li class="gcard"><span>EUROPE</span><b>유럽</b><em><b data-count="">—</b><small>곳</small></em></li>
-          <li class="gcard"><span>ASIA</span><b>아시아</b><em><b data-count="">—</b><small>곳</small></em></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -465,7 +400,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -517,17 +452,6 @@
   // 서비스로 넘어갈 때는 항만 사진으로 고정 (가운데 카드 사진과 같은 사진)
   const lockHero = on => { if (on === heroLocked) return; heroLocked = on; if (on && cur !== 0) showHero(0); };
 
-  /* ── 2. 서비스 슬라이드 (Swiper) ── */
-  if (window.Swiper) {
-    const total = $$('#svcSwiper .swiper-slide').length;
-    const pad = n => String(n).padStart(2, '0');
-    window.svcSwiper = new Swiper('#svcSwiper', {
-      slidesPerView: 'auto', centeredSlides: true, spaceBetween: 0, loop: true, initialSlide: 1, speed: 800, grabCursor: true,
-      keyboard: { enabled: true }, a11y: { prevSlideMessage: '이전 서비스', nextSlideMessage: '다음 서비스' },
-      navigation: { prevEl: '#svcPrev', nextEl: '#svcNext' },
-      on: { slideChange(s) { $('#svcNum').innerHTML = `<b>${pad(s.realIndex + 1)}</b> / ${pad(total)}`; } }
-    });
-  }
 
   /* ── 스크롤 등장 (기본) ── */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .15 });
@@ -575,7 +499,7 @@
     // 스크롤: 화면을 고정한 채로 가운데 사진이 펼쳐짐
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: '#intro', start: 'top top', end: '+=260%', scrub: 1, pin: true, anticipatePin: 1,
+        trigger: '#intro', start: 'top top', end: '+=185%', scrub: 1, pin: true, anticipatePin: 1,
         onUpdate: s => { introDark = s.progress > .28; lockHero(s.progress > .5); onScroll(); }
       }
     });
@@ -589,56 +513,270 @@
       .to('#introShade', { opacity: 1, duration: .3 }, .4)
       .to([...copy, bar], { autoAlpha: 1, y: 0, duration: .25, stagger: .05, ease: 'power2.out' }, .68)
       .to([...copy, bar], { autoAlpha: 0, y: -30, duration: .15, ease: 'power1.in' }, 1)
-      .to({}, { duration: .625 }, 1);  // 멈춤 구간: 이 동안 서비스 섹션이 위로 덮으며 올라옴
+;  // 히어로가 끝나면 고정이 풀리고 서비스 섹션이 그냥 이어서 스크롤됨
 
     return () => { title.classList.add('sr'); introDark = true; introST = null; };
   });
 
-  /* ── 4-2. 히어로 사진 → 서비스 가운데 카드로 줄어듦 (데스크톱만) ── */
-  mm.add('(min-width: 1024px)', () => {
-    const svc = $('#services'), cover = $('#svcCover');
-    svc.classList.add('svc--motion', 'is-intro');
-    gsap.set(svc, { marginTop: '-100svh' });   // 히어로가 멈춰 있는 동안 그 위로 덮으며 올라옴
-    const target = () => {
-      const c = svc.querySelector('.swiper-slide-active .card').getBoundingClientRect(), b = svc.getBoundingClientRect();
-      return { top: c.top - b.top, left: c.left - b.left, width: c.width, height: c.height };
-    };
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: svc, start: 'top top', end: '+=130%', scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: s => svc.classList.toggle('is-intro', s.progress < .62)
+
+  /* ── 세계 지도 데이터 (지구본·글로벌 네트워크 지도 같이 씀) ──
+     작은 캔버스(360×180, 1칸 = 경위도 1도)에 육지를 칠해 두고 픽셀로 육지인지 확인 */
+  const landPx = (async () => {
+    if (!window.topojson) return null;
+    try {
+      const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json')).json();
+      const geo = topojson.feature(topo, topo.objects.land);
+      const m = document.createElement('canvas'); m.width = 360; m.height = 180;
+      const mc = m.getContext('2d'); mc.fillStyle = '#000';
+      const polys = geo.features.flatMap(f => f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates);
+      for (const shiftX of [-360, 0, 360]) {
+        mc.beginPath();
+        for (const poly of polys) for (const ring of poly) {
+          let pl = null, sh = 0;
+          ring.forEach(([lo, la], j) => {
+            if (pl !== null) { if (lo - pl > 180) sh -= 360; else if (pl - lo > 180) sh += 360; }
+            pl = lo; const x = lo + sh + 180 + shiftX, yy = 90 - la;
+            j ? mc.lineTo(x, yy) : mc.moveTo(x, yy);
+          });
+          mc.closePath();
+        }
+        mc.fill('evenodd');
       }
+      return mc.getImageData(0, 0, 360, 180).data;
+    } catch (e) { return null; }
+  })();
+
+  /* ── 글로벌 네트워크: 점 세계지도 + 지역 핀 (한눈에 보는 HTNS 지구본과 같은 그래픽) ──
+     태평양 중심(경도 150°) 지도. 핀을 누르면 그 지역 주변 점이 파랗게 켜지고, 정보 카드가 그 지역 옆으로 이동함
+     지역별 거점 수는 기존 HTNS 사이트 기준. 세부 수(CORPORATE·OFFICE·W/H)는 India만 확인됨, 나머지는 "—" */
+  (() => {
+    const stage = $('#netStage'), cv = $('#netCanvas'); if (!stage || !cv) return;
+    const ctx = cv.getContext('2d'), TAU = Math.PI * 2;
+    const LON0 = 150, LAT_T = 78, LAT_B = -56;           // 지도 중심 경도, 위·아래 자르는 위도
+    /* hub: 위도·경도 (지도 위 표시용 대략 위치) / stem: 핀 세로선 길이 / down: 핀을 아래로 */
+    const REGIONS = [
+      { name: 'Korea HQ', count: 3, hub: [37, 127], stem: 96, stats: ['—', '—', '—'] },
+      { name: 'China', count: 9, hub: [31, 112], stem: 44, stats: ['—', '—', '—'] },
+      { name: 'Asia', count: 6, hub: [35, 139], stem: 44, stats: ['—', '—', '—'] },
+      { name: 'Vietnam', count: 3, hub: [14, 107], stem: 40, down: true, stats: ['—', '—', '—'] },
+      { name: 'India', count: 3, hub: [21, 79], stem: 44, stats: ['3', '3', '2'] },
+      { name: 'Europe', count: 9, hub: [50, 8], stem: 44, stats: ['—', '—', '—'] },
+      { name: 'America', count: 6, hub: [40, -95], stem: 44, stats: ['—', '—', '—'] }
+    ];
+    let W = 0, H = 0, mw = 0, mh = 0, ox = 0, oy = 0, dots = [], t = 0, run = false, last = 0, act = 0, grow = 1, glow = 1, px0 = null;
+    const xy = (lat, lon) => { const u = (((lon - LON0 + 180) % 360) + 360) % 360 / 360; return [ox + u * mw, oy + (LAT_T - lat) / (LAT_T - LAT_B) * mh]; };
+
+    /* 핀 버튼 만들기 */
+    const pins = REGIONS.map((r, i) => {
+      const b = document.createElement('button');
+      b.className = 'rpin' + (r.down ? ' is-down' : ''); b.type = 'button';
+      b.style.setProperty('--stem', r.stem + 'px');
+      b.innerHTML = `<span class="rpin__name">${r.name} (${r.count})</span><i class="rpin__dot"></i><i class="rpin__stem"></i>`;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => choose(i));
+      stage.appendChild(b); return b;
     });
-    tl.to('#svcCoverShade', { opacity: 0, duration: .45, ease: 'none' }, 0)
-      .to(cover, { top: () => target().top, left: () => target().left, width: () => target().width, height: () => target().height, duration: .6, ease: 'power2.inOut' }, 0)
-      .to(cover, { autoAlpha: 0, duration: .08 }, .62)
-      .to({}, { duration: .3 }, .7);
-    return () => { svc.classList.remove('svc--motion', 'is-intro'); };
-  });
+    const choose = i => {
+      act = i; grow = glow = reduce ? 1 : 0;
+      pins.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+      const r = REGIONS[i];
+      $('#rcName').textContent = r.name; $('#rcCorp').textContent = r.stats[0]; $('#rcOffice').textContent = r.stats[1]; $('#rcWh').textContent = r.stats[2];
+      /* 카드 내용이 바뀔 때 살짝 떠오르며 다시 나타남 */
+      card.classList.remove('is-pop'); void card.offsetWidth; card.classList.add('is-pop');
+      placeCard();
+      if (!run) draw();
+    };
+    /* 카드를 선택한 거점 옆으로 이동 (오른쪽 공간이 부족하면 왼쪽). 모바일에선 지도 아래 고정 */
+    const card = $('#netCard');
+    const placeCard = () => {
+      if (getComputedStyle(card).position !== 'absolute' || !W) return;
+      const [x, y] = xy(...REGIONS[act].hub), cw = card.offsetWidth, ch = card.offsetHeight, gap = 36;
+      const left = x + gap + cw < W ? x + gap : x - gap - cw;
+      card.style.left = Math.max(0, left) + 'px';
+      card.style.top = Math.min(H - ch, Math.max(0, y + 20)) + 'px';
+    };
 
-  /* ── 5. 글로벌 네트워크: 배경이 남색으로 → 제목이 차오름 → 카드가 밀려 들어옴 (데스크톱만) ── */
-  mm.add('(min-width: 901px)', () => {
-    const t = $('#netTitle');
-    const original = t.textContent;
-    t.setAttribute('aria-label', original);
-    t.innerHTML = [...original].map(c => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join('');
-    const chars = t.querySelectorAll('.ch'), cards = $$('#netCards .gcard');
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const ratio = 360 / (LAT_T - LAT_B); mw = Math.min(W, H * ratio); mh = mw / ratio; ox = (W - mw) / 2; oy = (H - mh) / 2;
+      REGIONS.forEach((r, i) => { const [x, y] = xy(...r.hub); pins[i].style.left = x + 'px'; pins[i].style.top = y + 'px'; });
+      placeCard();
+    };
+    /* 지도 점: 지구본처럼 작은 네모 점 */
+    const build = px => {
+      dots = []; if (!px) return;
+      const COLS = 150, step = mw / COLS, rows = Math.round(mh / step);
+      for (let r = 0; r <= rows; r++) for (let c = 0; c < COLS; c++) {
+        const lat = LAT_T - r / rows * (LAT_T - LAT_B), lon = ((c / COLS) * 360 + LON0 - 180 + 540) % 360 - 180;
+        const gx = Math.min(359, Math.max(0, Math.floor(lon + 180))), gy = Math.min(179, Math.max(0, Math.floor(90 - lat)));
+        if (px[(gy * 360 + gx) * 4 + 3] > 100) dots.push([ox + c * step, oy + r * step]);
+      }
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const [ax, ay] = xy(...REGIONS[act].hub), rad = mw * .06, sz = Math.max(1.4, mw / 150 * .32);
+      for (const [x, y] of dots) {
+        /* 선택한 지역 주변 점은 파랗게 */
+        const near = Math.max(0, 1 - Math.hypot(x - ax, y - ay) / rad) * glow;
+        ctx.fillStyle = near > .05 ? `rgba(15,122,242,${.35 + .6 * near})` : 'rgba(80,90,105,.38)';
+        ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      }
+    };
+    const loop = now => {
+      if (!run) return;
+      const dt = Math.min(50, now - (last || now)) / 1000; last = now; t += dt;
+      grow = Math.min(1, grow + dt * .9); glow = Math.min(1, glow + dt * 2.5);
+      draw(); requestAnimationFrame(loop);
+    };
+    size(); choose(0);
+    landPx.then(px => { px0 = px; build(px); draw(); });
+    addEventListener('resize', () => { size(); build(px0); draw(); });
+    if (reduce) return;
+    new IntersectionObserver(([e]) => { run = e.isIntersecting; last = 0; if (run) requestAnimationFrame(loop); }).observe(cv);
+  })();
 
-    // 시안 B: 앞 섹션(인증 띠)과 같은 남색에서 시작하고, 배경색 전환 대신 현장 사진이 드러남
-    gsap.set(t, { color: 'rgba(255,255,255,.22)' });
-    gsap.set('#netPhoto', { autoAlpha: 0 });
-    gsap.set(['#netMap', '#netSide'], { autoAlpha: 0 });
-    gsap.set(cards, { xPercent: 120, autoAlpha: 0 });
+  /* ── 한눈에 보는 HTNS: 점 하나하나가 모양을 바꾸는 캔버스 ──
+     One Stop = 여러 줄이 한 줄로 합쳐지는 길 / Global = 점 지구본 / Platform = 가운데로 모였다 퍼지는 점선 길
+     특징이 바뀌면 같은 점들이 조금씩 시간차를 두고 다음 모양으로 날아가며 이어짐 */
+  (() => {
+    const cv = $('#waveCanvas'); if (!cv) return;
+    const ctx = cv.getContext('2d'), feats = $$('#featList .feat'), rad = Math.PI / 180, TAU = Math.PI * 2;
+    const NAMES = ['One Stop Service', 'Global Networks', 'One Platform System'];
+    const vec = (lat, lon) => [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)];
+    /* 지구본 항로는 디자인용 (한국 → 유럽·북미·남미·중동·동남아·호주) */
+    const HOME = vec(37, 127), DEST = [vec(50, 8), vec(40, -95), vec(-15, -55), vec(25, 52), vec(2, 104), vec(-28, 140)];
+    const N = 2400, LANES = 12, PER = Math.ceil(N / LANES);
+    const parts = [];
+    for (let i = 0; i < N; i++) {
+      const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996, g = [r * Math.sin(a), y, r * Math.cos(a)];
+      parts.push({
+        g, lat: Math.asin(y) / rad, lon: Math.atan2(g[0], g[2]) / rad, land: true, // 지구본 자리 (land: 육지인지)
+        lane: i % LANES, off: Math.floor(i / LANES) / PER,                         // 점선 길 자리
+        d: 0, sx: 0, sy: 0, ca: 0, cs: 1, cb: 0, fx: 0, fy: 0, fa: 0, fs: 1, fb: 0  // 지금 값 / 출발 값
+      });
+    }
+    let W = 0, H = 0, R = 0, cx = 0, cy = 0, act = 0, prev = 0, pr = 1, hover = false, t = 0, run = false, last = 0, arcP = 0;
+    let rot = -127 * rad;
 
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#network', start: 'top top', end: '+=180%', scrub: 1, pin: '#netPin', anticipatePin: 1 } });
-    tl.to('#netPhoto', { autoAlpha: .5, duration: .3, ease: 'none' }, 0)
-      .to(chars, { color: '#fff', duration: .05, stagger: .025 }, .3)
-      .to('#netMap', { autoAlpha: 1, duration: .25 }, .45)
-      .to('#netSide', { autoAlpha: 1, duration: .2 }, .55)
-      .to(cards, { xPercent: 0, autoAlpha: 1, duration: .35, stagger: .08, ease: 'power3.out' }, .55);
-
-    return () => { t.textContent = original; t.removeAttribute('aria-label'); };
-  });
+    /* 대륙 모양: 세계 지도 데이터를 작은 캔버스에 칠해 놓고, 점마다 육지인지 확인 */
+    landPx.then(px => {
+      if (!px) return; /* 지도 못 불러오면 점 지구본 그대로 */
+      parts.forEach(p => {
+        const x = Math.min(359, Math.max(0, Math.floor(p.lon + 180))), yy = Math.min(179, Math.max(0, Math.floor(90 - p.lat)));
+        p.land = px[(yy * 360 + x) * 4 + 3] > 100;
+      });
+      if (!run) draw();
+    });
+    const TILT = .1, cT = Math.cos(TILT), sT = Math.sin(TILT);
+    const proj = (v, k = 1) => {
+      const c = Math.cos(rot), s = Math.sin(rot), x = v[0] * c + v[2] * s, z0 = -v[0] * s + v[2] * c, y = v[1];
+      return [cx + x * R * k, cy - (y * cT - z0 * sT) * R * k, y * sT + z0 * cT];
+    };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(H * .95, W * .55); cx = W / 2; cy = H * .1 + R; };
+    const set = i => {
+      if (i === act) return;
+      /* 지금 자리에서 출발. 왼쪽 점부터 차례로 떠나 물결처럼 넘어감 */
+      parts.forEach(p => {
+        p.fx = p.sx; p.fy = p.sy; p.fa = p.ca; p.fs = p.cs; p.fb = p.cb;
+        p.d = Math.max(0, Math.min(1, p.sx / (W || 1))) * .8 + Math.random() * .2;
+      });
+      prev = act; act = i; pr = 0; feats.forEach((f, k) => f.classList.toggle('is-on', k === i));
+      if (i === 1) { rot = -127 * rad; arcP = 0; }
+      if (reduce) { pr = 1; arcP = 1; draw(); }
+    };
+    feats.forEach((f, i) => f.addEventListener('mouseenter', () => { hover = true; set(i); }));
+    $('#featList').addEventListener('mouseleave', () => { hover = false; });
+    const slerp = (a, b, s) => {
+      const om = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), so = Math.sin(om) || 1;
+      const p = Math.sin((1 - s) * om) / so, q = Math.sin(s * om) / so;
+      return [a[0] * p + b[0] * q, a[1] * p + b[1] * q, a[2] * p + b[2] * q];
+    };
+    const pin = (x, y, name, alpha) => {
+      if (alpha < .03) return;
+      const top = y - 46; ctx.globalAlpha = alpha;
+      ctx.strokeStyle = 'rgba(15,122,242,.8)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, top); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, top, 5, 0, TAU); ctx.fillStyle = '#0F7AF2'; ctx.fill();
+      ctx.strokeStyle = 'rgba(15,122,242,.3)'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.font = '600 12px "Pretendard Variable", Pretendard, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(name, x, top - 14); ctx.globalAlpha = 1;
+    };
+    const smooth = v => (v = Math.max(0, Math.min(1, v)), v * v * (3 - 2 * v));
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const midY = H * .55;
+      for (let i = 0; i < N; i++) {
+        const p = parts[i];
+        let tx, ty, ta, ts, tb;
+        if (act === 0) {
+          /* 1) 하나로 합쳐지는 길: 흩어진 줄들이 부드럽게 휘며 한 줄로 모여 계속 흘러감 */
+          const s = (p.off + t * .05) % 1, laneY = H * (.12 + .82 * p.lane / (LANES - 1)), merge = smooth((s - .1) / .55);
+          tx = -40 + s * (W + 80); ty = laneY + (midY - laneY) * merge + Math.sin(s * TAU + p.lane * .5) * 10 * (1 - merge);
+          ta = (.18 + .4 * merge) * Math.sin(Math.PI * s); ts = 1.6; tb = merge * merge;
+        } else if (act === 1) {
+          /* 2) 지구본: 육지 점은 진하게, 바다 점은 아주 옅게 */
+          const [x, y, z] = proj(p.g), zz = Math.max(0, z);
+          const near = Math.max(0, (p.g[0] * HOME[0] + p.g[1] * HOME[1] + p.g[2] * HOME[2] - .96) / .04);
+          tx = x; ty = y;
+          ta = z < 0 ? 0 : p.land ? .14 + .6 * zz : .03 + .07 * zz; ts = p.land ? 1 + 1.6 * zz : .8; tb = p.land ? near : 0;
+        } else {
+          /* 3) 점선 길: 왼쪽에서 들어와 가운데(플랫폼)로 모였다가 다시 퍼짐 */
+          const s = (p.off + t * .05) % 1, laneY = H * (.12 + .82 * p.lane / (LANES - 1)), pinch = Math.exp(-((s - .5) ** 2) / .03);
+          tx = -40 + s * (W + 80); ty = midY + (laneY - midY) * (1 - .85 * pinch);
+          ta = (.18 + .45 * pinch) * Math.sin(Math.PI * s); ts = 1.6; tb = Math.exp(-((s - .5) ** 2) / .008);
+        }
+        /* 출발 자리 → 새 자리: 점마다 시간차를 두고 살짝 떠올랐다 내려앉음 */
+        const l = smooth((pr - p.d * .5) / .5);
+        const x = l >= 1 ? tx : p.fx + (tx - p.fx) * l;
+        const y = l >= 1 ? ty : p.fy + (ty - p.fy) * l - Math.sin(Math.PI * l) * H * .06;
+        const a = l >= 1 ? ta : p.fa + (ta - p.fa) * l, sz = l >= 1 ? ts : p.fs + (ts - p.fs) * l, b = l >= 1 ? tb : p.fb + (tb - p.fb) * l;
+        p.sx = x; p.sy = y; p.ca = a; p.cs = sz; p.cb = b;
+        if (a < .01) continue;
+        ctx.fillStyle = `rgba(${80 - 65 * b | 0},${90 + 32 * b | 0},${105 + 137 * b | 0},${Math.min(1, a + .4 * b)})`;
+        ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      }
+      /* 테두리·항로·이름표: 새 모양이 거의 자리 잡으면 나타나고, 떠날 땐 먼저 사라짐 */
+      const inA = smooth((pr - .75) / .25), outA = 1 - smooth(pr / .2);
+      const ov = m => (act === m ? inA : 0) + (prev === m && act !== m ? outA : 0);
+      const gA = ov(1);
+      if (gA > .02) {
+        ctx.globalAlpha = gA;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.strokeStyle = 'rgba(80,90,105,.12)'; ctx.lineWidth = 1; ctx.stroke();
+        /* 항로: 한국에서 점선이 퍼져나가고, 점들이 계속 바깥으로 흘러감 */
+        const flow = (t * 1.5) % 1;
+        DEST.forEach((dv, di) => {
+          const prog = Math.max(0, Math.min(1, arcP * 1.6 - di * .12)), steps = 80;
+          for (let q = 0; q <= steps; q++) {
+            const u = (q + flow) / steps; if (u > prog || u > 1) continue;
+            const [x, y, z] = proj(slerp(HOME, dv, u), 1 + .2 * Math.sin(Math.PI * u)); if (z < -.1) continue;
+            ctx.fillStyle = `rgba(15,122,242,${.9 - .45 * u})`;
+            ctx.beginPath(); ctx.arc(x, y, 1.3, 0, TAU); ctx.fill();
+          }
+          if (prog >= 1) {
+            const [x, y, z] = proj(dv); if (z > 0) { ctx.strokeStyle = 'rgba(15,122,242,.7)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, TAU); ctx.stroke(); }
+          }
+        });
+        ctx.globalAlpha = 1;
+      }
+      /* 핀: 지금 모양의 이름 */
+      pin(-40 + .66 * (W + 80), midY, NAMES[0], ov(0));
+      const [hx, hy, hz] = proj(HOME);
+      pin(hx, hy, NAMES[1], hz > .2 ? gA : 0);
+      pin(W / 2, midY, NAMES[2], ov(2));
+    };
+    const loop = now => {
+      if (!run) return;
+      const dt = Math.min(50, now - (last || now)) / 1000; last = now; t += dt;
+      pr = Math.min(1, pr + dt / 1.8);
+      if (act === 1) { rot -= dt * .05; if (pr > .8) arcP = Math.min(1, arcP + dt * .5); }
+      draw(); requestAnimationFrame(loop);
+    };
+    size(); draw();
+    addEventListener('resize', () => { size(); draw(); });
+    if (reduce) return;
+    new IntersectionObserver(([e]) => { run = e.isIntersecting; last = 0; if (run) requestAnimationFrame(loop); }).observe(cv);
+    setInterval(() => { if (run && !hover) set((act + 1) % 3); }, 5500);
+  })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
   onScroll();

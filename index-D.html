@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하나로TNS</title>
+<meta name="description" content="고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 시안 D: 토스 느낌 (흰 바탕, 크고 굵은 가운데 제목, 회색 둥근 카드, 파랑 포인트) -->
+<style>
+  :root {
+    --blue: #1f6feb;        /* 버튼·포인트 */
+    --blue-dark: #1859c4;   /* 버튼 누를 때 */
+    --ink: #191f28;         /* 제목 */
+    --text: #4e5968;        /* 본문 */
+    --sub: #8b95a1;         /* 보조 글자 */
+    --line: #e5e8eb;        /* 구분선 */
+    --gray: #f2f4f6;        /* 회색 카드 */
+    --bg: #ffffff;
+    --dark: #17171c;        /* 어두운 구역 */
+    --radius: 28px;
+    --wrap: 1140px;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+
+  /* 헤더 */
+  .hd { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .hd.on { border-color: var(--line); }
+  .hd .wrap { height: 64px; display: flex; align-items: center; gap: 40px; }
+  .hd .logo img { height: 22px; }
+  .hd nav { display: flex; gap: 6px; flex: 1; }
+  .hd nav a, .hd .r a.t { padding: 8px 12px; border-radius: 10px; font-size: 15px; color: var(--text); transition: background .15s; }
+  .hd nav a:hover, .hd .r a.t:hover { background: var(--gray); }
+  .hd .r { display: flex; align-items: center; gap: 6px; font-size: 15px; margin-left: auto; }
+  .lang { color: var(--sub); font-size: 14px; padding: 0 8px; }
+  .lang b { color: var(--ink); font-weight: 600; }
+
+  /* 버튼 */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 56px; padding: 0 28px; border-radius: 16px; background: var(--blue); color: #fff; font-size: 17px; font-weight: 600; border: 0; cursor: pointer; transition: background .15s, transform .1s; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn:active { transform: scale(.97); }
+  .btn.sm { height: 38px; padding: 0 16px; border-radius: 10px; font-size: 14px; }
+
+  /* 공통 구역 */
+  section { padding: 160px 0; }
+  .label { display: block; color: var(--blue); font-size: 15px; font-weight: 700; letter-spacing: .08em; margin-bottom: 20px; }
+  .h2 { color: var(--ink); font-size: clamp(34px, 4.6vw, 56px); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; }
+  .center { text-align: center; }
+
+  /* 01 히어로: 토스식 스크롤 장면
+     장면1: 사진이 화면 가득 + 아래쪽 큰 제목 → 스크롤하면 제목이 사라지고 사진이 확대됨
+     장면2: 다음 사진으로 바뀌고 왼쪽에 설명·버튼 등장 → 사진이 여백 있는 둥근 박스로 줄어듦(아래 그림자)
+     스크립트가 --a(제목), --z(확대), --b(설명), --t(박스) 값을 스크롤에 맞춰 0~1로 바꿈 */
+  .hero { height: 420svh; position: relative; padding: 0 !important; }
+  .hero .stage { --side: max(16px, 9vw); --top: 140px; --bot: 120px; --rad: 64px; position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .hero .frame { position: absolute; inset: 0; filter: drop-shadow(0 40px 50px rgba(0,27,55,calc(var(--t, 0) * .16))); }
+  .hero .box { position: absolute; inset: 0; background: var(--dark); clip-path: inset(calc(var(--t, 0) * var(--top)) calc(var(--t, 0) * var(--side)) calc(var(--t, 0) * var(--bot)) round calc(var(--t, 0) * var(--rad))); }
+  .hero .box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+  .hero .box img.on { opacity: 1; }
+  .hero .box .p1 { transform: scale(calc(1 + var(--z, 0) * .18)); }
+  .hero .box .p2 { transform: scale(calc(1.08 - var(--t, 0) * .08)); }
+  .hero .shade1 { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,14,20,.55), rgba(10,14,20,0) 45%); opacity: var(--a, 1); }
+  .hero .shade2 { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,14,20,.78), rgba(10,14,20,.4) 50%, rgba(10,14,20,.1)); opacity: var(--b, 0); }
+  /* 장면1 제목: 화면 폭에 양쪽으로 벌려 한 줄 */
+  .hero .title { position: absolute; left: 0; right: 0; bottom: 64px; opacity: var(--a, 1); transform: translateY(calc((1 - var(--a, 1)) * -40px)); }
+  .hero h1 { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 32px; color: #fff; font-size: clamp(40px, 6.2vw, 96px); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; }
+  .hero h1 em { font-style: normal; }
+  /* 장면2 설명 */
+  .hero .lead { position: absolute; left: 0; right: 0; top: 50%; opacity: var(--b, 0); transform: translateY(calc(-50% + (1 - var(--b, 0)) * 40px)); pointer-events: none; }
+  .hero .lead.on { pointer-events: auto; }
+  .hero .lead .wrap { padding-left: 4vw; }
+  .hero .lead p { max-width: 14em; color: #fff; font-size: clamp(28px, 3.2vw, 46px); font-weight: 700; line-height: 1.4; letter-spacing: -0.03em; }
+  .hero .lead .btn { margin-top: 36px; }
+  /* 스크롤 안내 화살표 */
+  .hero .cue { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(255,255,255,.2); backdrop-filter: blur(8px); color: #fff; display: grid; place-items: center; font-size: 20px; opacity: calc(var(--a, 1) * 2 - 1); animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(8px); } }
+  /* 왼쪽 진행 눈금: 지금 어느 장면인지 표시, 누르면 이동 */
+  .ticks { position: fixed; left: 24px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 2px; mix-blend-mode: difference; }
+  .ticks button { all: unset; cursor: pointer; padding: 5px 0; }
+  .ticks button::before { content: ""; display: block; width: 10px; height: 1.5px; background: rgba(255,255,255,.45); transition: width .3s, background .3s; }
+  .ticks button:hover::before { width: 16px; }
+  .ticks button.on::before { width: 16px; background: #fff; }
+  /* 등장 애니메이션 (한 번만) */
+  .in { opacity: 0; transform: translateY(28px); animation: up .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .in.d1 { animation-delay: .12s; } .in.d2 { animation-delay: .24s; } .in.d3 { animation-delay: .4s; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  /* 스크롤 등장: 화면에 들어오면 아래에서 차례로 올라옴 */
+  .js [data-r] { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js [data-r].show { opacity: 1; transform: none; }
+  /* 헤더: 아래로 내리면 숨고, 위로 올리면 나타남 */
+  .hd { transition: border-color .2s, transform .35s ease; }
+  .hd.hide { transform: translateY(-100%); }
+  /* 맨 위(사진 위)에서는 투명 바탕 + 흰 글자 */
+  .hd .logo .w { display: none; }
+  .hd.top { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hd.top .logo .k { display: none; }
+  .hd.top .logo .w { display: block; }
+  .hd.top nav a, .hd.top .r a.t { color: #fff; }
+  .hd.top nav a:hover, .hd.top .r a.t:hover { background: rgba(255,255,255,.15); }
+  .hd.top .lang, .hd.top .lang b { color: rgba(255,255,255,.85); }
+
+  /* 한눈에 보는 HTNS */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 72px; }
+  .stat { background: var(--gray); border-radius: var(--radius); padding: 44px 36px; text-align: left; }
+  .stat span { display: block; font-size: 17px; color: var(--text); }
+  .stat strong { display: block; margin-top: 12px; color: var(--ink); font-size: clamp(40px, 4.4vw, 56px); font-weight: 700; letter-spacing: -0.03em; }
+  .stat strong small { font-size: .45em; font-weight: 600; margin-left: 6px; color: var(--text); }
+  .note { margin-top: 20px; font-size: 14px; color: var(--sub); }
+
+  /* 인증·고객사 */
+  .logos { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .logos .box { background: var(--gray); border-radius: var(--radius); padding: 32px 36px; text-align: left; }
+  .logos h3 { font-size: 19px; font-weight: 700; color: var(--ink); }
+  .logos ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; gap: 12px; }
+  .logos li { flex: 1; height: 80px; border-radius: 16px; background: #fff; border: 1.5px dashed #c9cfd6; display: grid; place-items: center; font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: .04em; }
+  .logos p { margin-top: 16px; font-size: 15px; color: var(--text); }
+
+  /* 02 서비스: 토스식 목록 장면 — 스크롤하면 항목이 하나씩 진해지고 오른쪽 사진이 바뀜 */
+  .svc { height: 560svh; padding: 0 !important; position: relative; }
+  .svc .stick { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+  .svc .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .svc .h2 { margin-bottom: 36px; }
+  .svc ol { list-style: none; margin: 0; padding: 0; }
+  .svc li { border-top: 1px solid var(--line); }
+  .svc li:last-child { border-bottom: 1px solid var(--line); }
+  .svc li button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: baseline; gap: 16px; padding: 14px 0; cursor: pointer; color: #c4cad1; transition: color .3s; }
+  .svc li button:hover { color: var(--sub); }
+  .svc li button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .svc li .en { width: 104px; flex-shrink: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .svc li .ko { font-size: 22px; font-weight: 700; }
+  .svc li .d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .svc li .d p { overflow: hidden; padding-left: 120px; font-size: 16px; color: var(--text); }
+  .svc li.on button { color: var(--ink); }
+  .svc li.on .en { color: var(--blue); }
+  .svc li.on .d { grid-template-rows: 1fr; }
+  .svc li.on .d p { padding-bottom: 16px; }
+  .svc .all { display: inline-flex; gap: 8px; margin-top: 24px; padding: 10px 0; color: var(--blue); font-weight: 600; }
+  .svc .all span { transition: transform .2s; }
+  .svc .all:hover span { transform: translateX(4px); }
+  .svc .pics { position: relative; width: 100%; max-width: 520px; justify-self: end; aspect-ratio: 4/5; max-height: 74svh; border-radius: 32px; overflow: hidden; background: var(--gray); box-shadow: 0 40px 80px rgba(0,27,55,.14); }
+  .svc .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .svc .pics img.on { opacity: 1; transform: none; }
+
+  /* 03 글로벌 네트워크 (어두운 구역) */
+  .net { background: var(--dark); color: #b0b8c1; }
+  .net .h2 { color: #fff; }
+  .net .label { color: #64a8ff; }
+  .map { margin-top: 56px; border-radius: var(--radius); background: #202027; aspect-ratio: 16/5.6; position: relative; overflow: hidden; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .route { stroke-dasharray: 4 8; animation: flow 3s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -48; } }
+  .pin { animation: pulse 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3.2); opacity: 0; } }
+  .regions { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+  .region { background: #202027; border-radius: 24px; padding: 26px 32px; }
+  .region span { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #64a8ff; }
+  .region h3 { margin-top: 4px; color: #fff; font-size: 20px; font-weight: 600; }
+  .region strong { display: block; margin-top: 12px; color: #fff; font-size: 44px; font-weight: 700; }
+  .region strong small { font-size: 18px; font-weight: 600; margin-left: 6px; color: #b0b8c1; }
+  .net .foot { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .net .note { margin: 0; color: #6b7684; }
+
+  /* 04 소식 */
+  .news-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .more { color: var(--text); font-weight: 600; font-size: 16px; padding: 10px 14px; border-radius: 10px; transition: background .15s; white-space: nowrap; }
+  .more:hover { background: var(--gray); }
+  .news { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .post .ph { aspect-ratio: 16/10; border-radius: 24px; overflow: hidden; background: var(--gray); }
+  .post .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .post:hover .ph img { transform: scale(1.04); }
+  .post .meta { margin-top: 20px; font-size: 14px; color: var(--sub); }
+  .post h3 { margin-top: 8px; color: var(--ink); font-size: 20px; font-weight: 700; line-height: 1.45; }
+  .post:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .post p { margin-top: 10px; font-size: 15px; }
+
+  /* 푸터 */
+  footer { background: var(--gray); padding: 80px 0 64px; font-size: 15px; color: var(--text); }
+  footer .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  footer .top img { height: 28px; }
+  footer .links { display: flex; align-items: center; gap: 8px; }
+  footer .links a { color: var(--ink); font-weight: 600; padding: 10px 16px; border-radius: 12px; background: #fff; transition: background .15s; }
+  footer .links a:hover { background: var(--line); }
+  footer .totop { width: 48px; height: 48px; margin-left: 8px; border-radius: 50%; background: var(--ink); border: 0; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; transition: transform .15s; }
+  footer .totop:hover { transform: translateY(-3px); }
+  footer .bottom { margin-top: 48px; padding-top: 32px; border-top: 1px solid #dfe3e8; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  footer .info { line-height: 1.9; }
+  footer .info b { display: block; margin-bottom: 10px; color: var(--ink); font-size: 18px; }
+  footer .copy { color: var(--sub); font-size: 14px; white-space: nowrap; }
+
+  /* 반응형 */
+  @media (max-width: 1024px) {
+    .hd nav { display: none; }
+    .ticks { display: none; }
+    .svc .wrap { gap: 40px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 120px 0; }
+  }
+  @media (max-width: 720px) {
+    .hd .r a.t, .lang { display: none; }
+    footer .top, footer .bottom { flex-direction: column; align-items: flex-start; }
+    footer .links { flex-wrap: wrap; }
+    .stats, .logos, .regions, .news, .cards { grid-template-columns: 1fr; }
+    .map { aspect-ratio: 4/3; }
+    .news-head, .net .foot { flex-direction: column; align-items: flex-start; }
+    .hero .stage { --side: 12px; --top: 88px; --bot: 64px; --rad: 28px; }
+    .hero .title { bottom: 48px; }
+    .hero .lead .wrap { padding-inline: 20px; }
+    /* 휴대폰: 서비스는 고정 장면 없이 목록을 모두 펼침 */
+    .svc { height: auto; padding: 96px 0 !important; }
+    .svc .stick { position: static; height: auto; }
+    .svc .wrap { grid-template-columns: 1fr; }
+    .svc .pics { display: none; }
+    .svc li .d { grid-template-rows: 1fr; }
+    .svc li .d p { padding: 0 0 14px; }
+    .svc li button { color: var(--ink); }
+    .svc li .en { color: var(--blue); }
+    .hero .btn, .net .btn { width: 100%; }
+    section { padding: 96px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .in, .js [data-r] { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#"><img class="k" src="img/logo-htns.svg" alt="HTNS"><img class="w" src="img/logo-htns-white.svg" alt="HTNS"></a>
+    <nav>
+      <a href="#svc">물류서비스</a>
+      <a href="#net">글로벌 네트워크</a>
+      <a href="#glance">HTNS 소개</a>
+      <a href="#news">소식·자료</a>
+    </nav>
+    <div class="r">
+      <a class="t" href="#">채용</a>
+      <span class="lang"><b>KR</b> | EN</span>
+      <a class="btn sm" href="#">견적·상담</a>
+    </div>
+  </div>
+</header>
+
+<nav class="ticks" id="ticks" aria-label="장면 이동">
+  <button type="button" aria-label="메인"></button>
+  <button type="button" aria-label="메인 소개"></button>
+  <button type="button" aria-label="한눈에 보는 HTNS"></button>
+  <button type="button" aria-label="서비스"></button>
+  <button type="button" aria-label="글로벌 네트워크"></button>
+  <button type="button" aria-label="HTNS 소식"></button>
+</nav>
+
+<main>
+  <!-- 01 메인 -->
+  <section class="hero" id="hero">
+    <div class="stage">
+      <!-- [항만·공항·물류센터 현장 풀스크린 영상] 자리: 지금은 임시 사진 -->
+      <div class="frame"><div class="box">
+        <img class="p1 on" src="img/temp-hero-port-1920.jpg" alt="컨테이너 항만">
+        <img class="p2" src="img/temp-hero-airport-1920.jpg" alt="공항 화물기">
+        <div class="shade1"></div><div class="shade2"></div>
+      </div></div>
+      <div class="wrap title"><h1 class="in"><span>세계의 물류를 잇는</span><em>하나로TNS</em></h1></div>
+      <div class="lead" id="lead"><div class="wrap">
+        <p>고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.</p>
+        <a class="btn" href="#">견적·상담하기</a>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 한눈에 보는 HTNS -->
+  <section id="glance" class="center">
+    <div class="wrap">
+      <span class="label">AT A GLANCE</span>
+      <h2 class="h2">한눈에 보는 HTNS</h2>
+      <div class="stats">
+        <div class="stat"><span>글로벌 거점</span><strong>—<small>곳</small></strong></div>
+        <div class="stat"><span>진출 국가</span><strong>—<small>개국</small></strong></div>
+        <div class="stat"><span>연간 물동량</span><strong>—</strong></div>
+      </div>
+      <p class="note">* 집계 기준일 · 수치 및 물동량 단위 확인 예정</p>
+      <div class="logos">
+        <div class="box">
+          <h3>인증 마크</h3>
+          <ul><li>CERT 01</li><li>CERT 02</li><li>CERT 03</li></ul>
+          <p>IATA 자료 확인 후 게재</p>
+        </div>
+        <div class="box">
+          <h3>주요 고객사</h3>
+          <ul><li>CLIENT 01</li><li>CLIENT 02</li><li>CLIENT 03</li></ul>
+          <p>로고 사용 승인 후 게재</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 서비스 -->
+  <section id="svc" class="svc">
+    <div class="stick"><div class="wrap">
+      <div>
+        <span class="label">SERVICES</span>
+        <h2 class="h2">필요한 서비스를 찾아보세요</h2>
+        <ol id="svcList">
+            <li class="on"><button type="button"><span class="en">AIR</span><span class="ko">항공운송</span></button><div class="d"><p>긴급 화물을 항공편으로 운송합니다.</p></div></li>
+            <li><button type="button"><span class="en">SEA</span><span class="ko">해상운송</span></button><div class="d"><p>컨테이너 화물을 선박으로 운송합니다.</p></div></li>
+            <li><button type="button"><span class="en">INLAND</span><span class="ko">내륙운송</span></button><div class="d"><p>항만과 물류센터를 차량으로 잇습니다.</p></div></li>
+            <li><button type="button"><span class="en">RAIL</span><span class="ko">철도운송</span></button><div class="d"><p>장거리 화물을 철도로 운송합니다.</p></div></li>
+            <li><button type="button"><span class="en">WAREHOUSE</span><span class="ko">창고보관</span></button><div class="d"><p>입고부터 보관·출고까지 관리합니다.</p></div></li>
+            <li><button type="button"><span class="en">E-COMMERCE</span><span class="ko">이커머스</span></button><div class="d"><p>온라인 주문의 포장과 배송을 지원합니다.</p></div></li>
+            <li><button type="button"><span class="en">IT SYSTEM</span><span class="ko">IT시스템</span></button><div class="d"><p>물류 진행 상황과 데이터를 확인합니다.</p></div></li>
+        </ol>
+        <a class="all" href="#">전체 서비스 보기 <span>→</span></a>
+      </div>
+      <div class="pics" id="svcPics">
+          <img class="on" src="img/temp-service-air.jpg" alt="항공 화물">
+          <img src="img/temp-service-sea.jpg" alt="컨테이너선">
+          <img src="img/temp-service-inland.jpg" alt="화물 트럭">
+          <img src="img/temp-service-rail.jpg" alt="화물 열차">
+          <img src="img/temp-service-warehouse.jpg" alt="물류 창고">
+          <img src="img/temp-service-ecommerce.jpg" alt="택배 포장">
+          <img src="img/temp-service-it.jpg" alt="물류 단말기">
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 03 글로벌 네트워크 -->
+  <section id="net" class="net center">
+    <div class="wrap">
+      <span class="label">GLOBAL NETWORK</span>
+      <h2 class="h2">글로벌 네트워크</h2>
+      <!-- [세계지도 일러스트 + 항로 점선] 자리: 임시 그림 -->
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+          <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="#3a3a45"/></pattern></defs>
+          <rect width="1600" height="700" fill="url(#dots)"/>
+          <path class="route" d="M380 300 Q 680 120 860 250" fill="none" stroke="#64a8ff" stroke-width="2"/>
+          <path class="route" d="M860 250 Q 1060 170 1240 310" fill="none" stroke="#64a8ff" stroke-width="2"/>
+          <path class="route" d="M380 300 Q 820 560 1240 310" fill="none" stroke="#64a8ff" stroke-width="2" opacity=".5"/>
+          <g fill="#64a8ff">
+            <circle class="pin" cx="380" cy="300" r="10"/><circle cx="380" cy="300" r="8"/>
+            <circle class="pin" cx="860" cy="250" r="10" style="animation-delay:.8s"/><circle cx="860" cy="250" r="8"/>
+            <circle class="pin" cx="1240" cy="310" r="10" style="animation-delay:1.6s"/><circle cx="1240" cy="310" r="8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="regions">
+        <div class="region"><span>AMERICAS</span><h3>미주</h3><strong>—<small>곳</small></strong></div>
+        <div class="region"><span>EUROPE</span><h3>유럽</h3><strong>—<small>곳</small></strong></div>
+        <div class="region"><span>ASIA</span><h3>아시아</h3><strong>—<small>곳</small></strong></div>
+      </div>
+      <div class="foot">
+        <p class="note">* 권역별 거점 수 · 집계 확인 예정</p>
+        <a class="btn" href="#">거점 찾기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 HTNS 소식 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="news-head">
+        <div><span class="label">NEWSROOM</span><h2 class="h2">HTNS 소식</h2></div>
+        <a class="more" href="#">전체 소식 보기 →</a>
+      </div>
+      <div class="news">
+        <a class="post" href="#"><div class="ph"><img src="img/temp-news-01.jpg" alt=""></div><p class="meta">보도자료 · 2024.07.10</p><h3>하나로TNS, 하동군과 K-농특산물 유럽에 선보인다</h3><p>하동 농특산물 수출협약을 바탕으로 동유럽 시장 개척에 협력합니다.</p></a>
+        <a class="post" href="#"><div class="ph"><img src="img/temp-news-02.jpg" alt=""></div><p class="meta">보도자료 · 2024.06.30</p><h3>하나로TNS, 인도 ECU Worldwide와 전략적 파트너십 체결</h3><p>복합운송과 창고 개발·운영 분야의 글로벌 협력을 확대합니다.</p></a>
+        <a class="post" href="#"><div class="ph"><img src="img/temp-news-03.jpg" alt=""></div><p class="meta">보도자료 · 2024.06.15</p><h3>HTNS, IATA 리튬배터리 항공운송인증 자격취득</h3><p>리튬배터리 항공운송의 전문성과 관리 체계를 국제 인증으로 인정받았습니다.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <img src="img/logo-htns.svg" alt="HTNS">
+      <div class="links">
+        <a href="#">개인정보처리방침</a><a href="#">채용</a>
+        <button class="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">TOP</button>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="info">
+        <b>하나로TNS</b>
+        대표이사 정의옥 · 사업자등록번호 124-81-59766<br>
+        경기도 수원시 광교로 105 (이의동) 415호<br>
+        TEL 031-888-5500 · FAX 031-888-5501
+      </div>
+      <p class="copy">© Hanaro TNS. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hd = document.getElementById('hd');
+  const hero = document.getElementById('hero');
+  let lastY = 0;
+
+  // 1) 스크롤 등장: 제목·카드에 data-r을 자동으로 붙이고, 같은 줄 카드는 순서대로 늦게 등장
+  if (!calm) {
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('main section:not(.hero):not(.svc) .wrap > *').forEach(el => el.setAttribute('data-r', ''));
+    document.querySelectorAll('.stats, .logos, .cards, .regions, .news').forEach(g => {
+      g.removeAttribute('data-r');
+      [...g.children].forEach((c, i) => { c.setAttribute('data-r', ''); c.style.setProperty('--i', i % 4); });
+    });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('show'); io.unobserve(el);
+      // 등장이 끝나면 표시를 지워서 카드 호버 효과가 다시 살아나게
+      setTimeout(() => { el.removeAttribute('data-r'); el.classList.remove('show'); }, 1300);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-r]').forEach(el => io.observe(el));
+  }
+
+  // 2) 스크롤 장면
+  const lead = document.getElementById('lead');
+  const pics = hero.querySelectorAll('.box img');
+  const svc = document.getElementById('svc');
+  const svcItems = [...document.querySelectorAll('#svcList li')];
+  const svcPics = [...document.querySelectorAll('#svcPics img')];
+  const ticks = [...document.querySelectorAll('#ticks button')];
+  const parts = ['glance', 'svc', 'net', 'news'].map(id => document.getElementById(id));
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = v => v * v * (3 - 2 * v); // 부드럽게 시작·끝
+  const heroRun = () => hero.offsetHeight - innerHeight;
+  const svcRun = () => svc.offsetHeight - innerHeight;
+  const phone = () => innerWidth <= 720;
+
+  function onScroll() {
+    const y = scrollY;
+    hd.classList.toggle('top', y < 10);
+    hd.classList.toggle('on', y > 8);
+    hd.classList.toggle('hide', y > 200 && y > lastY);
+    lastY = y;
+
+    // 첫 화면 (p: 0 → 1)
+    const p = clamp(y / heroRun());
+    const a = 1 - ease(clamp((p - .04) / .14));  // 제목 사라짐
+    const z = ease(clamp(p / .3));               // 사진 확대
+    const b = ease(clamp((p - .34) / .12));      // 설명 등장
+    const t = ease(clamp((p - .5) / .25));       // 둥근 박스로 줄어듦
+    hero.style.setProperty('--a', a.toFixed(3));
+    hero.style.setProperty('--z', z.toFixed(3));
+    hero.style.setProperty('--b', b.toFixed(3));
+    hero.style.setProperty('--t', t.toFixed(3));
+    lead.classList.toggle('on', b > .5);
+    pics[0].classList.toggle('on', p < .3);
+    pics[1].classList.toggle('on', p >= .3);
+
+    // 서비스 목록: 7칸으로 나눠 지금 칸의 항목을 진하게
+    if (!phone()) {
+      const q = clamp((y - svc.offsetTop) / svcRun());
+      const n = Math.min(svcItems.length - 1, Math.floor(q * svcItems.length));
+      svcItems.forEach((li, i) => li.classList.toggle('on', i === n));
+      svcPics.forEach((img, i) => img.classList.toggle('on', i === n));
+    }
+
+    // 왼쪽 눈금
+    let k = p < .3 ? 0 : 1;
+    parts.forEach((el, i) => { if (y + innerHeight / 2 >= el.offsetTop) k = i + 2; });
+    ticks.forEach((tk, i) => tk.classList.toggle('on', i === k));
+  }
+
+  // 눈금·서비스 항목을 누르면 그 장면으로 이동
+  const go = top => scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+  ticks.forEach((tk, i) => tk.addEventListener('click', () => {
+    if (i === 0) go(0);
+    else if (i === 1) go(hero.offsetTop + heroRun() * .8);
+    else go(parts[i - 2].offsetTop);
+  }));
+  svcItems.forEach((li, i) => li.querySelector('button').addEventListener('click', () => {
+    if (!phone()) go(svc.offsetTop + svcRun() * (i + .5) / svcItems.length);
+  }));
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하나로TNS: 세계의 물류를 잇는 하나로TNS</title>
+<meta name="description" content="고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* 시안 C: 디마이너스원(dminusone.com) 분위기 참고. 흑백 대비, 화면 폭을 채우는 큰 글자, 점으로 그린 지구본, 번호 목록.
+     레퍼런스의 코드·이미지·문구는 쓰지 않았습니다. */
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --line-dark: rgba(255,255,255,.18);
+    --line-light: rgba(10,10,10,.14);
+    --blue: #0F7AF2;
+    --blue-on-dark: #4da3ff;
+    --pad: clamp(20px, 2.8vw, 40px);
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--white); color: var(--black); font-family: var(--font); font-size: 16px; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  ul, ol, dl, dd, h1, h2, h3, p { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  .wrap { padding-inline: var(--pad); }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--white); color: var(--black); padding: 10px 16px; font-weight: 700; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  /* 밑줄이 그려지는 링크 */
+  .ul { position: relative; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; padding-block: 10px; }
+  .ul::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transform-origin: right; transition: transform .45s var(--ease); }
+  .ul:hover::after { transform: scaleX(0); }
+  .ul svg { transition: transform .3s var(--ease); }
+  .ul:hover svg { transform: translateX(4px); }
+
+  /* ───── 헤더 ───── */
+  .hd { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background .3s; }
+  .hd.is-solid { background: rgba(10,10,10,.94); }
+  .hd__in { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; white-space: nowrap; height: 72px; padding-inline: var(--pad); }
+  .hd__logo img { height: 22px; width: auto; }
+  .hd__clock { justify-self: start; padding-left: 16px; border-left: 1px solid rgba(255,255,255,.3); font-weight: 800; font-size: 17px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .hd__nav { justify-self: end; display: flex; align-items: center; gap: 22px; font-weight: 700; font-size: 16px; }
+  .hd__nav a { padding-block: 10px; position: relative; }
+  .hd__nav a:not(.hd__cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .hd__nav a:not(.hd__cta):hover::after { transform: scaleX(1); }
+  .hd__cta { border: 2px solid currentColor; border-radius: 999px; padding: 6px 16px !important; transition: background .25s, color .25s; }
+  .hd__cta:hover { background: #fff; color: #000; }
+  .hd__lang { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .hd__lang span { opacity: .4; }
+  .hd__menu { display: none; justify-self: end; width: 44px; height: 44px; position: relative; }
+  .hd__menu i { position: absolute; left: 10px; right: 10px; height: 2px; background: currentColor; transition: transform .3s; }
+  .hd__menu i:nth-child(1) { top: 17px; } .hd__menu i:nth-child(2) { top: 25px; }
+  .menu-open .hd__menu i:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+  .menu-open .hd__menu i:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+  .mnav { position: fixed; inset: 0; z-index: 40; background: var(--black); color: var(--white); padding: 96px var(--pad) 40px; display: flex; flex-direction: column; gap: 8px; transform: translateY(-100%); transition: transform .5s var(--ease), visibility .5s; visibility: hidden; }
+  .menu-open .mnav { transform: none; visibility: visible; }
+  .mnav a { font-size: 32px; font-weight: 800; padding-block: 8px; border-bottom: 1px solid var(--line-dark); }
+  .mnav .mnav__sub { display: flex; gap: 20px; margin-top: auto; }
+  .mnav .mnav__sub a { font-size: 18px; border: 0; }
+
+  /* ───── 01 히어로 ───── */
+  .hero { background: var(--black); color: var(--white); min-height: 100svh; display: flex; flex-direction: column; padding-top: 72px; overflow: hidden; }
+  .hero__globe { flex: 1; min-height: 160px; position: relative; }
+  .hero__globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__title { padding-inline: var(--pad); font-weight: 800; font-size: clamp(40px, 13.4vw, 256px); line-height: 1.02; white-space: nowrap; letter-spacing: -.045em; }
+  .hero__title .ln { display: block; overflow: hidden; padding-bottom: .04em; }
+  .hero__title .ln > span { display: inline-block; }
+  .hero__title .ln:last-child { color: var(--blue-on-dark); }
+  .hero__text { position: relative; padding-bottom: clamp(28px, 4vh, 48px); }
+  /* 설명과 버튼: "하나로TNS" 줄 오른쪽 빈 자리에 둠 */
+  .hero__foot { position: absolute; right: var(--pad); bottom: calc(clamp(28px, 4vh, 48px) + 1.2vw); width: min(380px, 30vw); display: grid; justify-items: end; gap: 20px; text-align: right; }
+  .hero__desc { font-size: clamp(16px, 1.3vw, 20px); color: rgba(255,255,255,.78); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--white); color: var(--black); font-weight: 800; font-size: 17px; transition: transform .2s var(--ease), background .25s, color .25s; }
+  .btn:hover { transform: translateY(-2px); background: var(--blue); color: #fff; }
+  .btn:active { transform: translateY(0) scale(.98); }
+  /* 첫 화면 등장 (한 번만) */
+  .js .hero__title .ln > span { transform: translateY(105%); }
+  .js .hero__foot, .js .hero__globe { opacity: 0; }
+  .is-loaded .hero__title .ln > span { transform: none; transition: transform 1.1s var(--ease); }
+  .is-loaded .hero__title .ln:nth-child(2) > span { transition-delay: .12s; }
+  .is-loaded .hero__foot, .is-loaded .hero__globe { opacity: 1; transition: opacity 1.2s ease .35s; }
+
+  /* 섹션 공통 라벨 */
+  .label { font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+  .label::before { content: "("; } .label::after { content: ")"; }
+  .h2 { font-weight: 800; font-size: clamp(32px, 4.2vw, 64px); line-height: 1.15; letter-spacing: -.035em; }
+
+  /* ───── 한눈에 보는 HTNS ───── */
+  .glance { padding-block: clamp(96px, 12vw, 180px) clamp(80px, 9vw, 140px); }
+  .glance__grid { display: grid; grid-template-columns: 4fr 8fr; gap: 40px; }
+  .glance__head { position: sticky; top: 112px; align-self: start; display: grid; gap: 14px; }
+  .stat { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; column-gap: 0; padding-block: 28px 32px; border-top: 2px solid var(--black); }
+  .stat:last-child { border-bottom: 1px solid var(--line-light); }
+  .stat__no { font-weight: 800; font-size: 16px; }
+  .stat dt { font-weight: 800; font-size: clamp(22px, 2vw, 30px); }
+  .stat dd { grid-column: 2; margin-top: 4px; font-weight: 800; font-size: clamp(64px, 7vw, 112px); line-height: .8; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .stat dd small { font-size: clamp(20px, 1.8vw, 28px); letter-spacing: 0; }
+  .note { margin-top: 20px; font-size: 14px; color: #666; }
+  .band { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: clamp(56px, 6vw, 96px); }
+  .band h3 { font-size: 16px; font-weight: 800; padding-bottom: 14px; border-bottom: 2px solid var(--black); }
+  .band ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .band li { height: 88px; display: grid; place-items: center; border-bottom: 1px solid var(--line-light); border-right: 1px solid var(--line-light); color: #767676; font-size: 14px; font-weight: 600; }
+  .band li:last-child { border-right: 0; }
+  .band p { margin-top: 12px; font-size: 14px; color: #666; }
+
+  /* ───── 02 서비스 ───── */
+  .svc-open { position: relative; height: 100svh; min-height: 560px; color: var(--white); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .svc-open img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .svc-open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 30%, rgba(0,0,0,.65)); }
+  .svc-open__in { position: relative; z-index: 1; padding: 0 var(--pad) 40px; display: grid; gap: 18px; }
+  .svc-open__big { font-weight: 800; font-size: min(21vw, calc((100vw - 2 * var(--pad)) / 4.5), 400px); line-height: .8; letter-spacing: -.055em; white-space: nowrap; }
+  .svc { padding-block: clamp(64px, 7vw, 120px); }
+  .svc__list { border-top: 2px solid var(--black); }
+  .svc__list li { position: relative; isolation: isolate; }
+  .row { display: grid; grid-template-columns: 72px 220px 1fr 1fr 44px; align-items: center; gap: 24px; padding-block: 30px; border-bottom: 1px solid var(--line-light); position: relative; transition: padding .35s var(--ease), color .3s; }
+  .row::before { content: ""; position: absolute; inset: 0 calc(var(--pad) * -1); background: var(--black); transform: scaleY(0); transform-origin: bottom; transition: transform .4s var(--ease); z-index: -1; }
+  .row:hover { color: var(--white); padding-inline: 12px; }
+  .row:hover::before { transform: scaleY(1); }
+  .row__no { font-weight: 800; }
+  .row__en { font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+  .row__ko { font-weight: 800; font-size: clamp(28px, 3vw, 48px); letter-spacing: -.03em; line-height: 1.1; }
+  .row__desc { opacity: .75; }
+  .row__thumb { display: none; }
+  .row svg { justify-self: end; transition: transform .3s var(--ease); }
+  .row:hover svg { transform: translateX(4px); }
+  .svc__more { display: flex; justify-content: flex-end; margin-top: 28px; }
+  /* 마우스를 따라다니는 사진 */
+  .peek { position: fixed; left: 0; top: 0; width: 320px; aspect-ratio: 4/3; z-index: 30; pointer-events: none; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.85); transition: opacity .25s, transform .35s var(--ease); }
+  .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .peek img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ───── 03 글로벌 네트워크 ───── */
+  .net { position: relative; background: var(--black); color: var(--white); min-height: 200svh; }
+  .net__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+  .net__head { text-align: center; padding-top: clamp(100px, 13vh, 150px); display: grid; gap: 14px; justify-items: center; position: relative; z-index: 2; }
+  .net__head .note { color: rgba(255,255,255,.6); margin: 0; }
+  .net__globe { position: absolute; left: 50%; top: 38%; width: min(130vw, 1800px); aspect-ratio: 1; transform: translateX(-50%); }
+  .net__globe canvas { width: 100%; height: 100%; }
+  .net__regions { position: relative; z-index: 2; margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
+  .net__regions li { padding: 26px var(--pad) 34px; border-right: 1px solid var(--line-dark); display: grid; gap: 6px; background: linear-gradient(180deg, rgba(10,10,10,0), rgba(10,10,10,.85) 40%); transition: background .3s; }
+  .net__regions li:last-child { border-right: 0; }
+  .net__regions li.on { background: rgba(15,122,242,.22); }
+  .net__regions .en { font-weight: 800; font-size: 14px; letter-spacing: .04em; color: var(--blue-on-dark); }
+  .net__regions .ko { font-weight: 800; font-size: clamp(24px, 2.4vw, 36px); }
+  .net__regions .num { font-weight: 800; font-size: clamp(48px, 5vw, 80px); line-height: 1; display: flex; align-items: center; gap: 10px; }
+  .net__regions .num small { font-size: 18px; }
+
+  /* ───── 04 HTNS 소식 ───── */
+  .news { padding-block: clamp(80px, 9vw, 140px); overflow: hidden; }
+  .news__big { font-weight: 800; font-size: clamp(56px, 15.4vw, 290px); line-height: .82; letter-spacing: -.055em; white-space: nowrap; display: flex; justify-content: space-between; padding-inline: var(--pad); }
+  .news__big span { display: block; will-change: transform; }
+  .news__grid { display: grid; grid-template-columns: 4fr 8fr; gap: 40px; margin-top: clamp(56px, 6vw, 96px); }
+  .news__head { display: grid; gap: 14px; align-content: start; justify-items: start; position: sticky; top: 112px; align-self: start; }
+  .news__list { border-top: 2px solid var(--black); }
+  .post { display: grid; grid-template-columns: 240px 1fr 44px; gap: 28px; align-items: center; padding-block: 28px; border-bottom: 1px solid var(--line-light); }
+  .post__img { aspect-ratio: 4/3; overflow: hidden; background: #eee; }
+  .post__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .post:hover .post__img img { transform: scale(1.03); }
+  .post__meta { font-size: 14px; font-weight: 700; display: flex; gap: 10px; }
+  .post__meta span:first-child { color: var(--blue); }
+  .post h3 { margin-top: 8px; font-size: clamp(20px, 1.7vw, 26px); font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+  .post p { margin-top: 8px; color: #555; }
+  .post svg { justify-self: end; transition: transform .3s var(--ease); }
+  .post:hover svg { transform: translateX(4px); }
+
+  /* ───── 푸터 ───── */
+  .ft { background: var(--black); color: var(--white); padding-top: 64px; overflow: hidden; }
+  .ft__top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line-dark); }
+  .ft__links { display: flex; gap: 28px; font-weight: 700; }
+  .ft__links a { padding-block: 10px; }
+  .ft__toTop { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 2px solid var(--white); border-radius: 999px; font-weight: 800; transition: background .25s, color .25s; }
+  .ft__toTop:hover { background: var(--white); color: var(--black); }
+  .ft__info { padding-block: 32px; display: grid; gap: 4px; color: rgba(255,255,255,.7); font-size: 15px; }
+  .ft__info strong { color: var(--white); font-size: 18px; margin-bottom: 6px; }
+  .ft__copy { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 16px; }
+  .ft__word { font-weight: 800; font-size: clamp(48px, 15.2vw, 290px); line-height: .78; padding-inline: var(--pad); letter-spacing: -.055em; white-space: nowrap; margin-top: 24px; transform: translateY(12%); }
+
+  /* ───── 반응형 ───── */
+  @media (max-width: 1360px) { .hd__clock { visibility: hidden; } }
+  /* 첫 줄이 여백 안에서 화면 폭을 꽉 채우는 크기 */
+  .hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 7.05), 256px); }
+  @media (max-width: 1180px) {
+    .hero__foot { position: static; width: auto; justify-items: start; text-align: left; padding: 20px var(--pad) 0; border-top: 1px solid var(--line-dark); margin-top: 20px; }
+  }
+  @media (max-width: 1100px) {
+    .hd__nav { display: none; }
+    .hd__menu { display: block; }
+    .row { grid-template-columns: 56px 1fr 44px; grid-template-areas: "no ko arr" "no en arr" "no desc arr"; gap: 4px 16px; }
+    .row__no { grid-area: no; align-self: start; } .row__ko { grid-area: ko; } .row__en { grid-area: en; } .row__desc { grid-area: desc; } .row svg { grid-area: arr; }
+  }
+  @media (max-width: 860px) {
+    .hd__clock { display: none; }
+    .hd__in { grid-template-columns: 1fr auto; }
+    .glance__grid, .news__grid { grid-template-columns: 1fr; gap: 28px; }
+    .glance__head, .news__head { position: static; }
+    .stat { grid-template-columns: 48px 1fr; }
+    .band { grid-template-columns: 1fr; }
+    .net { min-height: auto; }
+    .net__stage { position: relative; height: auto; min-height: 100svh; }
+    .net__globe { top: 30%; width: 180vw; }
+    .net__regions { grid-template-columns: 1fr; }
+    .net__regions li { border-right: 0; border-bottom: 1px solid var(--line-dark); padding-block: 16px; grid-template-columns: 1fr auto; align-items: center; }
+    .net__regions .en { grid-column: 1 / -1; }
+    .net__regions .num { grid-row: 2; grid-column: 2; font-size: 40px; }
+    .post { grid-template-columns: 120px 1fr; }
+    .post svg { display: none; }
+    .row { grid-template-areas: "no ko arr" "no en arr" "no desc arr" "no thumb arr"; }
+    .row__thumb { display: block; grid-area: thumb; margin-top: 12px; aspect-ratio: 16/9; overflow: hidden; }
+    .row__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  @media (max-width: 560px) {
+    .post { grid-template-columns: 1fr; }
+    .hero__foot .btn { width: 100%; justify-content: center; }
+    .ft__top { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+  @media (hover: none) { .peek { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+    .js .hero__title .ln > span { transform: none; }
+    .js .hero__foot, .js .hero__globe { opacity: 1; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ───── 헤더 ───── -->
+<header class="hd">
+  <div class="hd__in">
+    <a class="hd__logo" href="#top" aria-label="HTNS 홈"><img src="img/logo-htns-white.svg" alt="HTNS" width="120" height="22"></a>
+    <p class="hd__clock" aria-hidden="true"><span id="clock">--:--:--</span></p>
+    <nav class="hd__nav" aria-label="주 메뉴">
+      <a href="#services">물류서비스</a>
+      <a href="#network">글로벌 네트워크</a>
+      <a href="#glance">HTNS 소개</a>
+      <a href="#news">소식·자료</a>
+      <a href="#">채용</a>
+      <a class="hd__cta" href="#">견적·상담</a>
+      <span class="hd__lang"><a href="#" aria-current="true">KR</a><span>|</span><a href="#">EN</a></span>
+    </nav>
+    <button class="hd__menu" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+  <a href="#services">물류서비스</a>
+  <a href="#network">글로벌 네트워크</a>
+  <a href="#glance">HTNS 소개</a>
+  <a href="#news">소식·자료</a>
+  <div class="mnav__sub"><a href="#">채용</a><a href="#">견적·상담</a><a href="#">KR</a><a href="#">EN</a></div>
+</nav>
+
+<main id="main">
+  <!-- ───── 01 메인 (Hero) ─────
+       content.txt의 배경 영상 자리 [항만·공항·물류센터 현장 풀스크린 영상]는 이 시안에서 점 지구본으로 대신합니다. -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__globe" aria-hidden="true"><canvas id="heroGlobe"></canvas></div>
+    <div class="hero__text">
+    <h1 class="hero__title" id="hero-h">
+      <span class="ln"><span>세계의 물류를 잇는</span></span>
+      <span class="ln"><span>하나로TNS</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__desc">고객의 규모와 상황에 맞춘 글로벌 물류서비스를 제공합니다.</p>
+      <a class="btn" href="#">견적·상담하기
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ───── 한눈에 보는 HTNS + 인증·고객사 ───── -->
+  <section class="glance wrap" id="glance" aria-labelledby="glance-h">
+    <div class="glance__grid">
+      <div class="glance__head">
+        <p class="label">AT A GLANCE</p>
+        <h2 class="h2" id="glance-h">한눈에 보는 HTNS</h2>
+      </div>
+      <div>
+        <dl>
+          <div class="stat"><span class="stat__no">(01)</span><dt>글로벌 거점</dt><dd>—<small>곳</small></dd></div>
+          <div class="stat"><span class="stat__no">(02)</span><dt>진출 국가</dt><dd>—<small>개국</small></dd></div>
+          <div class="stat"><span class="stat__no">(03)</span><dt>연간 물동량</dt><dd>—</dd></div>
+        </dl>
+        <p class="note">* 집계 기준일 · 수치 및 물동량 단위 확인 예정</p>
+        <div class="band" aria-label="인증 마크와 주요 고객사">
+          <div>
+            <h3>인증 마크</h3>
+            <ul><li>[CERT 01]</li><li>[CERT 02]</li><li>[CERT 03]</li></ul>
+            <p>IATA 자료 확인 후 게재</p>
+          </div>
+          <div>
+            <h3>주요 고객사</h3>
+            <ul><li>[CLIENT 01]</li><li>[CLIENT 02]</li><li>[CLIENT 03]</li></ul>
+            <p>로고 사용 승인 후 게재</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───── 02 서비스 ───── -->
+  <section id="services" aria-labelledby="services-h">
+    <div class="svc-open">
+      <img src="img/temp-services-bg-1920.jpg" alt="" loading="lazy">
+      <div class="svc-open__in">
+        <p class="label">SERVICES</p>
+        <h2 class="h2" id="services-h">필요한 서비스를 찾아보세요</h2>
+        <p class="svc-open__big" aria-hidden="true">SERVICES</p>
+      </div>
+    </div>
+    <div class="svc wrap">
+      <ul class="svc__list">
+        <li><a class="row" href="#" data-img="img/temp-service-air.jpg"><span class="row__no">(01)</span><span class="row__en">AIR</span><span class="row__ko">항공운송</span><span class="row__desc">긴급 화물을 항공편으로 운송합니다.</span><span class="row__thumb"><img src="img/temp-service-air.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="row" href="#" data-img="img/temp-service-sea.jpg"><span class="row__no">(02)</span><span class="row__en">SEA</span><span class="row__ko">해상운송</span><span class="row__desc">컨테이너 화물을 선박으로 운송합니다.</span><span class="row__thumb"><img src="img/temp-service-sea.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="row" href="#" data-img="img/temp-service-inland.jpg"><span class="row__no">(03)</span><span class="row__en">INLAND</span><span class="row__ko">내륙운송</span><span class="row__desc">항만과 물류센터를 차량으로 잇습니다.</span><span class="row__thumb"><img src="img/temp-service-inland.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="row" href="#" data-img="img/temp-service-rail.jpg"><span class="row__no">(04)</span><span class="row__en">RAIL</span><span class="row__ko">철도운송</span><span class="row__desc">장거리 화물을 철도로 운송합니다.</span><span class="row__thumb"><img src="img/temp-service-rail.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="row" href="#" data-img="img/temp-service-warehouse.jpg"><span class="row__no">(05)</span><span class="row__en">WAREHOUSE</span><span class="row__ko">창고보관</span><span class="row__desc">입고부터 보관·출고까지 관리합니다.</span><span class="row__thumb"><img src="img/temp-service-warehouse.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="row" href="#" data-img="img/temp-service-ecommerce.jpg"><span class="row__no">(06)</span><span class="row__en">E-COMMERCE</span><span class="row__ko">이커머스</span><span class="row__desc">온라인 주문의 포장과 배송을 지원합니다.</span><span class="row__thumb"><img src="img/temp-service-ecommerce.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="row" href="#" data-img="img/temp-service-it.jpg"><span class="row__no">(07)</span><span class="row__en">IT SYSTEM</span><span class="row__ko">IT시스템</span><span class="row__desc">물류 진행 상황과 데이터를 확인합니다.</span><span class="row__thumb"><img src="img/temp-service-it.jpg" alt="" loading="lazy"></span><svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      </ul>
+      <div class="svc__more"><a class="ul" href="#">ALL SERVICES · 전체 서비스 보기
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></div>
+    </div>
+    <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- ───── 03 글로벌 네트워크 ─────
+       content.txt의 [세계지도 일러스트 + 항로 점선] 자리를 점 지구본 + 항로 점선으로 표현. 스크롤하면 권역이 차례로 켜짐 -->
+  <section class="net" id="network" aria-labelledby="network-h">
+    <div class="net__stage">
+      <div class="net__head wrap">
+        <p class="label">GLOBAL NETWORK</p>
+        <h2 class="h2" id="network-h">글로벌 네트워크</h2>
+        <p class="note">* 권역별 거점 수 · 집계 확인 예정</p>
+        <a class="ul" href="#">거점 찾기
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+      <div class="net__globe" aria-hidden="true"><canvas id="netGlobe"></canvas></div>
+      <ul class="net__regions" id="regions">
+        <li><span class="en">AMERICAS</span><span class="ko">미주</span><span class="num">—<small>곳</small></span></li>
+        <li><span class="en">EUROPE</span><span class="ko">유럽</span><span class="num">—<small>곳</small></span></li>
+        <li><span class="en">ASIA</span><span class="ko">아시아</span><span class="num">—<small>곳</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───── 04 HTNS 소식 ───── -->
+  <section class="news" id="news" aria-labelledby="news-h">
+    <p class="news__big" aria-hidden="true"><span data-drift="-1">NEWS</span><span data-drift="1">ROOM</span></p>
+    <div class="news__grid wrap">
+      <div class="news__head">
+        <p class="label">NEWSROOM</p>
+        <h2 class="h2" id="news-h">HTNS 소식</h2>
+        <a class="ul" href="#">전체 소식 보기
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+      <ul class="news__list">
+        <li><a class="post" href="#">
+          <div class="post__img"><img src="img/temp-news-01.jpg" alt="" loading="lazy"></div>
+          <div><p class="post__meta"><span>보도자료</span><span>2024.07.10</span></p>
+            <h3>하나로TNS, 하동군과 K-농특산물 유럽에 선보인다</h3>
+            <p>하동 농특산물 수출협약을 바탕으로 동유럽 시장 개척에 협력합니다.</p></div>
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="post" href="#">
+          <div class="post__img"><img src="img/temp-news-02.jpg" alt="" loading="lazy"></div>
+          <div><p class="post__meta"><span>보도자료</span><span>2024.06.30</span></p>
+            <h3>하나로TNS, 인도 ECU Worldwide와 전략적 파트너십 체결</h3>
+            <p>복합운송과 창고 개발·운영 분야의 글로벌 협력을 확대합니다.</p></div>
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+        <li><a class="post" href="#">
+          <div class="post__img"><img src="img/temp-news-03.jpg" alt="" loading="lazy"></div>
+          <div><p class="post__meta"><span>보도자료</span><span>2024.06.15</span></p>
+            <h3>HTNS, IATA 리튬배터리 항공운송인증 자격취득</h3>
+            <p>리튬배터리 항공운송의 전문성과 관리 체계를 국제 인증으로 인정받았습니다.</p></div>
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ───── 푸터 ───── -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__links"><a href="#">개인정보처리방침</a><a href="#">채용</a></div>
+      <a class="ft__toTop" href="#top">TOP
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="2"/></svg></a>
+    </div>
+    <div class="ft__info">
+      <strong>하나로TNS</strong>
+      <span>대표이사 정의옥 · 사업자등록번호 124-81-59766</span>
+      <span>경기도 수원시 광교로 105 (이의동) 415호</span>
+      <span>TEL 031-888-5500 · FAX 031-888-5501</span>
+      <span class="ft__copy">© Hanaro TNS. All rights reserved.</span>
+    </div>
+  </div>
+  <p class="ft__word" aria-hidden="true">HANARO TNS</p>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  /* 1. 첫 화면 등장 */
+  requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+
+  /* 2. 헤더 시계 (서울 시간) */
+  const clock = $('#clock');
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+  const tick = () => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value]));
+    clock.textContent = `SEOUL ${p.weekday.toUpperCase()} ${p.dayPeriod} ${p.hour}:${p.minute}:${p.second}`;
+  };
+  tick(); setInterval(tick, 1000);
+  const hd = $('.hd');
+  const solid = () => hd.classList.toggle('is-solid', scrollY > 40);
+  addEventListener('scroll', solid, { passive: true }); solid();
+
+  /* 3. 모바일 메뉴 */
+  const btn = $('#menuBtn');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  };
+  btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  /* 4. 점 지구본 (캔버스). 권역 거점과 항로 점선을 함께 그림 */
+  const HUBS = [ [39, -98], [50, 10], [36, 127] ];          // 미주, 유럽, 아시아(한국)
+  const ROUTES = [ [2, 0], [2, 1], [1, 0] ];
+  const toVec = (lat, lon) => { const a = lat * Math.PI / 180, b = lon * Math.PI / 180; return [Math.cos(a) * Math.sin(b), Math.sin(a), Math.cos(a) * Math.cos(b)]; };
+  const sphere = (N) => {                                    // 피보나치 구: 점을 고르게 배치
+    const pts = [];
+    for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963; pts.push([Math.cos(t) * r, y, Math.sin(t) * r]); }
+    return pts;
+  };
+  function Globe(canvas, opt) {
+    const ctx = canvas.getContext('2d'), PTS = sphere(opt.n || 2600);
+    let w = 0, h = 0, rot = opt.start || 0, visible = true, active = -1, target = null;
+    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const tilt = opt.tilt || .35, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const proj = (v, R, cx, cy) => {
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      const x = v[0] * cr + v[2] * sr, z = -v[0] * sr + v[2] * cr, y = v[1];
+      return [cx + x * R, cy - (y * ct - z * st) * R, y * st + z * ct];
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const R = Math.min(w, h) * (opt.scale || .42), cx = w / 2, cy = h / 2;
+      const g = ctx.createRadialGradient(cx - R * .3, cy - R * .4, R * .1, cx, cy, R);
+      g.addColorStop(0, '#1c1c1c'); g.addColorStop(1, '#050505');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      for (const p of PTS) {
+        const [x, y, z] = proj(p, R, cx, cy);
+        if (z < 0) continue;
+        ctx.globalAlpha = .25 + z * .75;
+        const s = (opt.dot || 2) * (.7 + z * .6);
+        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+      ctx.globalAlpha = 1;
+      ctx.setLineDash([4, 6]); ctx.lineWidth = opt.big ? 2 : 1.4;
+      ROUTES.forEach(([a, b]) => {
+        const A = toVec(...HUBS[a]), B = toVec(...HUBS[b]);
+        const on = active < 0 || a === active || b === active;
+        ctx.strokeStyle = on ? '#4da3ff' : 'rgba(255,255,255,.35)';
+        ctx.beginPath(); let started = false;
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60, lift = 1 + (opt.lift ?? .22) * Math.sin(Math.PI * t);
+          let v = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t];
+          const m = Math.hypot(...v) || 1; v = v.map(c => c / m * lift);
+          const [x, y, z] = proj(v, R, cx, cy);
+          if (z < -.05) { started = false; continue; }
+          started ? ctx.lineTo(x, y) : ctx.moveTo(x, y); started = true;
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      HUBS.forEach((hb, k) => {
+        const [x, y, z] = proj(toVec(...hb), R, cx, cy);
+        if (z < 0) return;
+        const on = active === k;
+        ctx.fillStyle = on || active < 0 ? '#0F7AF2' : 'rgba(255,255,255,.6)';
+        ctx.beginPath(); ctx.arc(x, y, (opt.big ? 9 : 5) * (on ? 1.5 : 1), 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      });
+    };
+    const loop = () => {
+      if (visible && !reduce) {
+        if (target === null) rot += opt.speed || .0016;
+        else { let d = target - rot; d = Math.atan2(Math.sin(d), Math.cos(d)); rot += d * .06; }   // 선택된 권역이 앞으로 오도록 회전
+        draw();
+      }
+      requestAnimationFrame(loop);
+    };
+    size(); draw();
+    addEventListener('resize', () => { size(); draw(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+    requestAnimationFrame(loop);
+    return { setActive(i) {
+      if (i === active) return;
+      active = i; target = i < 0 ? null : -HUBS[i][1] * Math.PI / 180;
+      if (reduce && i >= 0) rot = target;
+      draw();
+    } };
+  }
+  Globe($('#heroGlobe'), { scale: .43, lift: .1, n: 4200, dot: 2.2, speed: .0022, start: -2.2, tilt: .2 });
+  const net = Globe($('#netGlobe'), { scale: .5, big: true, n: 9000, dot: 2.4, speed: .0006, start: -1.6, tilt: -.28 });
+
+  /* 5. 글로벌 네트워크: 화면이 고정된 동안 스크롤에 따라 권역을 하나씩 켬 */
+  const netSec = $('#network'), regions = [...document.querySelectorAll('#regions li')];
+  const onNet = () => {
+    const r = netSec.getBoundingClientRect(), span = r.height - innerHeight;
+    if (span <= 0) return;
+    const p = Math.min(Math.max(-r.top / span, 0), .999);
+    const i = r.top > 0 ? -1 : Math.floor(p * 3);
+    regions.forEach((li, k) => li.classList.toggle('on', k === i));
+    net.setActive(i);
+  };
+
+  /* 6. NEWSROOM 큰 글자: 섹션을 지나는 동안 좌우로 벌어짐 */
+  const drift = [...document.querySelectorAll('[data-drift]')], news = $('#news');
+  const onNews = () => {
+    const r = news.getBoundingClientRect();
+    const p = Math.min(Math.max((innerHeight - r.top) / (innerHeight + r.height), 0), 1);
+    drift.forEach(el => { el.style.transform = `translateX(${Math.min(0, (.5 - p) * 6) * el.dataset.drift}vw)`; });
+  };
+  if (!reduce) {
+    let raf = 0;
+    addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { onNet(); onNews(); }); }, { passive: true });
+    onNet(); onNews();
+  }
+
+  /* 7. 서비스 목록: 마우스를 따라다니는 사진 */
+  const peek = $('#peek'), pimg = peek.querySelector('img');
+  if (matchMedia('(hover: hover) and (min-width: 861px)').matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, run = false;
+    const move = () => { x += (tx - x) * .18; y += (ty - y) * .18; peek.style.left = x + 'px'; peek.style.top = y + 'px'; if (run) requestAnimationFrame(move); };
+    document.querySelectorAll('.row').forEach(row => {
+      row.addEventListener('mouseenter', (e) => { pimg.src = row.dataset.img; tx = x = e.clientX; ty = y = e.clientY; peek.classList.add('on'); if (!run) { run = true; move(); } });
+      row.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+      row.addEventListener('mouseleave', () => { peek.classList.remove('on'); run = false; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
