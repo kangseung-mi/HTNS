@@ -159,29 +159,37 @@
   .nrow dt { font-size: 12px; letter-spacing: -0.02em; color: var(--text-3); }
   .nrow dd { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
   .net .svc__btn { justify-self: start; }
+  /* 지도를 화면 가로 끝까지 크게: 위 = 제목·버튼·지역 탭·숫자, 아래 = 꽉 찬 지도 */
+  .net__grid { grid-template-columns: 1fr; gap: 0; }
+  .net__side { display: contents; }
+  .net__list { order: 1; display: flex; flex-wrap: wrap; gap: 8px; width: auto; margin-top: 48px; border-radius: 0; background: none; overflow: visible; }
+  .nrow + .nrow { border-top: 0; }
+  .nrow { display: contents; }
+  .nrow__btn { width: auto; padding: 12px 18px; border-radius: 999px; background: #f3f4f6; font-size: 16px; white-space: nowrap; }
+  .nrow.is-on .nrow__btn { background: var(--blue); color: #fff; }
+  .nrow__btn svg { display: none; }
+  .nrow__body { display: none; order: 1; flex-basis: 100%; }
+  .nrow.is-on .nrow__body { display: block; }
+  .nrow dl { max-width: 480px; padding: 24px 4px 0; }
+  .net__stage { order: 2; width: 100vw; margin: clamp(24px, 3vw, 48px) 0 0 calc(50% - 50vw); }
   .net__stage { position: relative; aspect-ratio: 2.69; }
   .net__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* 지역 핀: 이름 → 동그라미 → 세로선 → 거점. 선택 = 파랑, 나머지 = 회색 */
   .rpin { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; translate: -50% -100%; padding: 0; color: #9aa3b0; font-size: 13px; font-weight: 600; transition: color .3s var(--ease); }
   .rpin.is-down { flex-direction: column-reverse; translate: -50% 0; }
-  .rpin__name { padding: 2px 6px; white-space: nowrap; }
-  .rpin__dot { width: 10px; height: 10px; margin: 8px 0 0; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 25%, transparent); }
+  /* 이름표: 흰 알약 배경 → 파란 점 위에 겹쳐도 읽힘. 선택하면 파란 알약 + 흰 글씨 */
+  .rpin__name { padding: 5px 10px; border-radius: 999px; background: #fff; color: var(--text-2); white-space: nowrap; line-height: 1; box-shadow: 0 2px 8px rgb(10 20 36 / .12); transition: background .3s var(--ease), color .3s var(--ease); }
+  .rpin[aria-pressed="true"] .rpin__name { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgb(15 122 242 / .35); }
+  .rpin__dot { width: 12px; height: 12px; margin: 8px 0 0; border: 2px solid #fff; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 25%, transparent); }
   .rpin.is-down .rpin__dot { margin: 0 0 8px; }
   .rpin__stem { width: 1px; height: var(--stem, 44px); background: currentColor; opacity: .7; }
   .rpin:hover { color: var(--text-2); }
   .rpin[aria-pressed="true"] { color: var(--blue); }
   @media (max-width: 900px) {
     /* 모바일: 목록 대신 탭(여러 줄로 감김) → 숫자 → 지도 순서. 누른 결과가 한 화면에 보이게 */
-    .net__grid { grid-template-columns: 1fr; gap: 0; }
-    .net__side { display: contents; }
-    .net__stage { order: 2; margin-top: 16px; }
-    .net__list { order: 1; display: flex; flex-wrap: wrap; gap: 8px; width: auto; margin-top: 32px; border-radius: 0; background: none; overflow: visible; }
-    .nrow { display: contents; }
-    .nrow__btn { width: auto; padding: 10px 14px; border-radius: 999px; background: #f3f4f6; font-size: 14px; white-space: nowrap; }
-    .nrow.is-on .nrow__btn { background: var(--blue); color: #fff; }
-    .nrow__btn svg { display: none; }
-    .nrow__body { display: none; order: 1; flex-basis: 100%; }
-    .nrow.is-on .nrow__body { display: block; }
+    .net__stage { margin-top: 16px; }
+    .net__list { margin-top: 32px; }
+    .nrow__btn { padding: 10px 14px; font-size: 14px; }
     .nrow dl { padding: 16px 4px 0; }
     .rpin__n { display: none; }
     .rpin { font-size: 10px; } .rpin__dot { width: 7px; height: 7px; } .rpin__stem { height: calc(var(--stem, 44px) * .5); }
@@ -237,8 +245,11 @@
   .feat.is-on b { color: var(--blue); }
   .feat p { margin-top: 12px; font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; color: #9aa3b0; transition: color .4s var(--ease); }
   .feat.is-on p { color: var(--text); }
-  .glance__wave { position: relative; height: clamp(320px, 40vw, 580px); margin-top: clamp(24px, 4vw, 56px); }
+  .glance__wave { position: relative; height: clamp(340px, 38vw, 62vh); margin-top: clamp(8px, 1.5vw, 24px); }
   .glance__wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* 한눈에 보는 HTNS → 글로벌 네트워크로 넘어갈 때 점이 지도로 날아가는 화면 고정 캔버스 */
+  .morph { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+  .rpin { transition: color .3s var(--ease), opacity .3s var(--ease); }
   @media (max-width: 760px) { .glance__list { grid-template-columns: 1fr; } .feat p br { display: none; } }
 
 
@@ -342,8 +353,8 @@
     <div class="wrap">
       <div class="glance__head"><span class="label rv">AT A GLANCE</span><h2 class="title split">한눈에 보는 HTNS</h2></div>
       <ul class="glance__list" id="featList">
-        <li class="feat rv is-on"><b>One Stop Service</b><p>보유한 물류 License를 통해 물류 전반을 아우르는<br>One-Stop 물류 서비스를 제공하여<br>고객님의 물류비 절감과 효율성 향상에 기여합니다.</p></li>
-        <li class="feat rv"><b>Global Networks</b><p>급변하는 글로벌 환경 속에서<br>국경을 초월하는 물류네트워크를 구축하여<br>고객의 물류 경쟁력 향상에 기여합니다.</p></li>
+        <li class="feat rv is-on"><b>One Stop Service</b><p>보유한 물류 License를 통해 물류 전반을 아우르는 <br>One-Stop 물류 서비스를 제공하여 <br>고객님의 물류비 절감과 효율성 향상에 기여합니다.</p></li>
+        <li class="feat rv"><b>Global Networks</b><p>급변하는 글로벌 환경 속에서 <br>국경을 초월하는 물류네트워크를 구축하여 <br>고객의 물류 경쟁력 향상에 기여합니다.</p></li>
         <li class="feat rv"><b>One Platform System</b><p>자체 개발한 차세대 글로벌 물류 시스템(LV1 Platform)을 통하여 실시간종합 물류 정보공유로 안정적인 물류서비스를 제공합니다.</p></li>
       </ul>
     </div>
@@ -362,7 +373,7 @@
         <ul class="net__list rv" id="netList"></ul>
       </div>
       <!-- 오른쪽: 점 세계지도 + 지역 핀(JS가 만듦). 목록과 핀은 서로 연결됨 -->
-      <div class="net__stage rv" id="netStage">
+      <div class="net__stage" id="netStage">
         <canvas id="netCanvas" aria-hidden="true"></canvas>
       </div>
     </div>
@@ -557,6 +568,44 @@
     } catch (e) { return null; }
   })();
 
+  /* ── 구역 데이터: 나라 경계를 720×360(0.5도 = 1칸) 캔버스에 구역별로 칠해 두고, 점마다 어느 구역인지 확인 ──
+     구역별 나라 묶음은 디자인용 (실제 거점 국가 확인 필요) */
+  const REGION_COUNTRIES = [
+    ['South Korea'],
+    ['China'],
+    ['Japan', 'Taiwan', 'Philippines', 'Thailand', 'Malaysia', 'Indonesia', 'Cambodia', 'Myanmar', 'Laos'],
+    ['Vietnam'],
+    ['India'],
+    ['France', 'Germany', 'United Kingdom', 'Spain', 'Italy', 'Poland', 'Netherlands', 'Belgium', 'Czechia', 'Austria', 'Switzerland', 'Sweden', 'Norway', 'Finland', 'Denmark', 'Portugal', 'Ireland', 'Hungary', 'Romania', 'Bulgaria', 'Greece', 'Slovakia', 'Slovenia', 'Croatia', 'Serbia', 'Bosnia and Herz.', 'Albania', 'Macedonia', 'North Macedonia', 'Montenegro', 'Kosovo', 'Lithuania', 'Latvia', 'Estonia', 'Belarus', 'Ukraine', 'Moldova', 'Luxembourg'],
+    ['United States of America', 'Canada', 'Mexico']
+  ];
+  const regionIdx = (async () => {
+    if (!window.topojson) return null;
+    try {
+      const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')).json();
+      const feats = topojson.feature(topo, topo.objects.countries).features;
+      const m = document.createElement('canvas'); m.width = 720; m.height = 360;
+      const mc = m.getContext('2d', { willReadFrequently: true }), out = new Uint8Array(720 * 360);
+      REGION_COUNTRIES.forEach((names, k) => {
+        mc.clearRect(0, 0, 720, 360); mc.fillStyle = '#000'; mc.beginPath();
+        feats.filter(f => names.includes(f.properties.name)).forEach(f => {
+          const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+          for (const poly of polys) for (const ring of poly) {
+            ring.forEach(([lo, la], j) => { const x = (lo + 180) * 2, y = (90 - la) * 2; j ? mc.lineTo(x, y) : mc.moveTo(x, y); });
+            mc.closePath();
+          }
+        });
+        mc.fill('evenodd');
+        const d = mc.getImageData(0, 0, 720, 360).data;
+        for (let i = 0; i < out.length; i++) if (d[i * 4 + 3] > 100) out[i] = k + 1;
+      });
+      return out;
+    } catch (e) { return null; }
+  })();
+
+  const DOT = 2, GAP = 8;  // 두 그래픽 공통: 점 크기 2px, 점 간격 8px
+  const morph = {};  // 두 캔버스의 점 정보를 "지도로 변하는 인터랙션"에 넘겨주는 곳
+
   /* ── 글로벌 네트워크: 점 세계지도 + 지역 핀 (한눈에 보는 HTNS 지구본과 같은 그래픽) ──
      태평양 중심(경도 150°) 지도. 핀이나 왼쪽 목록을 누르면 그 지역 주변 점이 파랗게 켜지고, 목록 줄이 펼쳐짐
      지역별 거점 수는 기존 HTNS 사이트 기준. 세부 수(CORPORATE·OFFICE·W/H)는 India만 확인됨, 나머지는 "—" */
@@ -609,33 +658,53 @@
       REGIONS.forEach((r, i) => { const [x, y] = xy(...r.hub); pins[i].style.left = x + 'px'; pins[i].style.top = y + 'px'; });
     };
     /* 지도 점: 지구본처럼 작은 네모 점 */
+    let reg = null;
     const build = px => {
       dots = []; if (!px) return;
-      const COLS = 150, step = mw / COLS, rows = Math.round(mh / step);
+      const COLS = Math.max(60, Math.round(mw / GAP)), step = mw / COLS, rows = Math.round(mh / step);
       for (let r = 0; r <= rows; r++) for (let c = 0; c < COLS; c++) {
         const lat = LAT_T - r / rows * (LAT_T - LAT_B), lon = ((c / COLS) * 360 + LON0 - 180 + 540) % 360 - 180;
         const gx = Math.min(359, Math.max(0, Math.floor(lon + 180))), gy = Math.min(179, Math.max(0, Math.floor(90 - lat)));
-        if (px[(gy * 360 + gx) * 4 + 3] > 100) dots.push([ox + c * step, oy + r * step]);
+        const x = ox + c * step, y = oy + r * step;
+        let k = reg ? reg[Math.min(359, Math.max(0, Math.floor((90 - lat) * 2))) * 720 + Math.min(719, Math.max(0, Math.floor((lon + 180) * 2)))] : 0;
+        /* 한국처럼 작은 나라도 보이게: 거점 바로 옆 점은 그 구역으로 */
+        if (!k) REGIONS.forEach((g, i) => { if (Math.hypot(lat - g.hub[0], lon - g.hub[1]) < 2.2) k = i + 1; });
+        if (px[(gy * 360 + gx) * 4 + 3] > 100 || k) dots.push([x, y, k]);
       }
     };
+    /* 선택 지역 강조: 반경을 넓히고(지도 너비의 10%), 바깥 점은 옅게 해서 파란 영역이 또렷하게 보이게 */
+    /* 선택 구역의 나라 모양대로 파랗게. 거점에서 가까운 점부터 퍼지듯 차례로 칠해짐 */
+    const mapNear = (dot, ax, ay) => {
+      if (dot[2] !== act + 1) return 0;
+      const d = Math.hypot(dot[0] - ax, dot[1] - ay) / (mw * .3);
+      return smooth01((glow * 1.15 - d) / .15);
+    };
+    const smooth01 = v => (v = Math.max(0, Math.min(1, v)), v * v * (3 - 2 * v));
+    const mapColor = nr => nr > .02 ? `rgba(${80 - 65 * nr | 0},${90 + 32 * nr | 0},${105 + 137 * nr | 0},${.26 + .69 * nr})` : 'rgba(80,90,105,.26)';
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
-      const [ax, ay] = xy(...REGIONS[act].hub), rad = mw * .06, sz = Math.max(1.4, mw / 150 * .32);
-      for (const [x, y] of dots) {
-        /* 선택한 지역 주변 점은 파랗게 */
-        const near = Math.max(0, 1 - Math.hypot(x - ax, y - ay) / rad) * glow;
-        ctx.fillStyle = near > .05 ? `rgba(15,122,242,${.35 + .6 * near})` : 'rgba(80,90,105,.38)';
-        ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      const [ax, ay] = xy(...REGIONS[act].hub), sz = DOT;
+      for (const dot of dots) {
+        const [x, y] = dot;
+        /* 선택한 지역 주변 점은 진한 파랑 + 선택 순간 파란 물결이 퍼져나감 */
+        const nr = mapNear(dot, ax, ay), c = mapColor(nr);
+        const z = nr > .02 ? sz * 1.3 : sz;  // 선택 지역 점은 살짝 크게
+        ctx.fillStyle = c; ctx.fillRect(x - z / 2, y - z / 2, z, z);
       }
     };
     const loop = now => {
       if (!run) return;
       const dt = Math.min(50, now - (last || now)) / 1000; last = now; t += dt;
-      grow = Math.min(1, grow + dt * .9); glow = Math.min(1, glow + dt * 2.5);
+      grow = Math.min(1, grow + dt * .9); glow = Math.min(1, glow + dt * 1.2);
       draw(); requestAnimationFrame(loop);
     };
     size(); choose(0);
-    landPx.then(px => { px0 = px; build(px); draw(); });
+    morph.net = {
+      cv, get dots() { return dots; },
+      sz: () => DOT,
+      color: dot => mapColor(mapNear(dot, ...xy(...REGIONS[act].hub)))
+    };
+    Promise.all([landPx, regionIdx]).then(([px, ri]) => { px0 = px; reg = ri; build(px); draw(); });
     addEventListener('resize', () => { size(); build(px0); draw(); });
     if (reduce) return;
     new IntersectionObserver(([e]) => { run = e.isIntersecting; last = 0; if (run) requestAnimationFrame(loop); }).observe(cv);
@@ -650,23 +719,37 @@
     const NAMES = ['One Stop Service', 'Global Networks', 'One Platform System'];
     const vec = (lat, lon) => [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)];
     /* 지구본 항로는 디자인용 (한국 → 유럽·북미·남미·중동·동남아·호주) */
-    const HOME = vec(37, 127), DEST = [vec(50, 8), vec(40, -95), vec(-15, -55), vec(25, 52), vec(2, 104), vec(-28, 140)];
-    const N = 2400, LANES = 12, PER = Math.ceil(N / LANES);
+    const HOME = vec(37, 127), HU = (() => { const u = [HOME[2], 0, -HOME[0]], l = Math.hypot(...u); return u.map(n => n / l); })(), HV = [HOME[1] * HU[2] - HOME[2] * HU[1], HOME[2] * HU[0] - HOME[0] * HU[2], HOME[0] * HU[1] - HOME[1] * HU[0]], DEST = [vec(50, 8), vec(40, -95), vec(-15, -55), vec(25, 52), vec(2, 104), vec(-28, 140)];
+    const LANES = 14, PER = 258, N = LANES * PER;  // 줄 수 × 줄당 점 수가 딱 맞아야 빈 세로줄이 안 생김
     const parts = [];
     for (let i = 0; i < N; i++) {
       const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996, g = [r * Math.sin(a), y, r * Math.cos(a)];
       parts.push({
         g, lat: Math.asin(y) / rad, lon: Math.atan2(g[0], g[2]) / rad, land: true, // 지구본 자리 (land: 육지인지)
-        lane: i % LANES, off: Math.floor(i / LANES) / PER,                         // 점선 길 자리
+        lane: i % LANES, off: Math.floor(i / LANES) / PER, sub: true,                         // 점선 길 자리
         d: 0, sx: 0, sy: 0, ca: 0, cs: 1, cb: 0, fx: 0, fy: 0, fa: 0, fs: 1, fb: 0  // 지금 값 / 출발 값
       });
     }
     let W = 0, H = 0, R = 0, cx = 0, cy = 0, act = 0, prev = 0, pr = 1, hover = false, t = 0, run = false, last = 0, arcP = 0;
-    let rot = -127 * rad;
+    let rot = -127 * rad, lift = 0;  // lift: 지구본이 아래에서 떠오르는 거리
 
+    /* 지구본 전용 촘촘한 육지 점: 화면 크기(지구본 반지름)에 맞춰 점 간격이 약 8px이 되도록 다시 만듦 */
+    let fine = [], pxL = null;
+    const buildFine = () => {
+      fine = []; if (!pxL || !R) return;
+      const st = Math.min(2, Math.max(.55, GAP / R / rad));  // 점 간격(도)
+      for (let lat = -84; lat <= 84; lat += st) {
+        const n = Math.max(1, Math.round(360 * Math.cos(lat * rad) / st));
+        for (let k = 0; k < n; k++) {
+          const lon = -180 + k * 360 / n, gx = Math.min(359, Math.floor(lon + 180)), gy = Math.min(179, Math.max(0, Math.floor(90 - lat)));
+          if (pxL[(gy * 360 + gx) * 4 + 3] > 100) { const v = vec(lat, lon), c = v[0] * HOME[0] + v[1] * HOME[1] + v[2] * HOME[2]; v.home = c > .985; v.ang = Math.acos(Math.min(1, c)); fine.push(v); }
+        }
+      }
+    };
     /* 대륙 모양: 세계 지도 데이터를 작은 캔버스에 칠해 놓고, 점마다 육지인지 확인 */
     landPx.then(px => {
       if (!px) return; /* 지도 못 불러오면 점 지구본 그대로 */
+      pxL = px; buildFine();
       parts.forEach(p => {
         const x = Math.min(359, Math.max(0, Math.floor(p.lon + 180))), yy = Math.min(179, Math.max(0, Math.floor(90 - p.lat)));
         p.land = px[(yy * 360 + x) * 4 + 3] > 100;
@@ -676,9 +759,9 @@
     const TILT = .1, cT = Math.cos(TILT), sT = Math.sin(TILT);
     const proj = (v, k = 1) => {
       const c = Math.cos(rot), s = Math.sin(rot), x = v[0] * c + v[2] * s, z0 = -v[0] * s + v[2] * c, y = v[1];
-      return [cx + x * R * k, cy - (y * cT - z0 * sT) * R * k, y * sT + z0 * cT];
+      return [cx + x * R * k, cy + lift - (y * cT - z0 * sT) * R * k, y * sT + z0 * cT];
     };
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(H * .95, W * .55); cx = W / 2; cy = H * .1 + R; };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(H * 1.35, W < 760 ? W * 1.1 : W * .62);  /* 모바일은 지구본을 화면보다 넓게 */ cx = W / 2; cy = H * .05 + R; buildFine(); };
     const set = i => {
       if (i === act) return;
       /* 지금 자리에서 출발. 왼쪽 점부터 차례로 떠나 물결처럼 넘어감 */
@@ -711,6 +794,11 @@
     const draw = () => {
       ctx.clearRect(0, 0, W, H);
       const midY = H * .55;
+      const inA = smooth((pr - .75) / .25), outA = 1 - smooth(pr / .2);
+      const ov = m => (act === m ? inA : 0) + (prev === m && act !== m ? outA : 0);
+      /* 지구본: 들어올 땐 아래에서 떠오르며 촘촘한 점이 서서히 나타나고, 날아가던 점은 옅어짐. 나갈 땐 천천히 사라짐 */
+      const gA = act === 1 ? smooth(pr / .7) : prev === 1 ? 1 - smooth(pr / .4) : 0, fade = 1 - .85 * gA;
+      lift = act === 1 ? (1 - Math.min(1, pr / .8)) ** 3 * H * .5 : 0;
       for (let i = 0; i < N; i++) {
         const p = parts[i];
         let tx, ty, ta, ts, tb;
@@ -718,18 +806,18 @@
           /* 1) 하나로 합쳐지는 길: 흩어진 줄들이 부드럽게 휘며 한 줄로 모여 계속 흘러감 */
           const s = (p.off + t * .05) % 1, laneY = H * (.12 + .82 * p.lane / (LANES - 1)), merge = smooth((s - .1) / .55);
           tx = -40 + s * (W + 80); ty = laneY + (midY - laneY) * merge + Math.sin(s * TAU + p.lane * .5) * 10 * (1 - merge);
-          ta = (.18 + .4 * merge) * Math.sin(Math.PI * s); ts = 1.6; tb = merge * merge;
+          ta = p.sub ? (.18 + .4 * merge) * Math.sin(Math.PI * s) : 0; ts = 1.6; tb = merge * merge;
         } else if (act === 1) {
           /* 2) 지구본: 육지 점은 진하게, 바다 점은 아주 옅게 */
           const [x, y, z] = proj(p.g), zz = Math.max(0, z);
           const near = Math.max(0, (p.g[0] * HOME[0] + p.g[1] * HOME[1] + p.g[2] * HOME[2] - .96) / .04);
           tx = x; ty = y;
-          ta = z < 0 ? 0 : p.land ? .14 + .6 * zz : .03 + .07 * zz; ts = p.land ? 1 + 1.6 * zz : .8; tb = p.land ? near : 0;
+          ta = z < 0 ? 0 : p.land ? .14 + .6 * zz : p.sub ? .03 + .07 * zz : 0; ts = p.land ? 1 + 1.3 * zz : .8; tb = p.land ? near : 0;
         } else {
           /* 3) 점선 길: 왼쪽에서 들어와 가운데(플랫폼)로 모였다가 다시 퍼짐 */
           const s = (p.off + t * .05) % 1, laneY = H * (.12 + .82 * p.lane / (LANES - 1)), pinch = Math.exp(-((s - .5) ** 2) / .03);
           tx = -40 + s * (W + 80); ty = midY + (laneY - midY) * (1 - .85 * pinch);
-          ta = (.18 + .45 * pinch) * Math.sin(Math.PI * s); ts = 1.6; tb = Math.exp(-((s - .5) ** 2) / .008);
+          ta = p.sub ? (.18 + .45 * pinch) * Math.sin(Math.PI * s) : 0; ts = 1.6; tb = Math.exp(-((s - .5) ** 2) / .008);
         }
         /* 출발 자리 → 새 자리: 점마다 시간차를 두고 살짝 떠올랐다 내려앉음 */
         const l = smooth((pr - p.d * .5) / .5);
@@ -738,15 +826,34 @@
         const a = l >= 1 ? ta : p.fa + (ta - p.fa) * l, sz = l >= 1 ? ts : p.fs + (ts - p.fs) * l, b = l >= 1 ? tb : p.fb + (tb - p.fb) * l;
         p.sx = x; p.sy = y; p.ca = a; p.cs = sz; p.cb = b;
         if (a < .01) continue;
-        ctx.fillStyle = `rgba(${80 - 65 * b | 0},${90 + 32 * b | 0},${105 + 137 * b | 0},${Math.min(1, a + .4 * b)})`;
+        ctx.fillStyle = `rgba(${80 - 65 * b | 0},${90 + 32 * b | 0},${105 + 137 * b | 0},${Math.min(1, a + .4 * b) * fade})`;
         ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
       }
       /* 테두리·항로·이름표: 새 모양이 거의 자리 잡으면 나타나고, 떠날 땐 먼저 사라짐 */
-      const inA = smooth((pr - .75) / .25), outA = 1 - smooth(pr / .2);
-      const ov = m => (act === m ? inA : 0) + (prev === m && act !== m ? outA : 0);
-      const gA = ov(1);
       if (gA > .02) {
         ctx.globalAlpha = gA;
+        /* 촘촘한 육지 점: 앞쪽일수록 진하고 크게. 같은 진하기끼리 모아 한 번에 칠함 */
+        /* 퍼져나가는 파동: 한국에서 지구 표면을 따라 원이 2겹씩 계속 퍼지고, 지나가는 육지 점이 파랗게 반짝임 */
+        const waves = [0, 1, 2].map(k => (t * .28 + k / 3) % 1), WMAX = 1.7, WW = .07;
+        const BK = 6, paths = Array.from({ length: BK + 3 }, () => new Path2D());
+        for (const v of fine) {
+          const [x, y, z] = proj(v); if (z <= 0 || y > H + 2 || x < -2 || x > W + 2) continue;
+          let wv = 0;
+          for (const ph of waves) { const dd = Math.abs(v.ang - ph * WMAX); if (dd < WW) wv = Math.max(wv, (1 - dd / WW) * (1 - ph)); }
+          const sz = DOT * (.6 + .4 * z) * (1 + .8 * wv);
+          paths[v.home ? BK : wv > .45 ? BK + 1 : wv > .12 ? BK + 2 : Math.min(BK - 1, z * BK | 0)].rect(x - sz / 2, y - sz / 2, sz, sz);
+        }
+        paths.forEach((pa, k) => { ctx.fillStyle = k === BK ? 'rgba(15,122,242,.9)' : k === BK + 1 ? 'rgba(15,122,242,.85)' : k === BK + 2 ? 'rgba(15,122,242,.45)' : `rgba(80,90,105,${.12 + .6 * (k + .5) / BK})`; ctx.fill(pa); });
+        /* 파동 원: 바다 위에서도 이어 보이게 지구 표면에 점선 원 */
+        for (const ph of waves) {
+          const th = ph * WMAX, a0 = (1 - ph) * .55; if (a0 < .03) continue;
+          ctx.fillStyle = `rgba(15,122,242,${a0})`;
+          for (let q = 0; q < 160; q++) {
+            const f = q / 160 * TAU, cs = Math.cos(th), sn = Math.sin(th), cf = Math.cos(f), sf = Math.sin(f);
+            const [x, y, z] = proj([HOME[0] * cs + (HU[0] * cf + HV[0] * sf) * sn, HOME[1] * cs + (HU[1] * cf + HV[1] * sf) * sn, HOME[2] * cs + (HU[2] * cf + HV[2] * sf) * sn]);
+            if (z > 0) ctx.fillRect(x - .9, y - .9, 1.8, 1.8);
+          }
+        }
         ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.strokeStyle = 'rgba(80,90,105,.12)'; ctx.lineWidth = 1; ctx.stroke();
         /* 항로: 한국에서 점선이 퍼져나가고, 점들이 계속 바깥으로 흘러감 */
         const flow = (t * 1.5) % 1;
@@ -778,10 +885,65 @@
       draw(); requestAnimationFrame(loop);
     };
     size(); draw();
+    morph.glance = { cv, parts };
     addEventListener('resize', () => { size(); draw(); });
     if (reduce) return;
     new IntersectionObserver(([e]) => { run = e.isIntersecting; last = 0; if (run) requestAnimationFrame(loop); }).observe(cv);
     setInterval(() => { if (run && !hover) set((act + 1) % 3); }, 5500);
+  })();
+
+  /* ── 한눈에 보는 HTNS → 글로벌 네트워크: 아래 점 그래픽이 스크롤에 맞춰 세계지도로 바뀜 ──
+     화면에 고정된 투명 캔버스에서 점 하나하나가 (위 그래픽 자리) → (지도 자리)로 날아감.
+     위 그래픽을 충분히 본 뒤(가운데가 화면 30%) 시작, 지도 가운데가 화면 80%에 오면 끝(지도가 화면에 들어오자마자 완성). 스크롤을 올리면 거꾸로 돌아감 */
+  (() => {
+    const G = morph.glance, M = morph.net; if (!G || !M || reduce) return;
+    const stage = $('#netStage');
+    const cv = document.createElement('canvas'); cv.className = 'morph'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, pairs = null, p = 0, ticking = false;
+    const smooth = v => (v = Math.max(0, Math.min(1, v)), v * v * (3 - 2 * v));
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); pairs = null; };
+    /* 짝 맞추기: 보이는 점과 지도 점을 왼쪽부터 순서대로 연결 → 점들이 대체로 아래로 내려앉음 */
+    const pair = () => {
+      const vis = G.parts.filter(q => q.ca > .04).sort((a, b) => a.sx - b.sx), src = vis.length ? vis : G.parts;
+      const tg = M.dots.map((_, i) => i).sort((a, b) => M.dots[a][0] - M.dots[b][0]);
+      const nT = tg.length, nS = src.length, n = Math.max(nT, nS), out = [];
+      for (let k = 0; k < n; k++) out.push({ q: src[Math.floor(k * nS / n)], j: tg[Math.floor(k * nT / n)], d: k / n * .6 + Math.random() * .4 });
+      return out;
+    };
+    const frame = () => {
+      const ra = G.cv.getBoundingClientRect(), rb = M.cv.getBoundingClientRect();
+      const ya = ra.top + ra.height / 2, yb = rb.top + rb.height / 2;
+      p = Math.max(0, Math.min(1, (H * .3 - ya) / Math.max(H * .25, yb - ya - H * .5)));  // 위 그래픽 가운데가 화면 30%까지 올라가면 시작 → 지도 가운데가 화면 80%에 오면(지도가 거의 다 보일 때) 끝
+      const ready = M.dots.length > 0, on = ready && p > 0 && p < 1;
+      if (!on) pairs = null; else if (!pairs) pairs = pair();
+      /* 변하는 동안엔 원래 두 캔버스를 숨기고 이 캔버스만 보여줌 */
+      G.cv.style.opacity = ready && p > 0 ? 0 : 1;
+      M.cv.style.opacity = ready && p < 1 ? 0 : 1;
+      const pa = ready ? smooth((p - .85) / .15) : 1;
+      stage.querySelectorAll('.rpin').forEach(el => { el.style.opacity = pa; el.style.pointerEvents = pa > .5 ? '' : 'none'; });
+      ctx.clearRect(0, 0, W, H);
+      if (!on) { ticking = false; return; }
+      const tsz = M.sz();
+      for (const o of pairs) {
+        const q = o.q, dt = M.dots[o.j]; if (!dt) continue;
+        const l = smooth((p - o.d * .4) / .6), b = q.cb, ec = M.color(dt).match(/[\d.]+/g).map(Number);
+        const s = [80 - 65 * b, 90 + 32 * b, 105 + 137 * b, Math.min(1, q.ca + .4 * b)];
+        const e = ec;
+        const x0 = ra.left + q.sx, y0 = ra.top + q.sy, x1 = rb.left + dt[0], y1 = rb.top + dt[1];
+        const x = x0 + (x1 - x0) * l + Math.sin(Math.PI * l) * (o.d - .5) * 80, y = y0 + (y1 - y0) * l;
+        const a = s[3] + (e[3] - s[3]) * l; if (a < .01) continue;
+        const sz = q.cs + (tsz - q.cs) * l;
+        ctx.fillStyle = `rgba(${s[0] + (e[0] - s[0]) * l | 0},${s[1] + (e[1] - s[1]) * l | 0},${s[2] + (e[2] - s[2]) * l | 0},${a})`;
+        ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      }
+      requestAnimationFrame(frame);  // 위 그래픽 점이 계속 움직이므로 변하는 동안은 매 프레임 그림
+    };
+    const kick = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    size(); kick();
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', () => { size(); kick(); });
+    landPx.then(() => setTimeout(kick, 50));
   })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
