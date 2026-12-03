@@ -135,8 +135,14 @@
     .svc__grid { grid-template-columns: 1fr; gap: 40px; }
     .svc__side { position: static; }
     .svc__btn { margin-top: 24px; }
-    .svc__list { grid-template-columns: 1fr; padding-bottom: 0; }
+    /* 태블릿: 2단 카드, 엇갈림 없이 나란히 */
+    .svc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px; padding-bottom: 0; }
     .svc__item:nth-child(even) { translate: none; }
+    .svc__item h3 { margin-top: 24px; }
+    .svc__item p { margin-top: 12px; font-size: 15px; }
+  }
+  @media (max-width: 600px) {
+    .svc__list { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }  /* 모바일: 1단 */
   }
 
   /* 03 글로벌 네트워크 (Figma 138:160): 흰 배경. 왼쪽 460px = 제목 + 파란 버튼 + 회색 지역 목록(360px), 오른쪽 = 점 세계지도 */
@@ -160,7 +166,7 @@
   .nrow dd { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
   .net .svc__btn { justify-self: center; }
   /* 지도를 화면 가로 끝까지 크게: 위 = 제목·버튼·지역 탭·숫자, 아래 = 꽉 찬 지도 */
-  .net__grid { grid-template-columns: 1fr; gap: 0; }
+  .net__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }  /* minmax(0): 탭이 길어도 칸이 화면 밖으로 안 늘어나게 */
   .net__side { display: contents; }
   .net__grid { justify-items: center; text-align: center; }  /* Figma: 제목·버튼·탭·숫자 모두 가운데 */
   .net__list { order: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: auto; margin-top: 64px; border-radius: 0; background: none; overflow: visible; }
@@ -175,7 +181,7 @@
   .nrow.is-on .nrow__body { display: block; }
   /* 숫자 (Figma Stats): 152px 칸 3개 가운데, 라벨 14 회색 / 숫자 Bold 32, 간격 12 */
   .nrow dl { justify-content: center; gap: 0; padding: 40px 0 0; }
-  .nrow dl > div { flex: 0 0 152px; align-items: center; gap: 12px; }
+  .nrow dl > div { flex: 0 1 152px; min-width: 0; align-items: center; gap: 12px; }
   .nrow dt { font-size: 14px; color: #8a93a1; }
   .nrow dd { font-size: 32px; }
   .net__stage { order: 2; justify-self: start; width: 100vw; margin: 64px 0 0 calc(50% - 50vw); }
@@ -201,6 +207,10 @@
     .nrow dl { padding: 16px 4px 0; }
     .rpin__n { display: none; }
     .rpin__name { padding: 5px 8px; font-size: 11px; } .rpin__stem { height: calc(var(--stem, 44px) * .5); }
+  }
+  @media (max-width: 600px) {
+    /* 작은 화면: 이름표끼리 겹치므로 선택된 지역만 이름표, 나머지는 작은 점 (지역 선택은 위 탭으로) */
+    .rpin:not([aria-pressed="true"]) .rpin__name { width: 7px; height: 7px; padding: 0; overflow: hidden; color: transparent; border-color: #9aa3b0; background: #fff; }
   }
 
   /* 04 소식 */
@@ -241,11 +251,11 @@
   .ft__links { display: flex; gap: 32px; margin-top: 24px; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .6); }
   .ft__logo { position: absolute; left: max(var(--gut), calc(50% - 800px)); bottom: 78px; width: min(100% - 2 * var(--gut), 882px); }  /* Figma: 왼쪽 160, 아래 78, 882×92 */
   @media (max-width: 1200px) { .ft .wrap { flex-direction: column; } .ft__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
-  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 150px); } .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 110px; } }  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
+  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 220px); } .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 180px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
 
   /* 떠 있는 TOP 버튼 */
   /* 플로팅 바 (Figma 109:378): 화면 아래 가운데에 항상 따라다님. 흰 알약 + 로고 + 파란 "빠른 문의" 버튼 */
-  .fbar { position: fixed; z-index: 45; left: 50%; bottom: 40px; translate: -50% 0; display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 20px; border-radius: 999px; background: #fff; filter: drop-shadow(0 0 4px rgb(0 0 0 / .16)); }
+  .fbar { position: fixed; z-index: 45; left: 50%; bottom: 40px; translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 20px; border-radius: 999px; background: #fff; filter: drop-shadow(0 0 4px rgb(0 0 0 / .16)); }
   .fbar__logo { display: block; width: 172px; height: 18px; }
   .fbar__btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; transition: background .3s var(--ease); }
   .fbar__btn:hover { background: #0a63c9; }
@@ -274,7 +284,7 @@
   .feat.is-on b { color: var(--blue); }
   .feat { cursor: pointer; }  /* 영역 선택 가능: 손가락 커서 */
   .feat:not(.is-on):hover b { color: var(--text-2); }
-  .feat p { margin-top: 12px; font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; color: #9aa3b0; transition: color .4s var(--ease); }
+  .feat p { word-break: keep-all; margin-top: 12px; font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; color: #9aa3b0; transition: color .4s var(--ease); }
   .feat.is-on p { color: var(--text); }
   .glance__wave { position: relative; height: clamp(340px, 38vw, 62vh); margin-top: clamp(8px, 1.5vw, 24px); }
   .glance__wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -752,12 +762,12 @@
       const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996, g = [r * Math.sin(a), y, r * Math.cos(a)];
       parts.push({
         g, lat: Math.asin(y) / rad, lon: Math.atan2(g[0], g[2]) / rad, land: true, // 지구본 자리 (land: 육지인지)
-        lane: i % LANES, off: Math.floor(i / LANES) / PER, sub: true,                         // 점선 길 자리
+        lane: i % LANES, off: Math.floor(i / LANES) / PER, j: Math.floor(i / LANES), sub: true,                         // 점선 길 자리
         d: 0, sx: 0, sy: 0, ca: 0, cs: 1, cb: 0, fx: 0, fy: 0, fa: 0, fs: 1, fb: 0  // 지금 값 / 출발 값
       });
     }
     let W = 0, H = 0, R = 0, cx = 0, cy = 0, act = 0, prev = 0, pr = 1, hover = false, t = 0, run = false, last = 0, arcP = 0;
-    let rot = -127 * rad, lift = 0;  // lift: 지구본이 아래에서 떠오르는 거리
+    let rot = -127 * rad, lift = 0, stride = 1;  // stride: 좁은 화면에서 줄 위 점을 건너뛰는 간격  // lift: 지구본이 아래에서 떠오르는 거리
 
     /* 지구본 전용 촘촘한 육지 점: 화면 크기(지구본 반지름)에 맞춰 점 간격이 약 8px이 되도록 다시 만듦 */
     let fine = [], pxL = null;
@@ -787,7 +797,7 @@
       const c = Math.cos(rot), s = Math.sin(rot), x = v[0] * c + v[2] * s, z0 = -v[0] * s + v[2] * c, y = v[1];
       return [cx + x * R * k, cy + lift - (y * cT - z0 * sT) * R * k, y * sT + z0 * cT];
     };
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(H * 1.35, W < 760 ? W * 1.1 : W * .62);  /* 모바일은 지구본을 화면보다 넓게 */ cx = W / 2; cy = H * .05 + R; buildFine(); };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.min(H * 1.35, W < 760 ? W * 1.1 : W * .62);  /* 모바일은 지구본을 화면보다 넓게 */ cx = W / 2; cy = H * .05 + R; stride = Math.max(1, Math.round(GAP * PER / (W + 80))); buildFine(); };  /* 화면이 좁아도 줄 위 점 간격이 약 8px로 유지되게 */
     const set = i => {
       if (i === act) return;
       /* 지금 자리에서 출발. 왼쪽 점부터 차례로 떠나 물결처럼 넘어감 */
@@ -857,8 +867,9 @@
         const x = l >= 1 ? tx : p.fx + (tx - p.fx) * l;
         const y = l >= 1 ? ty : p.fy + (ty - p.fy) * l - Math.sin(Math.PI * l) * H * .06;
         const a = l >= 1 ? ta : p.fa + (ta - p.fa) * l, sz = l >= 1 ? ts : p.fs + (ts - p.fs) * l, b = l >= 1 ? tb : p.fb + (tb - p.fb) * l;
-        p.sx = x; p.sy = y; p.ca = a; p.cs = sz; p.cb = b;
-        if (a < .01) continue;
+        const hid = act !== 1 && p.j % stride;  /* 1·3번 그래픽(줄): 좁은 화면이면 일부 점 숨김 */
+        p.sx = x; p.sy = y; p.ca = hid ? 0 : a; p.cs = sz; p.cb = b;
+        if (hid || a < .01) continue;
         ctx.fillStyle = `rgba(${80 - 65 * b | 0},${90 + 32 * b | 0},${105 + 137 * b | 0},${Math.min(1, a + .4 * b) * fade})`;
         ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
       }
