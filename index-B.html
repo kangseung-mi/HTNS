@@ -274,8 +274,17 @@
   .ft__info i { font-style: normal; white-space: pre; }
   .ft__links { display: flex; gap: 32px; margin-top: 24px; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .6); }
   .ft__logo { position: absolute; left: max(var(--gut), calc(50% - 800px)); bottom: 78px; width: min(100% - 2 * var(--gut), 882px); }  /* Figma: 왼쪽 160, 아래 78, 882×92 */
-  @media (max-width: 1200px) { .ft .wrap { flex-direction: column; } }
-  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 220px); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 180px; } .totop { top: 16px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
+  @media (max-width: 1024px) { .ft__logo { left: 50%; translate: -50% 0; width: calc(100% - 2 * var(--gut)); bottom: 128px; } }  /* 태블릿·모바일: 로고 꽉 차게 가운데, 플로팅 바에 안 가리게 위로 */
+  @media (max-width: 1200px) { .ft .wrap { flex-direction: column; }  }
+  /* 태블릿·모바일: 배 사진은 푸터 아래쪽에만 (위는 남색, 사진 윗부분은 남색으로 자연스럽게 이어짐) → 글자 뒤가 깔끔 */
+  @media (max-width: 1200px) {
+    .ft { --shipH: 520px; background:
+      linear-gradient(180deg, var(--ink-deep) 0, rgb(7 16 29 / 0) 45%) left bottom / 100% var(--shipH) no-repeat,
+      url(img/footer-ship.jpg) 100% bottom / auto var(--shipH) no-repeat,
+      var(--ink-deep); }
+    .ft::before { display: none; }
+  }  /* 좁은 화면: 사진 가운데 대신 배(오른쪽)가 보이게 */
+  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 400px;  /* 회사 정보가 배 사진보다 위에서 끝나게 */ --shipH: 440px; background-position: left bottom, 91% bottom, 0 0; } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 92px; } .totop { top: 16px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
 
   /* 떠 있는 TOP 버튼 */
   /* 플로팅 바 (Figma 109:378): 화면 아래 가운데에 항상 따라다님. 흰 알약 + 로고 + 파란 "빠른 문의" 버튼 */
