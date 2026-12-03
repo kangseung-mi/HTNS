@@ -846,15 +846,23 @@
       offX = Math.round(clampX(vw / 2 - x)); stage.style.translate = offX + 'px 0';
     };
     /* 모바일: 지도를 손가락으로 좌우로 밀어서 보기 (위아래 스크롤은 그대로). 밀었을 땐 핀 눌림 무시 */
-    let dragX = null, startOff = 0, moved = false;
-    stage.addEventListener('pointerdown', e => { if (innerWidth > 600 || e.pointerType === 'mouse') return; dragX = e.clientX; startOff = offX; moved = false; });
+    let dragX = null, startOff = 0, moved = false, vx = 0, lastX = 0, lastT = 0;
+    stage.addEventListener('pointerdown', e => { if (innerWidth > 600 || e.pointerType === 'mouse') return; dragX = lastX = e.clientX; lastT = e.timeStamp; vx = 0; startOff = offX; moved = false; });
     stage.addEventListener('pointermove', e => {
       if (dragX === null) return;
       const dx = e.clientX - dragX; if (!moved && Math.abs(dx) < 6) return;
       if (!moved) { moved = true; stage.style.transition = 'none'; }
+      const dt = e.timeStamp - lastT; if (dt > 0) vx = vx * .3 + (e.clientX - lastX) / dt * .7;  // 손가락 속도(px/ms)
+      lastX = e.clientX; lastT = e.timeStamp;
       offX = Math.round(clampX(startOff + dx)); stage.style.translate = offX + 'px 0';
     });
-    const endDrag = () => { if (dragX === null) return; dragX = null; stage.style.transition = ''; };
+    /* 손을 떼면 튕긴 속도만큼 조금 더 미끄러지듯 이동 (관성) */
+    const endDrag = () => {
+      if (dragX === null) return; dragX = null;
+      stage.style.transition = 'translate .6s cubic-bezier(.2,.7,.3,1)';
+      if (moved && Math.abs(vx) > .2) { offX = Math.round(clampX(offX + vx * 280)); stage.style.translate = offX + 'px 0'; }
+      setTimeout(() => { if (dragX === null) stage.style.transition = ''; }, 650);
+    };
     stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
     stage.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 
@@ -912,7 +920,10 @@
       color: dot => mapColor(mapNear(dot, ...xy(...REGIONS[act].hub)))
     };
     Promise.all([landPx, regionIdx]).then(([px, ri]) => { px0 = px; reg = ri; build(px); draw(); });
-    addEventListener('resize', () => { size(); build(px0); draw(); });
+    /* 가로 폭이 바뀔 때만 다시 그림. 모바일은 스크롤할 때 주소창이 숨었다 나타나며 높이만 바뀌는데,
+       그때마다 다시 그리면 손으로 밀어 둔 지도가 거점 위치로 되돌아감 */
+    let lastW = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; size(); build(px0); draw(); });
     if (reduce) return;
     new IntersectionObserver(([e]) => { run = e.isIntersecting; last = 0; if (run) requestAnimationFrame(loop); }).observe(cv);
   })();
