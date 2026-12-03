@@ -520,7 +520,8 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  const goTo = target => lenis ? lenis.scrollTo(target, { offset: 0 }) : (typeof target === 'number' ? scrollTo({ top: target, behavior: 'smooth' }) : target.scrollIntoView({ behavior: 'smooth' }));
+  let autoScroll = false;  // 메뉴·TOP 버튼 등으로 이동 중엔 첫 화면 걸림이 끼어들지 않게
+  const goTo = target => lenis ? (autoScroll = true, lenis.scrollTo(target, { offset: 0, onComplete: () => { autoScroll = false; } })) : (typeof target === 'number' ? scrollTo({ top: target, behavior: 'smooth' }) : target.scrollIntoView({ behavior: 'smooth' }));
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); const el = id === '#top' ? 0 : $(id);
     if (el === null) return; e.preventDefault(); goTo(el); setMenu(false);
@@ -548,6 +549,74 @@
   };
   addEventListener('scroll', onScroll, { passive: true });
   toTop.onclick = () => goTo(0);
+
+  /* ── 첫 화면 걸림: 첫 화면 구간에서 스크롤이 멈추면, 가던 방향의 다음 지점까지 부드럽게 이어서 이동 ──
+     PC(첫 화면 연출이 있을 때): 처음 → 사진이 꽉 차고 문구가 다 보인 지점 → 서비스 시작
+     태블릿·모바일: 처음 → 서비스 시작. 그 아래 섹션은 지금처럼 자유 스크롤 */
+  if (lenis) {
+    const snapEase = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;  // 천천히 출발 → 가속 → 부드럽게 멈춤 (넘어가는 게 눈에 보이게)
+    let dir = 1, idle = null, touching = false, snapping = false;
+    const points = () => {
+      const svc = $('#services').getBoundingClientRect().top + lenis.scroll;  // 서비스 섹션이 화면 맨 위에 오는 지점
+      if (introST) { const a = introST.start, b = introST.end; return [a, a + (b - a) * .88, svc]; }
+      return [0, svc];
+    };
+    const settle = () => {
+      if (touching || snapping || autoScroll) return;
+      const y = lenis.scroll, pts = points(), last = pts[pts.length - 1];
+      if (y <= pts[0] + 2 || y >= last - 2 || pts.some(p => Math.abs(p - y) < 3)) return;
+      const t = dir > 0 ? pts.find(p => p > y) : [...pts].reverse().find(p => p < y);
+      if (t === undefined) return;
+      snapping = true;
+      lenis.scrollTo(t, { duration: 1.1, easing: snapEase, lock: true, onComplete: () => { snapping = false; } });
+    };
+    lenis.on('scroll', e => { if (e.direction) dir = e.direction; clearTimeout(idle); idle = setTimeout(settle, 160); });
+    addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    addEventListener('touchend', () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 160); }, { passive: true });
+
+    /* 휠(마우스·트랙패드): 첫 화면 구간에서는 한 번 굴리면 바로 다음 지점으로 넘어감 (확실히 '걸리는' 느낌)
+       넘어가는 동안과 직후 관성 스크롤은 무시하고, 손을 잠깐 뗐다가 다시 굴려야 다음으로 넘어감 */
+    let lastWheel = 0, needQuiet = false;
+    addEventListener('wheel', e => {
+      const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+      if (autoScroll || e.ctrlKey) return;
+      const d = Math.sign(e.deltaY); if (!d) return;
+      const y = lenis.scroll, pts = points(), last = pts[pts.length - 1];
+      const inZone = d > 0 ? y < last - 2 : (y > pts[0] + 2 && y <= last + 2);
+      if (!inZone) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (snapping) return;
+      if (needQuiet) { if (gap < 220) return; needQuiet = false; }
+      const t = d > 0 ? pts.find(p => p > y + 2) : [...pts].reverse().find(p => p < y - 2);
+      if (t === undefined) return;
+      snapping = true;
+      lenis.scrollTo(t, { duration: 1.2, easing: snapEase, lock: true, force: true, onComplete: () => { snapping = false; needQuiet = true; } });
+    }, { passive: false, capture: true });
+
+    /* 터치(모바일·태블릿): 첫 화면 구간에서는 손가락으로 한 번 밀면 바로 다음 지점으로 (관성으로 지나가지 않게 기본 스크롤을 막음) */
+    let tY = 0, tX = 0, tFrom = 0, tDown = false, tUp = false, tGrab = false, tDy = 0;
+    addEventListener('touchstart', e => {
+      const p = e.touches[0]; tY = p.clientY; tX = p.clientX; tDy = 0; tGrab = false;
+      if (autoScroll) { tDown = tUp = false; return; }
+      const y = lenis.scroll, pts = points(), last = pts[pts.length - 1];
+      tFrom = y; tDown = y < last - 2; tUp = y > pts[0] + 2 && y <= last + 2;
+    }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (!tDown && !tUp) return;
+      const p = e.touches[0], dy = tY - p.clientY, dx = tX - p.clientX;
+      if (!tGrab && Math.abs(dy) < 6) return;
+      if (!tGrab) { if (Math.abs(dx) > Math.abs(dy) || (dy > 0 ? !tDown : !tUp)) { tDown = tUp = false; return; } tGrab = true; }
+      tDy = dy; e.preventDefault();
+    }, { passive: false });
+    addEventListener('touchend', () => {
+      if (!tGrab) return; tGrab = false;
+      if (Math.abs(tDy) < 24 || snapping) return;
+      const pts = points(), t = tDy > 0 ? pts.find(p => p > tFrom + 2) : [...pts].reverse().find(p => p < tFrom - 2);
+      if (t === undefined) return;
+      snapping = true;
+      lenis.scrollTo(t, { duration: 1, easing: snapEase, lock: true, force: true, onComplete: () => { snapping = false; } });
+    }, { passive: true });
+  }
 
   /* ── 히어로 사진 교차 (6초마다) ── */
   const imgs = $$('#heroBg img'), bars = $$('#heroBar li');
