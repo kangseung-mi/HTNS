@@ -254,13 +254,28 @@
   .ft__cols ul { display: grid; gap: 8px; margin-top: 16px; list-style: none; }
   .ft__cols a { font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; color: #fff; }
   .ft__cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ft__tog { padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-align: left; cursor: default; pointer-events: none; }  /* PC: 그냥 제목 */
+  @media (max-width: 1024px) {
+    /* 태블릿·모바일: 푸터 메뉴를 아코디언으로. 제목을 누르면 하위 메뉴가 펼쳐짐 (항목 사이에만 선) */
+    .ft__cols { display: block; }
+    .ft__cols h4 { margin: 0; }
+    .ft__cols > div + div { border-top: 1px solid rgb(255 255 255 / .14); }
+    .ft__tog { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 18px 0; font-size: 16px; color: #fff; cursor: pointer; pointer-events: auto; }
+    .ft__tog::after { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; transition: rotate .4s var(--ease);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .ft__tog[aria-expanded="true"]::after { rotate: 180deg; }
+    .ft__cols ul { display: none; margin: 0; padding: 0 0 20px; gap: 12px; }
+    .ft__cols ul.is-open { display: grid; }
+    .ft__cols a { font-size: 15px; color: rgb(255 255 255 / .75); }
+  }
   .ft__info { margin-top: 56px; font-size: 14px; line-height: 1.5; letter-spacing: -0.02em; color: rgb(255 255 255 / .6); }
   .ft__info a { color: inherit; }
   .ft__info i { font-style: normal; white-space: pre; }
   .ft__links { display: flex; gap: 32px; margin-top: 24px; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .6); }
   .ft__logo { position: absolute; left: max(var(--gut), calc(50% - 800px)); bottom: 78px; width: min(100% - 2 * var(--gut), 882px); }  /* Figma: 왼쪽 160, 아래 78, 882×92 */
-  @media (max-width: 1200px) { .ft .wrap { flex-direction: column; } .ft__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
-  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 220px); } .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 180px; } .totop { bottom: 104px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
+  @media (max-width: 1200px) { .ft .wrap { flex-direction: column; } }
+  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 220px); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 180px; } .totop { top: 16px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
 
   /* 떠 있는 TOP 버튼 */
   /* 플로팅 바 (Figma 109:378): 화면 아래 가운데에 항상 따라다님. 흰 알약 + 로고 + 파란 "빠른 문의" 버튼 */
@@ -269,10 +284,9 @@
   .fbar__btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; transition: background .3s var(--ease); }
   .fbar__btn:hover { background: #0a63c9; }
   @media (max-width: 600px) { .fbar { bottom: 16px; gap: 16px; padding: 4px 4px 4px 12px; } .fbar__logo { width: 134px; height: 14px; } .fbar__btn { height: 40px; padding: 0 16px; font-size: 16px; } }
-  /* TOP: 화면을 따라다니지 않고 푸터 안, 큰 로고와 같은 줄 오른쪽 끝에 */
-  .totop { position: absolute; z-index: 1; right: max(var(--gut), calc(50% - 800px)); bottom: 98px; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgb(10 20 36 / .2); transition: background .3s var(--ease); }
-  .totop:hover { background: #0a63c9; }
-  @media (max-width: 1100px) and (min-width: 601px) { .ft__logo { width: calc(100% - 2 * var(--gut) - 80px); } }  /* 태블릿: 로고가 TOP 버튼과 안 겹치게 */
+  /* TOP: 화면을 따라다니지 않고 푸터 맨 위 오른쪽 끝에 (내용 위 빈 여백 자리) */
+  .totop { position: absolute; z-index: 1; right: max(var(--gut), calc(50% - 800px)); top: 36px; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 700; transition: background .3s var(--ease); }  /* 배경 = 헤더 '견적·상담' 버튼(어두운 배경 위)과 같은 흰색 20% */
+  .totop:hover { background: rgb(255 255 255 / .3); }
 
   /* 스크롤 등장 */
   .js .rv { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -460,11 +474,11 @@
     <p class="ft__slogan">세계의 물류를 잇는<br>하나로TNS</p>
     <div class="ft__main">
       <nav class="ft__cols" aria-label="사이트맵">
-        <div><h4>물류 서비스</h4><ul><li><a aria-disabled="true">전체 서비스 안내</a></li><li><a aria-disabled="true">항공운송</a></li><li><a aria-disabled="true">해상운송</a></li><li><a aria-disabled="true">내륙운송</a></li><li><a aria-disabled="true">철도운송</a></li><li><a aria-disabled="true">창고보관</a></li><li><a aria-disabled="true">이커머스</a></li><li><a aria-disabled="true">IT시스템</a></li></ul></div>
-        <div><h4>글로벌 네트워크</h4><ul><li><a aria-disabled="true">국내</a></li><li><a aria-disabled="true">해외</a></li></ul></div>
-        <div><h4>HTNS 소개</h4><ul><li><a aria-disabled="true">회사 개요</a></li><li><a aria-disabled="true">연혁</a></li><li><a aria-disabled="true">수상 인증</a></li><li><a aria-disabled="true">CI</a></li></ul></div>
-        <div><h4>소식 자료</h4><ul><li><a aria-disabled="true">뉴스 보도자료</a></li><li><a aria-disabled="true">홍보영상</a></li></ul></div>
-        <div><h4>인재 채용</h4><ul><li><a aria-disabled="true">인재상</a></li><li><a aria-disabled="true">복지</a></li><li><a aria-disabled="true">채용 절차</a></li><li><a aria-disabled="true">채용 공고</a></li></ul></div>
+        <div><h4><button type="button" class="ft__tog" aria-expanded="false">물류 서비스</button></h4><ul><li><a aria-disabled="true">전체 서비스 안내</a></li><li><a aria-disabled="true">항공운송</a></li><li><a aria-disabled="true">해상운송</a></li><li><a aria-disabled="true">내륙운송</a></li><li><a aria-disabled="true">철도운송</a></li><li><a aria-disabled="true">창고보관</a></li><li><a aria-disabled="true">이커머스</a></li><li><a aria-disabled="true">IT시스템</a></li></ul></div>
+        <div><h4><button type="button" class="ft__tog" aria-expanded="false">글로벌 네트워크</button></h4><ul><li><a aria-disabled="true">국내</a></li><li><a aria-disabled="true">해외</a></li></ul></div>
+        <div><h4><button type="button" class="ft__tog" aria-expanded="false">HTNS 소개</button></h4><ul><li><a aria-disabled="true">회사 개요</a></li><li><a aria-disabled="true">연혁</a></li><li><a aria-disabled="true">수상 인증</a></li><li><a aria-disabled="true">CI</a></li></ul></div>
+        <div><h4><button type="button" class="ft__tog" aria-expanded="false">소식 자료</button></h4><ul><li><a aria-disabled="true">뉴스 보도자료</a></li><li><a aria-disabled="true">홍보영상</a></li></ul></div>
+        <div><h4><button type="button" class="ft__tog" aria-expanded="false">인재 채용</button></h4><ul><li><a aria-disabled="true">인재상</a></li><li><a aria-disabled="true">복지</a></li><li><a aria-disabled="true">채용 절차</a></li><li><a aria-disabled="true">채용 공고</a></li></ul></div>
       </nav>
       <p class="ft__info"><span>대표이사 : 정의옥</span><i>  |  </i><span>사업자 등록번호 : 124-81-59766</span><br><span>경기도 수원시 광교로 105 (이의동) 415호</span><i>  |  </i><span>TEL : <a href="tel:031-888-5500">031-888-5500</a></span><i>  |  </i><span>FAX : 031-888-5501</span></p>
       <div class="ft__links"><a aria-disabled="true">개인정보취급방침</a><a aria-disabled="true">인재 채용</a></div>
@@ -1039,6 +1053,15 @@
   })();
 
   /* ── 소식: 화살표로 카드 한 장씩 넘기기. 끝에 닿으면 버튼 흐리게 ── */
+  /* 푸터 메뉴 아코디언 (태블릿·모바일). 한 번에 하나만 펼침 */
+  (() => {
+    const togs = $$('.ft__tog');
+    togs.forEach(b => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      togs.forEach(o => { o.setAttribute('aria-expanded', 'false'); o.parentElement.nextElementSibling.classList.remove('is-open'); });
+      if (open) { b.setAttribute('aria-expanded', 'true'); b.parentElement.nextElementSibling.classList.add('is-open'); }
+    }));
+  })();
   (() => {
     const tr = $('#newsTrack'), prev = $('#newsPrev'), next = $('#newsNext'); if (!tr) return;
     const step = () => { const li = tr.querySelector('li'); return li ? li.offsetWidth + 40 : 400; };
