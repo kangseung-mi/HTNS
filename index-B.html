@@ -123,6 +123,7 @@
   .svc .label { color: #8fb2f2; }  /* Figma: hw/sky */
   .svc__btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; margin-top: 40px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; transition: background .3s var(--ease); }
   .svc__btn:hover { background: #0a63c9; }
+  @media (max-width: 600px) { .svc .svc__btn { gap: 6px; height: 44px; padding: 0 16px; font-size: 16px; } }  /* 모바일: 전체 서비스 보기 버튼 */
   .svc__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 56px; padding-bottom: 200px; }
   .svc__item:nth-child(even) { translate: 0 200px; }
   .svc__img { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--ink-2); }
@@ -251,7 +252,7 @@
   .ft__links { display: flex; gap: 32px; margin-top: 24px; font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .6); }
   .ft__logo { position: absolute; left: max(var(--gut), calc(50% - 800px)); bottom: 78px; width: min(100% - 2 * var(--gut), 882px); }  /* Figma: 왼쪽 160, 아래 78, 882×92 */
   @media (max-width: 1200px) { .ft .wrap { flex-direction: column; } .ft__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; } }
-  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 220px); } .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 180px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
+  @media (max-width: 600px) { .ft { min-height: 0; padding: 80px 0 calc(11vw + 220px); } .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft__info span { display: block; } .ft__info i, .ft__info br { display: none; } .ft__logo { bottom: 180px; } .totop { bottom: 104px; } }  /* TOP 버튼·플로팅 바 위로 */  /* 모바일: 큰 로고가 아래 플로팅 바에 가리지 않게 위로 */
 
   /* 떠 있는 TOP 버튼 */
   /* 플로팅 바 (Figma 109:378): 화면 아래 가운데에 항상 따라다님. 흰 알약 + 로고 + 파란 "빠른 문의" 버튼 */
@@ -259,9 +260,11 @@
   .fbar__logo { display: block; width: 172px; height: 18px; }
   .fbar__btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; transition: background .3s var(--ease); }
   .fbar__btn:hover { background: #0a63c9; }
-  @media (max-width: 600px) { .fbar { bottom: 16px; gap: 16px; padding-left: 16px; } .fbar__logo { width: 134px; height: 14px; } .fbar__btn { height: 40px; padding: 0 16px; font-size: 16px; } body .totop { bottom: 80px; } }
-  .totop { position: fixed; z-index: 40; right: 28px; bottom: 28px; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgb(10 20 36 / .2); opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .3s, transform .3s var(--ease); }
-  .totop.is-on { opacity: 1; pointer-events: auto; transform: none; }
+  @media (max-width: 600px) { .fbar { bottom: 16px; gap: 16px; padding-left: 16px; } .fbar__logo { width: 134px; height: 14px; } .fbar__btn { height: 40px; padding: 0 16px; font-size: 16px; } }
+  /* TOP: 화면을 따라다니지 않고 푸터 안, 큰 로고와 같은 줄 오른쪽 끝에 */
+  .totop { position: absolute; z-index: 1; right: max(var(--gut), calc(50% - 800px)); bottom: 98px; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgb(10 20 36 / .2); transition: background .3s var(--ease); }
+  .totop:hover { background: #0a63c9; }
+  @media (max-width: 1100px) and (min-width: 601px) { .ft__logo { width: calc(100% - 2 * var(--gut) - 80px); } }  /* 태블릿: 로고가 TOP 버튼과 안 겹치게 */
 
   /* 스크롤 등장 */
   .js .rv { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -292,6 +295,20 @@
   .morph { position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
   .rpin { transition: color .3s var(--ease), opacity .3s var(--ease); }
   @media (max-width: 760px) { .glance__list { grid-template-columns: 1fr; } .feat p br { display: none; } }
+  @media (max-width: 760px) {
+    /* 모바일(한 줄씩 쌓일 때): 선택된 영역만 설명글, 나머지는 제목만. 설명글 14px */
+    /* 아코디언 모양: 줄 구분선 + 오른쪽 화살표로 '누를 수 있는 항목'임을 보여줌 */
+    .glance__list { gap: 0; text-align: left; }
+    .feat { padding: 18px 4px; }
+    .feat + .feat { border-top: 1px solid #e5e8ec; }  /* 항목 사이에만 선 (맨 위·아래 선 없음) */
+    .feat b { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 20px; }
+    .feat b::after { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; transition: rotate .4s var(--ease);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .feat.is-on b::after { rotate: 180deg; }
+    .feat p { display: none; margin-top: 10px; font-size: 14px; }
+    .feat.is-on p { display: block; }
+  }
 
 
   /* 글로벌 네트워크: 회색 지도 박스 → 꽉 찬 현장 사진 + 항로 점선 */
@@ -446,11 +463,11 @@
     </div>
   </div>
   <img class="ft__logo" src="img/footer-logo-big.png" alt="" aria-hidden="true">
+  <button class="totop" id="toTop" aria-label="맨 위로">TOP</button>
 </footer>
 
 <!-- 플로팅 바: 스크롤해도 화면 아래에 계속 보임 -->
 <div class="fbar"><img class="fbar__logo" src="img/logo-float.svg" alt="하나로TNS"><a class="fbar__btn" href="#contact">빠른 문의</a></div>
-<button class="totop" id="toTop" aria-label="맨 위로">TOP</button>
 
 <!-- 인터랙션 도구 (포스코플로우와 같은 종류): GSAP + ScrollTrigger, Lenis, Swiper -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -496,7 +513,6 @@
     if (y < 84) hd.classList.remove('is-hidden');
     else if (y > lastY + 2) hd.classList.add('is-hidden');
     else if (y < lastY - 2) hd.classList.remove('is-hidden');
-    toTop.classList.toggle('is-on', y > innerHeight * 1.5);
     lastY = y;
   };
   addEventListener('scroll', onScroll, { passive: true });
