@@ -123,7 +123,7 @@
   .svc .label { color: #8fb2f2; }  /* Figma: hw/sky */
   .svc__btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; margin-top: 40px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; transition: background .3s var(--ease); }
   .svc__btn:hover { background: #0a63c9; }
-  @media (max-width: 600px) { .svc .svc__btn { gap: 6px; height: 44px; padding: 0 16px; font-size: 16px; } }  /* 모바일: 전체 서비스 보기 버튼 */
+  @media (max-width: 600px) { .svc__btn { gap: 6px; height: 44px; padding: 0 16px; font-size: 16px; } }  /* 모바일: 파란 알약 버튼 공통 (전체 서비스 보기·거점 찾기·전체 소식 보기) */
   .svc__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; row-gap: 56px; padding-bottom: 200px; }
   .svc__item:nth-child(even) { translate: 0 200px; }
   .svc__img { aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--ink-2); }
@@ -210,8 +210,16 @@
     .rpin__name { padding: 5px 8px; font-size: 11px; } .rpin__stem { height: calc(var(--stem, 44px) * .5); }
   }
   @media (max-width: 600px) {
-    /* 작은 화면: 이름표끼리 겹치므로 선택된 지역만 이름표, 나머지는 작은 점 (지역 선택은 위 탭으로) */
-    .rpin:not([aria-pressed="true"]) .rpin__name { width: 7px; height: 7px; padding: 0; overflow: hidden; color: transparent; border-color: #9aa3b0; background: #fff; }
+    /* 모바일: 지도를 화면의 2.6배로 크게 그리고, 선택한 지역이 가운데 오도록 지도가 옆으로 미끄러짐 */
+    .net__stage { width: 260vw; transition: translate .9s var(--ease); touch-action: pan-y; }  /* 가로 밀기는 지도가, 세로는 페이지 스크롤 */
+    /* 탭: 여러 줄로 감지 않고 한 줄 가로 스크롤 (선택한 탭은 자동으로 가운데) */
+    .net__grid { position: relative; }
+    .net__list { justify-self: stretch; flex-wrap: nowrap; justify-content: flex-start; margin: 32px calc(-1 * var(--gut)) 92px; padding: 0 var(--gut); overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+    .net__list::-webkit-scrollbar { display: none; }
+    .nrow__btn { flex: none; }
+    /* 숫자는 스크롤 줄 밖, 탭 바로 아래에 (자리는 위 margin-bottom으로 확보) */
+    .nrow__body { position: absolute; left: 0; right: 0; margin-top: 36px; }
+    .nrow dl { padding-top: 20px; }
   }
 
   /* 04 소식 */
@@ -260,7 +268,7 @@
   .fbar__logo { display: block; width: 172px; height: 18px; }
   .fbar__btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; transition: background .3s var(--ease); }
   .fbar__btn:hover { background: #0a63c9; }
-  @media (max-width: 600px) { .fbar { bottom: 16px; gap: 16px; padding-left: 16px; } .fbar__logo { width: 134px; height: 14px; } .fbar__btn { height: 40px; padding: 0 16px; font-size: 16px; } }
+  @media (max-width: 600px) { .fbar { bottom: 16px; gap: 16px; padding: 4px 4px 4px 12px; } .fbar__logo { width: 134px; height: 14px; } .fbar__btn { height: 40px; padding: 0 16px; font-size: 16px; } }
   /* TOP: 화면을 따라다니지 않고 푸터 안, 큰 로고와 같은 줄 오른쪽 끝에 */
   .totop { position: absolute; z-index: 1; right: max(var(--gut), calc(50% - 800px)); bottom: 98px; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 24px rgb(10 20 36 / .2); transition: background .3s var(--ease); }
   .totop:hover { background: #0a63c9; }
@@ -701,13 +709,37 @@
       act = i; grow = glow = reduce ? 1 : 0;
       pins.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
       rows.forEach((li, k) => { li.classList.toggle('is-on', k === i); li.firstChild.setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
-      if (!run) draw();
+      pan(); if (!run) draw();
+      /* 모바일 가로 스크롤 탭: 선택한 탭을 가운데로 */
+      const L = $('#netList'), lb = L.getBoundingClientRect(), bb = rows[i].firstChild.getBoundingClientRect();
+      if (L.scrollWidth > L.clientWidth) L.scrollTo({ left: L.scrollLeft + bb.left - lb.left - (lb.width - bb.width) / 2 });
     };
+    /* 모바일: 선택 지역 거점이 화면 가운데 오도록 지도 이동 (지도 끝은 화면 밖으로 안 넘어가게) */
+    let offX = 0;
+    const clampX = v => Math.max(document.documentElement.clientWidth - W, Math.min(0, v));
+    const pan = () => {
+      if (innerWidth > 600) { stage.style.translate = ''; offX = 0; return; }
+      const vw = document.documentElement.clientWidth, [x] = xy(...REGIONS[act].hub);
+      offX = Math.round(clampX(vw / 2 - x)); stage.style.translate = offX + 'px 0';
+    };
+    /* 모바일: 지도를 손가락으로 좌우로 밀어서 보기 (위아래 스크롤은 그대로). 밀었을 땐 핀 눌림 무시 */
+    let dragX = null, startOff = 0, moved = false;
+    stage.addEventListener('pointerdown', e => { if (innerWidth > 600 || e.pointerType === 'mouse') return; dragX = e.clientX; startOff = offX; moved = false; });
+    stage.addEventListener('pointermove', e => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX; if (!moved && Math.abs(dx) < 6) return;
+      if (!moved) { moved = true; stage.style.transition = 'none'; }
+      offX = Math.round(clampX(startOff + dx)); stage.style.translate = offX + 'px 0';
+    });
+    const endDrag = () => { if (dragX === null) return; dragX = null; stage.style.transition = ''; };
+    stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 
     const size = () => {
       const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
       const ratio = 360 / (LAT_T - LAT_B); mw = Math.min(W, H * ratio); mh = mw / ratio; ox = (W - mw) / 2; oy = (H - mh) / 2;
       REGIONS.forEach((r, i) => { const [x, y] = xy(...r.hub); pins[i].style.left = x + 'px'; pins[i].style.top = y + 'px'; });
+      pan();
     };
     /* 지도 점: 지구본처럼 작은 네모 점 */
     let reg = null;
