@@ -611,7 +611,8 @@
     let tY = 0, tX = 0, tFrom = 0, tDown = false, tUp = false, tGrab = false, tDy = 0, tG = null;
     addEventListener('touchstart', e => {
       const p = e.touches[0]; tY = p.clientY; tX = p.clientX; tDy = 0; tGrab = false; tG = null;
-      if (autoScroll) { tDown = tUp = false; return; }
+      /* 지도·탭·소식처럼 옆으로 미는 영역에서 시작한 터치는 걸림이 끼어들지 않게 (지도 밀다가 위로 끌려가던 문제) */
+      if (autoScroll || e.target.closest('#netStage, #netList, #newsTrack')) { tDown = tUp = false; return; }
       const y = lenis.scroll, pts = points(), last = pts[pts.length - 1];
       tFrom = y; tDown = y < last - 2; tUp = y > pts[0] + 2 && y <= last + 2;
       if (!tDown && !tUp) {
