@@ -28,6 +28,10 @@
     --ease: cubic-bezier(.2, .7, .2, 1);
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   }
+  /* 좌우 여백: 1200 이하 48px, 태블릿(1024 이하) 40px, 모바일(600 이하) 20px */
+  @media (max-width: 1200px) { :root { --gut: 48px; } }
+  @media (max-width: 1024px) { :root { --gut: 40px; } }
+  @media (max-width: 600px) { :root { --gut: 20px; } }
   *, *::before, *::after { box-sizing: border-box; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -164,6 +168,7 @@
   .nrow dl { display: flex; gap: 8px; padding: 0 20px 24px; }
   .nrow dl > div { flex: 1; display: flex; flex-direction: column; gap: 10px; line-height: 1; }
   .nrow dt { font-size: 12px; letter-spacing: -0.02em; color: var(--text-3); }
+  .nrow__more { display: flex; width: max-content; margin: 40px auto 0; }  /* 지역 숫자 아래 파란 버튼 → 글로벌 네트워크 서브페이지의 그 지역 */
   .nrow dd { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
   .net .svc__btn { justify-self: center; }
   /* 지도를 화면 가로 끝까지 크게: 위 = 제목·버튼·지역 탭·숫자, 아래 = 꽉 찬 지도 */
@@ -214,12 +219,12 @@
     .net__stage { width: 260vw; transition: translate .9s var(--ease); touch-action: pan-y; }  /* 가로 밀기는 지도가, 세로는 페이지 스크롤 */
     /* 탭: 여러 줄로 감지 않고 한 줄 가로 스크롤 (선택한 탭은 자동으로 가운데) */
     .net__grid { position: relative; }
-    .net__list { justify-self: stretch; flex-wrap: nowrap; justify-content: flex-start; margin: 32px calc(-1 * var(--gut)) 92px; padding: 0 var(--gut); overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+    .net__list { justify-self: stretch; flex-wrap: nowrap; justify-content: flex-start; margin: 32px calc(-1 * var(--gut)) 156px; padding: 0 var(--gut); overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
     .net__list::-webkit-scrollbar { display: none; }
     .nrow__btn { flex: none; }
     /* 숫자는 스크롤 줄 밖, 탭 바로 아래에 (자리는 위 margin-bottom으로 확보) */
     .nrow__body { position: absolute; left: 0; right: 0; margin-top: 36px; }
-    .nrow dl { padding-top: 20px; }
+    .nrow dl { padding-top: 20px; } .nrow__more { margin-top: 24px; }
   }
 
   /* 04 소식 */
@@ -278,7 +283,7 @@
   @media (max-width: 1200px) { .ft .wrap { flex-direction: column; }  }
   /* 태블릿·모바일: 배 사진은 푸터 아래쪽에만 (위는 남색, 사진 윗부분은 남색으로 자연스럽게 이어짐) → 글자 뒤가 깔끔 */
   @media (max-width: 1200px) {
-    .ft { --shipH: 520px; background:
+    .ft { --shipH: max(520px, 52.35vw);  /* 사진이 화면 폭보다 좁아지지 않게 (1920:1005 비율) */ background:
       linear-gradient(180deg, var(--ink-deep) 0, rgb(7 16 29 / 0) 45%) left bottom / 100% var(--shipH) no-repeat,
       url(img/footer-ship.jpg) 100% bottom / auto var(--shipH) no-repeat,
       var(--ink-deep); }
@@ -448,7 +453,6 @@
       <div class="net__side">
         <span class="label rv">GLOBAL NETWORK</span>
         <h2 class="title split">글로벌 네트워크</h2>
-        <a class="svc__btn rv" aria-disabled="true">거점 찾기 <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <ul class="net__list rv" id="netList"></ul>
       </div>
       <!-- 오른쪽: 점 세계지도 + 지역 핀(JS가 만듦). 목록과 핀은 서로 연결됨 -->
@@ -792,20 +796,20 @@
 
   /* ── 글로벌 네트워크: 점 세계지도 + 지역 핀 (한눈에 보는 HTNS 지구본과 같은 그래픽) ──
      태평양 중심(경도 150°) 지도. 핀이나 왼쪽 목록을 누르면 그 지역 주변 점이 파랗게 켜지고, 목록 줄이 펼쳐짐
-     지역별 거점 수는 기존 HTNS 사이트 기준. 세부 수(CORPORATE·OFFICE·W/H)는 India만 확인됨, 나머지는 "—" */
+     지역별 거점 수는 기존 HTNS 사이트 기준. 세부 수(CORPORATE·OFFICE·W/H)는 12/07 받은 값 */
   (() => {
     const stage = $('#netStage'), cv = $('#netCanvas'); if (!stage || !cv) return;
     const ctx = cv.getContext('2d'), TAU = Math.PI * 2;
     const LON0 = 150, LAT_T = 78, LAT_B = -56;           // 지도 중심 경도, 위·아래 자르는 위도
     /* hub: 위도·경도 (지도 위 표시용 대략 위치) / stem: 핀 세로선 길이 / down: 핀을 아래로 */
     const REGIONS = [
-      { name: 'Korea HQ', count: 3, hub: [37, 127], stem: 96, stats: ['—', '—', '—'] },
-      { name: 'China', count: 9, hub: [31, 112], stem: 44, stats: ['—', '—', '—'] },
-      { name: 'Asia', count: 6, hub: [35, 139], stem: 44, stats: ['—', '—', '—'] },
-      { name: 'Vietnam', count: 3, hub: [14, 107], stem: 40, down: true, stats: ['—', '—', '—'] },
+      { name: 'Korea HQ', count: 3, hub: [37, 127], stem: 96, stats: ['3', '5', '11'] },
+      { name: 'China', count: 9, hub: [31, 112], stem: 44, stats: ['9', '11', '4'] },
+      { name: 'Asia', count: 6, hub: [35, 139], stem: 44, stats: ['6', '6', '2'] },
+      { name: 'Vietnam', count: 3, hub: [14, 107], stem: 40, down: true, stats: ['3', '8', '3'] },
       { name: 'India', count: 3, hub: [21, 79], stem: 44, stats: ['3', '3', '2'] },
-      { name: 'Europe', count: 9, hub: [50, 8], stem: 44, stats: ['—', '—', '—'] },
-      { name: 'America', count: 6, hub: [40, -95], stem: 44, stats: ['—', '—', '—'] }
+      { name: 'Europe', count: 9, hub: [50, 8], stem: 44, stats: ['9', '16', '7'] },
+      { name: 'America', count: 6, hub: [40, -95], stem: 44, stats: ['6', '7', '4'] }
     ];
     let W = 0, H = 0, mw = 0, mh = 0, ox = 0, oy = 0, dots = [], t = 0, run = false, last = 0, act = 0, grow = 1, glow = 1, px0 = null;
     const xy = (lat, lon) => { const u = (((lon - LON0 + 180) % 360) + 360) % 360 / 360; return [ox + u * mw, oy + (LAT_T - lat) / (LAT_T - LAT_B) * mh]; };
@@ -825,7 +829,7 @@
       const li = document.createElement('li');
       li.className = 'nrow';
       li.innerHTML = `<button class="nrow__btn" type="button" aria-expanded="false"><span class="nrow__name">${r.name} (${r.count})</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="nrow__body"><div><dl><div><dt>CORPORATE</dt><dd>${r.stats[0]}</dd></div><div><dt>OFFICE</dt><dd>${r.stats[1]}</dd></div><div><dt>W/H</dt><dd>${r.stats[2]}</dd></div></dl></div></div>`;
+        <div class="nrow__body"><div><dl><div><dt>CORPORATE</dt><dd>${r.stats[0]}</dd></div><div><dt>OFFICE</dt><dd>${r.stats[1]}</dd></div><div><dt>W/H</dt><dd>${r.stats[2]}</dd></div></dl><a class="svc__btn nrow__more" href="network-B-2.html#${r.name.toLowerCase().replace(/\s+/g, '-')}">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>`;
       li.firstChild.addEventListener('click', () => choose(i));
       $('#netList').appendChild(li); return li;
     });
