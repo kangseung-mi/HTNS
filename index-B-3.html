@@ -799,28 +799,16 @@
       clink.href = 'network-B.html#' + r.name.toLowerCase().replace(/\s+/g, '-');
       if (!reduce) rise();
     };
-    /* PC 카드 위치: 핀 이름표 오른쪽이 기본. 지도 밖으로 나가면 왼쪽으로, 위아래는 지도 안에서
-       선택 지역의 파란 점과 다른 핀 이름표를 가장 덜 가리는 높이로 */
+    /* PC 카드 위치 (Figma): 핀 이름표 오른쪽 8px 옆, 이름표 윗선에 맞춤.
+       오른쪽이 지도 밖으로 나가면 왼쪽으로 뒤집고, 아래로 넘치면 지도 안으로 올림 */
     const place = () => {
       if (innerWidth <= 600) { card.style.left = card.style.top = ''; return; }
-      const M = 8, GAPX = 12, sr = stage.getBoundingClientRect(), n = pins[act].firstChild.getBoundingClientRect();
-      const cw = card.offsetWidth, ch = card.offsetHeight, vw = Math.min(W, document.documentElement.clientWidth);
-      const nl = n.left - sr.left, nr = n.right - sr.left, ny = n.top - sr.top + n.height / 2;
-      const blue = dots.filter(d => d[2] === act + 1);
-      const names = pins.filter((_, i) => i !== act).map(b => b.firstChild.getBoundingClientRect());
-      let best = null;
-      for (const left of [false, true]) {
-        const want = left ? nl - GAPX - cw : nr + GAPX, x = Math.max(M, Math.min(vw - cw - M, want));
-        const out = Math.abs(x - want) >= GAPX ? 10 : 0;  // 지도 밖으로 나가 이름표까지 덮게 되는 쪽은 제외 (왼쪽은 오른쪽이 안 될 때만)
-        for (let k = 0; k <= 8; k++) {
-          const y = Math.max(M, Math.min(H - ch - M, ny - 24 - (ch - 48) * k / 8));  // 카드가 늘 이름표 높이에 걸치게
-          const hid = blue.length ? blue.filter(d => d[0] > x && d[0] < x + cw && d[1] > y && d[1] < y + ch).length / blue.length : 0;
-          const pinHid = names.filter(q => q.left - sr.left < x + cw && q.right - sr.left > x && q.top - sr.top < y + ch && q.bottom - sr.top > y).length;
-          const score = out + hid + pinHid * .08 + (left ? 5 : 0) + Math.abs(y + ch / 2 - ny) / ch * .05;
-          if (!best || score < best.score) best = { x, y, score };
-        }
-      }
-      card.style.left = Math.round(stage.offsetLeft + best.x) + 'px'; card.style.top = Math.round(stage.offsetTop + best.y) + 'px';
+      const M = 8, GAPX = 8, sr = stage.getBoundingClientRect(), n = pins[act].firstChild.getBoundingClientRect();
+      const cw = card.offsetWidth, max = Math.min(W, document.documentElement.clientWidth) - cw - M;
+      const right = n.right - sr.left + GAPX, left = n.left - sr.left - GAPX - cw;
+      const x = right <= max + GAPX || left < M ? Math.min(right, max) : left;  // 오른쪽이 8px 이내로 모자라면 간격만 줄임
+      const y = Math.min(n.top - sr.top, H - card.offsetHeight - M);
+      card.style.left = Math.round(stage.offsetLeft + x) + 'px'; card.style.top = Math.round(stage.offsetTop + y) + 'px';
     };
     /* 모바일 하단 카드: 지도가 화면에 있을 때만 보임. 다른 곳을 누르면 닫히고, 탭·핀을 누르면 다시 열림 */
     let cardOpen = true, mapSeen = false;
@@ -901,7 +889,6 @@
         if (!k) REGIONS.forEach((g, i) => { if (Math.hypot(lat - g.hub[0], lon - g.hub[1]) < 2.2) k = i + 1; });
         if (px[(gy * 360 + gx) * 4 + 3] > 100 || k) dots.push([x, y, k]);
       }
-      place();  // 파란 점 위치가 정해진 뒤 카드 자리 다시 계산
     };
     /* 선택 지역 강조: 반경을 넓히고(지도 너비의 10%), 바깥 점은 옅게 해서 파란 영역이 또렷하게 보이게 */
     /* 선택 구역의 나라 모양대로 파랗게. 거점에서 가까운 점부터 퍼지듯 차례로 칠해짐 */
