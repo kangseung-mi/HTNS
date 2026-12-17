@@ -191,6 +191,10 @@
   .rpin[aria-pressed="true"] { color: var(--blue); }
   /* 지역 카드 (Figma Region Card): 이름 + 자세히 보기 / 숫자 3개. PC는 선택한 핀 옆(위치는 JS가 계산), 모바일은 화면 하단 고정 */
   .ncard { position: absolute; left: 0; top: 0; z-index: 2; width: 288px; }
+  @media (min-width: 601px) {  /* 다른 곳을 누르면: 나타날 때와 반대로 10px 내려가며 서서히 사라짐 */
+    .ncard.is-closed { visibility: hidden; transition: visibility 0s .3s; }
+    .ncard.is-closed .ncard__box { opacity: 0; translate: 0 10px; transition: opacity .3s cubic-bezier(.4, 0, .2, 1), translate .3s cubic-bezier(.4, 0, .2, 1); }
+  }
   .ncard__box { padding: 20px; border: 1px solid var(--blue); border-radius: 12px; background: rgb(255 255 255 / .94); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: 0 8px 24px rgb(19 38 63 / .12); line-height: 1; letter-spacing: -0.02em; }
   .ncard__top { display: flex; align-items: center; justify-content: space-between; }
   .ncard__name { font-size: 20px; font-weight: 700; color: #111827; }
@@ -220,7 +224,7 @@
     /* 지역 카드: 화면 하단에 고정. 열리면(is-open) 아래에서 올라오고, 다른 곳을 누르면 내려감 */
     .ncard { position: fixed; inset: auto 0 0; z-index: 46; width: auto; visibility: hidden; translate: 0 110%; transition: translate .35s var(--ease), visibility 0s .35s; }
     .ncard.is-open { visibility: visible; translate: none; transition: translate .35s var(--ease); }
-    .ncard__box { padding-bottom: calc(20px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 12px 12px 0 0; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -8px 24px rgb(19 38 63 / .12); }
+    .ncard__box { padding-bottom: calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 12px 12px 0 0; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -8px 24px rgb(19 38 63 / .12); }
   }
 
   /* 04 소식 */
@@ -810,25 +814,28 @@
       const y = Math.min(n.top - sr.top, H - card.offsetHeight - M);
       card.style.left = Math.round(stage.offsetLeft + x) + 'px'; card.style.top = Math.round(stage.offsetTop + y) + 'px';
     };
-    /* 모바일 하단 카드: 지도가 화면에 있을 때만 보임. 다른 곳을 누르면 닫히고, 탭·핀을 누르면 다시 열림 */
+    /* 카드 열고 닫기: 다른 곳을 누르면 닫히고, 탭·핀을 누르면 다시 열림. 모바일 하단 카드는 지도가 화면에 있을 때만 보임 */
     let cardOpen = true, mapSeen = false;
     const sheet = () => {
       const on = innerWidth <= 600 && cardOpen && mapSeen;
+      card.classList.toggle('is-closed', !cardOpen);  // PC·태블릿용
       card.classList.toggle('is-open', on); document.documentElement.classList.toggle('has-card', on);
     };
     new IntersectionObserver(([e]) => { mapSeen = e.isIntersecting; sheet(); }, { rootMargin: '-35% 0px -35% 0px' }).observe(stage);
     let tapX = 0, tapY = 0;
     addEventListener('pointerdown', e => { tapX = e.clientX; tapY = e.clientY; });
     addEventListener('pointerup', e => {
-      if (innerWidth > 600 || Math.hypot(e.clientX - tapX, e.clientY - tapY) > 8) return;  // 밀기·스크롤은 누른 것으로 안 침
+      if (e.button || Math.hypot(e.clientX - tapX, e.clientY - tapY) > 8) return;  // 밀기·스크롤은 누른 것으로 안 침
       if (e.target.closest?.('#netCard, .rpin, .nrow__btn')) return;
+      if (!cardOpen) return;
+      riseId++; [cbox, cbox.firstChild].forEach(n => { n.style.opacity = n.style.translate = ''; });  // 나타나는 중이었으면 멈춤
       cardOpen = false; sheet();
     });
     const choose = i => {
       act = i; grow = glow = reduce ? 1 : 0;
       pins.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
       rows.forEach((li, k) => { li.classList.toggle('is-on', k === i); li.firstChild.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      fill(REGIONS[i]); cardOpen = true; sheet(); pan(); place(); if (!run) draw();
+      fill(REGIONS[i]); if (!cardOpen && innerWidth > 600 && !reduce) rise(); cardOpen = true; sheet(); pan(); place(); if (!run) draw();
       /* 모바일 가로 스크롤 탭: 선택한 탭을 가운데로 */
       const L = $('#netList'), lb = L.getBoundingClientRect(), bb = rows[i].firstChild.getBoundingClientRect();
       if (L.scrollWidth > L.clientWidth) L.scrollTo({ left: L.scrollLeft + bb.left - lb.left - (lb.width - bb.width) / 2 });
