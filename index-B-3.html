@@ -862,13 +862,10 @@
       if (L.scrollWidth > L.clientWidth) L.scrollTo({ left: L.scrollLeft + bb.left - lb.left - (lb.width - bb.width) / 2 });
     };
     /* 모바일: 선택 지역 거점이 화면 가운데 오도록 지도 이동.
-       지도 끝에서 멈추되, 가장자리 지역(Europe·America)도 가운데까지는 올 수 있게 */
+       지도 끝에서 멈춤 (가장자리 지역 Europe·America는 가운데가 아니어도 됨) */
     let offX = 0;
     const midX = i => document.documentElement.clientWidth / 2 - xy(...REGIONS[i].hub)[0];
-    const clampX = v => {
-      const mids = REGIONS.map((_, i) => midX(i));
-      return Math.max(Math.min(document.documentElement.clientWidth - W, ...mids), Math.min(Math.max(0, ...mids), v));
-    };
+    const clampX = v => Math.max(Math.min(0, document.documentElement.clientWidth - W), Math.min(0, v));  // 지도 끝이 화면 안으로 들어오지 않게
     const moveTo = v => {
       offX = Math.round(clampX(v)); stage.style.translate = offX + 'px 0';
     };
