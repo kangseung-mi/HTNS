@@ -187,6 +187,9 @@
   .rpin__dot { display: none; }  /* Figma: 동그라미 없음 */
   .rpin__stem { width: 1px; height: var(--stem, 44px); background: currentColor; opacity: .7; }
   .rpin[aria-pressed="true"] .rpin__stem { opacity: 1; }
+  /* 카드 아래에 들어간 핀: 카드가 열린 동안만 흐리게 */
+  .rpin__name, .rpin__stem { transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), opacity .3s var(--ease); }
+  .rpin.is-under .rpin__name, .rpin.is-under .rpin__stem { opacity: .3; }
   .rpin:hover { color: var(--text-2); }
   .rpin[aria-pressed="true"] { color: var(--blue); }
   /* 지역 카드 (Figma Region Card): 이름 + 자세히 보기 / 숫자 3개. PC는 선택한 핀 옆(위치는 JS가 계산), 모바일은 화면 하단 고정 */
@@ -752,7 +755,7 @@
     const REGIONS = [
       { name: 'Korea HQ', count: 3, hub: [37, 127], stem: 96, stats: ['3', '5', '11'] },
       { name: 'China', count: 9, hub: [31, 112], stem: 20, stats: ['9', '11', '4'] },
-      { name: 'Asia', count: 6, hub: [35, 139], stem: 56, stats: ['6', '6', '2'] },
+      { name: 'Asia', count: 6, hub: [35, 139], stem: 56, down: true, stats: ['6', '6', '2'] },
       { name: 'Vietnam', count: 3, hub: [14, 107], stem: 40, down: true, stats: ['3', '8', '3'] },
       { name: 'India', count: 3, hub: [21, 79], stem: 44, stats: ['3', '3', '2'] },
       { name: 'Europe', count: 9, hub: [50, 8], stem: 44, stats: ['9', '16', '7'] },
@@ -801,19 +804,37 @@
       if (cname.textContent === r.name) return;
       cname.textContent = r.name; cnums.forEach((d, k) => { d.textContent = r.stats[k]; });
       clink.href = 'network-B.html#' + r.name.toLowerCase().replace(/\s+/g, '-');
+      clink.setAttribute('aria-label', r.name + ' 자세히 보기');
       if (!reduce) rise();
     };
     /* PC 카드 위치 (Figma): 핀 이름표 오른쪽 8px 옆, 이름표 윗선에 맞춤.
        오른쪽이 지도 밖으로 나가면 왼쪽으로 뒤집고, 아래로 넘치면 지도 안으로 올림 */
+    /* 다른 핀 이름표와 겹치면 반대쪽이 비었을 때만 옮김. 양쪽 다 겹치면 원래 쪽에 두고 아래 핀을 흐리게 */
     const place = () => {
-      if (innerWidth <= 600) { card.style.left = card.style.top = ''; return; }
+      if (innerWidth <= 600) { card.style.left = card.style.top = ''; dimPins(); return; }
       const M = 8, GAPX = 8, sr = stage.getBoundingClientRect(), n = pins[act].firstChild.getBoundingClientRect();
-      const cw = card.offsetWidth, max = Math.min(W, document.documentElement.clientWidth) - cw - M;
+      const cw = card.offsetWidth, ch = card.offsetHeight, max = Math.min(W, document.documentElement.clientWidth) - cw - M;
       const right = n.right - sr.left + GAPX, left = n.left - sr.left - GAPX - cw;
-      const x = right <= max + GAPX || left < M ? Math.min(right, max) : left;  // 오른쪽이 8px 이내로 모자라면 간격만 줄임
-      const y = Math.min(n.top - sr.top, H - card.offsetHeight - M);
+      const y = Math.min(n.top - sr.top, H - ch - M);
+      /* 카드 자리(x)와 다른 핀 이름표가 겹치는 넓이 */
+      const names = pins.map((b, k) => k === act ? null : b.firstChild.getBoundingClientRect());
+      const hit = (x, r) => {
+        if (!r) return 0;
+        const w = Math.min(x + cw, r.right - sr.left) - Math.max(x, r.left - sr.left), h = Math.min(y + ch, r.bottom - sr.top) - Math.max(y, r.top - sr.top);
+        return w > 1 && h > 1 ? w * h : 0;  // 1px 이하로 닿는 건 겹침 아님 (소수점 오차)
+      };
+      const cover = x => names.reduce((s, r) => s + hit(x, r), 0);
+      const R = Math.min(right, max);  // 오른쪽이 8px 이내로 모자라면 간격만 줄임
+      const rOk = right <= max + GAPX, lOk = left >= M;
+      const tries = rOk || !lOk ? [R] : [left];  // 원래 놓던 쪽 먼저
+      if (rOk && lOk) tries.push(left);  // 양쪽 다 들어갈 때만 비교 (밀어 넣은 자리는 자기 이름표를 덮음)
+      let x = tries[0];
+      if (tries[1] !== undefined && cover(x) && !cover(tries[1])) x = tries[1];  // 반대쪽이 완전히 비었을 때만 옮김 (양쪽 다 겹치면 원래 쪽에 두고 흐리게)
       card.style.left = Math.round(stage.offsetLeft + x) + 'px'; card.style.top = Math.round(stage.offsetTop + y) + 'px';
+      dimPins(names.map(r => hit(x, r) > 0));
     };
+    /* 카드 아래에 들어간 핀 흐리게 (카드가 닫히면 모두 원래대로) */
+    const dimPins = (under = []) => pins.forEach((b, k) => b.classList.toggle('is-under', !!under[k] && cardOpen));
     /* 카드 열고 닫기: 다른 곳을 누르면 닫히고, 탭·핀을 누르면 다시 열림. 모바일 하단 카드는 지도가 화면에 있을 때만 보임 */
     let cardOpen = true, mapSeen = false;
     const sheet = () => {
@@ -829,7 +850,7 @@
       if (e.target.closest?.('#netCard, .rpin, .nrow__btn')) return;
       if (!cardOpen) return;
       riseId++; [cbox, cbox.firstChild].forEach(n => { n.style.opacity = n.style.translate = ''; });  // 나타나는 중이었으면 멈춤
-      cardOpen = false; sheet();
+      cardOpen = false; sheet(); dimPins();
     });
     const choose = i => {
       act = i; grow = glow = reduce ? 1 : 0;
