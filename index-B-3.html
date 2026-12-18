@@ -302,6 +302,8 @@
   .fbar__btn:hover { background: #0a63c9; }
   @media (max-width: 600px) { .fbar { bottom: 16px; gap: 16px; padding: 4px 4px 4px 12px; } .fbar__logo { width: 134px; height: 14px; } .fbar__btn { height: 40px; padding: 0 16px; font-size: 16px; }
     .fbar { transition: translate .35s var(--ease), visibility 0s; } .has-card .fbar { visibility: hidden; translate: -50% 80px; transition: translate .35s var(--ease), visibility 0s .35s; } }  /* 지역 카드가 열린 동안 숨김 */
+  /* PC·태블릿: 지역 카드와 실제로 겹칠 때만 숨김 (모바일과 같은 모양, 바 아래 여백 40px만큼 더 내림) */
+  @media (min-width: 601px) { .fbar { transition: translate .35s var(--ease), visibility 0s; } .card-over .fbar { visibility: hidden; translate: -50% 120px; transition: translate .35s var(--ease), visibility 0s .35s; } }
   /* TOP: 화면을 따라다니지 않고 푸터 맨 위 오른쪽 끝에 (내용 위 빈 여백 자리) */
   .totop { position: absolute; z-index: 1; right: max(var(--gut), calc(50% - 800px)); top: 36px; width: 52px; height: 52px; border-radius: 50%; background: rgb(255 255 255 / .2); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 700; transition: background .3s var(--ease); }  /* 배경 = 헤더 '견적·상담' 버튼(어두운 배경 위)과 같은 흰색 20% */
   .totop:hover { background: rgb(255 255 255 / .3); }
@@ -831,7 +833,7 @@
       let x = tries[0];
       if (tries[1] !== undefined && cover(x) && !cover(tries[1])) x = tries[1];  // 반대쪽이 완전히 비었을 때만 옮김 (양쪽 다 겹치면 원래 쪽에 두고 흐리게)
       card.style.left = Math.round(stage.offsetLeft + x) + 'px'; card.style.top = Math.round(stage.offsetTop + y) + 'px';
-      dimPins(names.map(r => hit(x, r) > 0));
+      dimPins(names.map(r => hit(x, r) > 0)); barCheck();
     };
     /* 카드 아래에 들어간 핀 흐리게 (카드가 닫히면 모두 원래대로) */
     const dimPins = (under = []) => pins.forEach((b, k) => b.classList.toggle('is-under', !!under[k] && cardOpen));
@@ -841,7 +843,21 @@
       const on = innerWidth <= 600 && cardOpen && mapSeen;
       card.classList.toggle('is-closed', !cardOpen);  // PC·태블릿용
       card.classList.toggle('is-open', on); document.documentElement.classList.toggle('has-card', on);
+      barCheck();
     };
+    /* PC·태블릿: 열린 카드와 빠른 문의 바가 화면에서 실제로 겹칠 때만 바를 숨김.
+       바가 내려가는 중이어도 제자리 기준으로 재도록 지금 내려간 만큼(translate)을 빼서 계산 */
+    const fbar = $('.fbar');
+    const barCheck = () => {
+      let over = false;
+      if (innerWidth > 600 && cardOpen && card.style.visibility !== 'hidden') {
+        const c = cbox.getBoundingClientRect(), b = fbar.getBoundingClientRect(), ty = parseFloat(getComputedStyle(fbar).translate.split(' ')[1]) || 0;
+        over = c.right > b.left && c.left < b.right && c.bottom > b.top - ty && c.top < b.bottom - ty;
+      }
+      document.documentElement.classList.toggle('card-over', over);
+    };
+    addEventListener('scroll', barCheck, { passive: true });
+    new MutationObserver(barCheck).observe(card, { attributes: true, attributeFilter: ['style'] });  // 지도 등장 효과가 카드를 보이게 바꾼 뒤에도 다시 확인
     new IntersectionObserver(([e]) => { mapSeen = e.isIntersecting; sheet(); }, { rootMargin: '-35% 0px -35% 0px' }).observe(stage);
     let tapX = 0, tapY = 0;
     addEventListener('pointerdown', e => { tapX = e.clientX; tapY = e.clientY; });
