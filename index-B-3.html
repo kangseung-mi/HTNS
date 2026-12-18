@@ -852,6 +852,13 @@
       riseId++; [cbox, cbox.firstChild].forEach(n => { n.style.opacity = n.style.translate = ''; });  // 나타나는 중이었으면 멈춤
       cardOpen = false; sheet(); dimPins();
     });
+    /* Esc 키로 닫기: 바깥을 누를 때와 같은 동작. 포커스는 마지막으로 누른 핀·탭에 그대로 둠 */
+    addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !cardOpen) return;
+      riseId++; [cbox, cbox.firstChild].forEach(n => { n.style.opacity = n.style.translate = ''; });  // 나타나는 중이었으면 멈춤
+      cardOpen = false; sheet(); dimPins();
+      if (card.contains(document.activeElement)) (rows[act].firstChild.offsetParent ? rows[act].firstChild : pins[act]).focus();  // 카드 안(자세히 보기)에 있던 포커스는 숨겨지므로 고른 탭·핀으로
+    });
     const choose = i => {
       act = i; grow = glow = reduce ? 1 : 0;
       pins.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
